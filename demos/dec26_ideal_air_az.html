@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideal Air Phoenix - Instant AC &amp; Insulation Booking</title>
+<style>
+  :root {
+    --bg: #f7f9f5;
+    --surface: #ffffff;
+    --header-bg: #14492e;
+    --accent: #2d9c45;
+    --accent-ink: #ffffff;
+    --accent-bg: #edf8ef;
+    --ink: #111827;
+    --muted: #4b5563;
+    --line: rgba(17, 24, 39, 0.11);
+    --ok: #15803d;
+    --ok-bg: #eefaf2;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--header-bg); color: #ffffff;
+    padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border-bottom: 3px solid var(--accent);
+  }
+  .brand { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .brand-name { font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; line-height: 1.1; }
+  .brand-sub { font-size: 11px; font-weight: 500; color: rgba(255, 255, 255, 0.82); }
+  .call-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 11px; border-radius: 8px;
+    background: var(--accent); color: var(--accent-ink); text-decoration: none;
+    font-size: 12px; font-weight: 700; white-space: nowrap; flex: none;
+  }
+  .wrap { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 11px; }
+  .trust { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex: none; }
+  h1 { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.18; letter-spacing: -0.025em; color: var(--header-bg); }
+  .sub { margin: 0; font-size: 13px; line-height: 1.38; color: var(--muted); }
+  .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .chip {
+    font-size: 12px; font-weight: 600; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 7px; padding: 7px 8px; text-align: center;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px;
+    box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
+  }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+  .card-title { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--header-bg); }
+  .pill { font-size: 11px; font-weight: 600; color: var(--ok); background: var(--ok-bg); padding: 3px 8px; border-radius: 6px; white-space: nowrap; flex: none; }
+  .form-grid { display: flex; flex-direction: column; gap: 8px; }
+  label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
+  input, select {
+    width: 100%; min-height: 38px; padding: 7px 10px; border-radius: 8px;
+    border: 1px solid rgba(17, 24, 39, 0.2); background: #ffffff; color: var(--ink); font-size: 13px;
+  }
+  .submit-btn {
+    width: 100%; min-height: 44px; border: 0; border-radius: 8px;
+    background: var(--header-bg); color: #ffffff; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; margin-top: 2px;
+  }
+  .proof-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--accent-bg); border: 1px solid var(--line);
+    border-radius: 10px; padding: 9px 11px; font-size: 11.5px; color: var(--ink);
+  }
+  .proof-bar strong { font-weight: 700; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">Ideal Air AZ</span>
+      <span class="brand-sub">AC Repair &amp; Insulation · Phoenix</span>
+    </div>
+    <a class="call-btn" href="tel:+14808390082">Call 480-839-0082</a>
+  </header>
+  <main class="wrap">
+    <div class="trust"><span class="dot"></span>5-star rated across Google, Yelp, and BBB</div>
+    <h1>Phoenix AC repair and attic insulation experts</h1>
+    <p class="sub">Same-day Valley cooling repair, attic sealing, and upfront technician quotes.</p>
+    <div class="chips">
+      <div class="chip">AC Repair</div>
+      <div class="chip">Attic Insulation</div>
+      <div class="chip">Heat Pumps</div>
+      <div class="chip">Energy Audits</div>
+    </div>
+    <section class="card" id="quote-card">
+      <div class="card-head">
+        <h2 class="card-title">Book a Phoenix tech visit</h2>
+        <span class="pill">Fast reply</span>
+      </div>
+      <form class="form-grid" onsubmit="return false;">
+        <div>
+          <label for="f-name">Full name</label>
+          <input id="f-name" type="text" placeholder="Jordan Ellis">
+        </div>
+        <div>
+          <label for="f-phone">Phone number</label>
+          <input id="f-phone" type="tel" placeholder="(480) 555-0142">
+        </div>
+        <div>
+          <label for="f-work">Service needed</label>
+          <select id="f-work">
+            <option>AC blowing warm air</option>
+            <option>Attic insulation quote</option>
+            <option>Seasonal tune-up</option>
+            <option>System replacement</option>
+          </select>
+        </div>
+        <button class="submit-btn" type="submit">Book Technician Callback</button>
+      </form>
+    </section>
+    <div class="proof-bar" id="proof-bar">
+      <span><strong>(480) 839-0082</strong> Greater Phoenix valley</span>
+      <span>Phoenix, AZ</span>
+    </div>
+  </main>
+</body>
+</html>
