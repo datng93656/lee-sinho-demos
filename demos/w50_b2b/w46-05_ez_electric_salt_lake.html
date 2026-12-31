@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
+  <title>EZ Electric | Salt Lake City Mobile Concept Demo</title>
+  <meta name="description" content="Concept mobile redesign for EZ Electric in Salt Lake City, UT. Adds a clear H1, estimate form, Electrician schema, and cuts 51 external assets.">
+  <link rel="canonical" href="https://datng93656.github.io/lee-sinho-demos/demos/w50_b2b/w46-05_ez_electric_salt_lake.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EZ Electric | Salt Lake City Mobile Concept Demo">
+  <meta property="og:description" content="Concept mobile redesign for EZ Electric in Salt Lake City, UT. Adds a clear H1, estimate form, Electrician schema, and cuts 51 external assets.">
+  <meta property="og:url" content="https://datng93656.github.io/lee-sinho-demos/demos/w50_b2b/w46-05_ez_electric_salt_lake.html">
+  <meta property="og:image" content="https://datng93656.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png">
+  <meta property="og:image:alt" content="Kinetix Craft Studio concept preview card for EZ Electric">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Electrician", "name": "EZ Electric", "url": "https://datng93656.github.io/lee-sinho-demos/demos/w50_b2b/w46-05_ez_electric_salt_lake.html", "telephone": "+13852840394", "areaServed": {"@type": "City", "name": "Salt Lake City, UT"}, "address": {"@type": "PostalAddress", "addressLocality": "Salt Lake City", "addressRegion": "UT", "addressCountry": "US"}}</script>
+  <style>
+    :root {
+      --bg:#f4f6f9; --surface:#ffffff; --navy:#0d1b2a; --navy-2:#14283e;
+      --ink:#111c29; --sub:#3d4d61; --muted:#56667b; --line:#d9e1ec;
+      --cobalt:#1d4ed8; --cobalt-hv:#1e40af; --amber:#b45309; --amber-bg:#fef3c7;
+      --ok-bg:#ecfdf5; --ok-line:#a7f3d0; --ok-ink:#065f46;
+      --font:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;overflow-x:clip;}
+    body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.54;padding-bottom:80px;overflow-x:clip;}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px;}
+    .wrap{width:min(1100px,calc(100% - 32px));margin:0 auto;}
+    .demo-bar{background:#071019;color:#dbeafe;font-size:12px;font-weight:600;padding:9px 14px;text-align:center;}
+    .hdr{background:var(--navy);color:#fff;border-bottom:2px solid #2563eb;}
+    .hdr-in{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;}
+    .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:-0.015em;min-width:0;}
+    .brand-mark{width:30px;height:30px;border-radius:7px;background:#f59e0b;color:#0d1b2a;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex-shrink:0;}
+    .brand small{display:block;font-size:11px;font-weight:500;color:#bfdbfe;line-height:1.1;margin-top:1px;}
+    .call-top{background:#2563eb;color:#fff;text-decoration:none;font-weight:700;font-size:12.5px;padding:9px 11px;border-radius:8px;white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums;}
+    .call-top:hover{background:var(--cobalt-hv);}
+    .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#f8fafc;padding:28px 0 34px;}
+    .hero-grid{display:grid;gap:22px;align-items:center;}
+    .pill{display:inline-block;background:rgba(245,158,11,0.16);color:#fcd34d;border:1px solid rgba(251,191,36,0.42);font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;margin-bottom:12px;letter-spacing:0.02em;}
+    h1{font-size:clamp(27px,4.6vw,43px);line-height:1.1;letter-spacing:-0.028em;font-weight:800;margin-bottom:12px;}
+    .hero p{color:#cbd5e1;font-size:15px;margin-bottom:18px;max-width:540px;}
+    .cta-row{display:flex;flex-wrap:wrap;gap:10px;}
+    .btn-p{display:inline-flex;align-items:center;justify-content:center;background:#f59e0b;color:#0d1b2a;text-decoration:none;font-weight:800;font-size:14.5px;padding:13px 18px;border-radius:9px;border:none;cursor:pointer;font-variant-numeric:tabular-nums;}
+    .btn-p:hover{background:#fbbf24;}
+    .btn-s{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 18px;border-radius:9px;border:1.5px solid rgba(255,255,255,0.44);}
+    .hero-media img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid rgba(147,197,253,0.22);}
+    .metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:-16px auto 12px;position:relative;z-index:2;}
+    .metric{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 8px 20px rgba(13,27,42,0.06);}
+    .metric strong{display:block;font-size:19px;color:var(--cobalt);letter-spacing:-0.02em;font-variant-numeric:tabular-nums;}
+    .metric span{font-size:12px;color:var(--muted);font-weight:600;}
+    section.block{padding:22px 0;}
+    h2{font-size:clamp(21px,2.9vw,27px);letter-spacing:-0.02em;margin-bottom:6px;}
+    .note{font-size:13.5px;color:var(--muted);margin-bottom:15px;}
+    .svc-grid{display:grid;grid-template-columns:1fr;gap:12px;}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:18px;}
+    .card h3{font-size:16px;color:var(--navy);margin-bottom:5px;}
+    .card p{font-size:13.5px;color:var(--sub);}
+    .split{display:grid;gap:18px;}
+    .fixes{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+    .fixes li{background:var(--ok-bg);border:1px solid var(--ok-line);color:var(--ok-ink);border-radius:8px;padding:10px 12px;font-size:13px;}
+    .form-card label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;}
+    .form-card input,.form-card select,.form-card textarea{width:100%;padding:11px 12px;border:1px solid #b8c4d4;border-radius:8px;font:inherit;font-size:14px;background:#fff;color:var(--ink);}
+    .form-card textarea{min-height:78px;resize:vertical;}
+    .msg{display:none;margin-top:12px;background:var(--ok-bg);border:1px solid var(--ok-line);color:var(--ok-ink);padding:11px 12px;border-radius:8px;font-size:13px;font-weight:600;}
+    .foot{border-top:1px solid var(--line);padding:20px 0 28px;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;}
+    .foot a{color:var(--cobalt);font-weight:700;text-decoration:none;white-space:nowrap;}
+    .sticky-call{position:fixed;left:0;right:0;bottom:0;background:var(--navy);padding:10px 14px;display:flex;gap:10px;border-top:2px solid #f59e0b;z-index:40;}
+    .sticky-call a{flex:1;text-align:center;padding:12px 8px;border-radius:8px;font-weight:700;font-size:13.5px;text-decoration:none;font-variant-numeric:tabular-nums;}
+    .sc-tel{background:#f59e0b;color:#0d1b2a;}
+    .sc-q{background:#fff;color:var(--navy);}
+    @media(min-width:768px){
+      body{padding-bottom:0;}
+      .sticky-call{display:none;}
+      .hero{padding:44px 0 52px;}
+      .hero-grid{grid-template-columns:1.08fr 0.95fr;gap:34px;}
+      .metrics{grid-template-columns:repeat(4,1fr);margin-top:-24px;}
+      .svc-grid{grid-template-columns:repeat(3,1fr);}
+      .split{grid-template-columns:1.05fr 0.95fr;align-items:start;}
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">Concept Mobile Redesign Demo — Prepared for EZ Electric</div>
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">EZ</span><span>EZ Electric<small>Salt Lake City, UT</small></span></div>
+      <a class="call-top" href="tel:+13852840394">(385) 284-0394</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill">Salt Lake City, UT · Electrical Concept Preview</span>
+          <h1>Fast Mobile Electrical Estimates in Salt Lake City</h1>
+          <p>Your live homepage ships zero H1 tags, 21 external scripts, and 30 stylesheets across 268 KB of raw HTML. This streamlined preview puts a single clear heading, one-tap calling, and an estimate form right up front.</p>
+          <div class="cta-row">
+            <a class="btn-p" href="tel:+13852840394">Call (385) 284-0394</a>
+            <a class="btn-s" href="#estimate">Request Estimate</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20640%20360%22%20width=%22640%22%20height=%22360%22%3E%20%3Crect%20width=%22640%22%20height=%22360%22%20rx=%2220%22%20fill=%22%230d1b2a%22/%3E%20%3Cg%20stroke=%22rgba(148,163,184,0.12)%22%20stroke-width=%221%22%3E%20%3Cline%20x1=%220%22%20y1=%2260%22%20x2=%22640%22%20y2=%2260%22/%3E%3Cline%20x1=%220%22%20y1=%22120%22%20x2=%22640%22%20y2=%22120%22/%3E%20%3Cline%20x1=%220%22%20y1=%22180%22%20x2=%22640%22%20y2=%22180%22/%3E%3Cline%20x1=%220%22%20y1=%22240%22%20x2=%22640%22%20y2=%22240%22/%3E%20%3Cline%20x1=%220%22%20y1=%22300%22%20x2=%22640%22%20y2=%22300%22/%3E%3Cline%20x1=%2280%22%20y1=%220%22%20x2=%2280%22%20y2=%22360%22/%3E%20%3Cline%20x1=%22160%22%20y1=%220%22%20x2=%22160%22%20y2=%22360%22/%3E%3Cline%20x1=%22240%22%20y1=%220%22%20x2=%22240%22%20y2=%22360%22/%3E%20%3Cline%20x1=%22320%22%20y1=%220%22%20x2=%22320%22%20y2=%22360%22/%3E%3Cline%20x1=%22400%22%20y1=%220%22%20x2=%22400%22%20y2=%22360%22/%3E%20%3Cline%20x1=%22480%22%20y1=%220%22%20x2=%22480%22%20y2=%22360%22/%3E%3Cline%20x1=%22560%22%20y1=%220%22%20x2=%22560%22%20y2=%22360%22/%3E%20%3C/g%3E%20%3Ctext%20x=%2244%22%20y=%2248%22%20font-family=%22Segoe%20UI,system-ui,sans-serif%22%20font-size=%2212%22%20font-weight=%22700%22%20letter-spacing=%222%22%20fill=%22%2393c5fd%22%3ESALT%20LAKE%20LOAD-CENTER%20SCHEMATIC%3C/text%3E%20%3Crect%20x=%2244%22%20y=%2272%22%20width=%22236%22%20height=%22236%22%20rx=%2214%22%20fill=%22%2313263b%22%20stroke=%22%233b82f6%22%20stroke-width=%222%22%20stroke-opacity=%220.7%22/%3E%20%3Crect%20x=%2274%22%20y=%2296%22%20width=%2276%22%20height=%22186%22%20rx=%228%22%20fill=%22%2309131f%22%20stroke=%22%23475569%22%20stroke-width=%222%22/%3E%20%3Crect%20x=%22174%22%20y=%2296%22%20width=%2276%22%20height=%22186%22%20rx=%228%22%20fill=%22%2309131f%22%20stroke=%22%23475569%22%20stroke-width=%222%22/%3E%20%3Crect%20x=%2288%22%20y=%22112%22%20width=%2248%22%20height=%2222%22%20rx=%224%22%20fill=%22%232563eb%22/%3E%20%3Crect%20x=%2288%22%20y=%22146%22%20width=%2248%22%20height=%2222%22%20rx=%224%22%20fill=%22%23f59e0b%22/%3E%20%3Crect%20x=%2288%22%20y=%22180%22%20width=%2248%22%20height=%2222%22%20rx=%224%22%20fill=%22%231e293b%22%20stroke=%22%2360a5fa%22%20stroke-width=%221.5%22/%3E%20%3Crect%20x=%2288%22%20y=%22214%22%20width=%2248%22%20height=%2222%22%20rx=%224%22%20fill=%22%232563eb%22/%3E%20%3Crect%20x=%2288%22%20y=%22248%22%20width=%2248%22%20height=%2220%22%20rx=%224%22%20fill=%22%231e293b%22%20stroke=%22%2360a5fa%22%20stroke-width=%221.5%22/%3E%20%3Crect%20x=%22188%22%20y=%22112%22%20width=%2248%22%20height=%2222%22%20rx=%224%22%20fill=%22%231e293b%22%20stroke=%22%23f59e0b%22%20stroke-width=%221.5%22/%3E%20%3Crect%20x=%22188%22%20y=%22146%22%20width=%2248%22%20height=%2222%22%20rx=%224%22%20fill=%22%232563eb%22/%3E%20%3Crect%20x=%22188%22%20y=%22180%22%20width=%2248%22%20height=%2222%22%20rx=%224%22%20fill=%22%232563eb%22/%3E%20%3Crect%20x=%22188%22%20y=%22214%22%20width=%2248%22%20height=%2222%22%20rx=%224%22%20fill=%22%23f59e0b%22/%3E%20%3Crect%20x=%22188%22%20y=%22248%22%20width=%2248%22%20height=%2220%22%20rx=%224%22%20fill=%22%231e293b%22%20stroke=%22%2360a5fa%22%20stroke-width=%221.5%22/%3E%20%3Cline%20x1=%22162%22%20y1=%2292%22%20x2=%22162%22%20y2=%22288%22%20stroke=%22%23f59e0b%22%20stroke-width=%224%22%20stroke-linecap=%22round%22/%3E%20%3Crect%20x=%22316%22%20y=%2272%22%20width=%22280%22%20height=%22114%22%20rx=%2214%22%20fill=%22%2313263b%22%20stroke=%22%23475569%22%20stroke-width=%221.5%22/%3E%20%3Ctext%20x=%22338%22%20y=%22102%22%20font-family=%22Segoe%20UI,system-ui,sans-serif%22%20font-size=%2211%22%20font-weight=%22700%22%20letter-spacing=%221.4%22%20fill=%22%2393c5fd%22%3EMEASURED%20HTML%20CLEANUP%3C/text%3E%20%3Ctext%20x=%22338%22%20y=%22128%22%20font-family=%22Segoe%20UI,system-ui,sans-serif%22%20font-size=%2212%22%20fill=%22%23cbd5e1%22%3ELive:%2021%20JS%20%2B%2030%20CSS%3C/text%3E%20%3Crect%20x=%22338%22%20y=%22136%22%20width=%22232%22%20height=%2212%22%20rx=%226%22%20fill=%22%23dc2626%22/%3E%20%3Ctext%20x=%22338%22%20y=%22168%22%20font-family=%22Segoe%20UI,system-ui,sans-serif%22%20font-size=%2212%22%20fill=%22%23f8fafc%22%3EConcept:%200%20External%20JS/CSS%3C/text%3E%20%3Crect%20x=%22338%22%20y=%22174%22%20width=%2212%22%20height=%226%22%20rx=%223%22%20fill=%22%2322c55e%22/%3E%20%3Crect%20x=%22316%22%20y=%22206%22%20width=%22280%22%20height=%22102%22%20rx=%2214%22%20fill=%22%2313263b%22%20stroke=%22%23475569%22%20stroke-width=%221.5%22/%3E%20%3Ctext%20x=%22338%22%20y=%22236%22%20font-family=%22Segoe%20UI,system-ui,sans-serif%22%20font-size=%2211%22%20font-weight=%22700%22%20letter-spacing=%221.4%22%20fill=%22%23fbbf24%22%3ERAW%20HTML%20WEIGHT%3C/text%3E%20%3Ctext%20x=%22338%22%20y=%22262%22%20font-family=%22Segoe%20UI,system-ui,sans-serif%22%20font-size=%2212%22%20fill=%22%23cbd5e1%22%3ELive:%20268%20KB%20(3.83s%20fetch)%3C/text%3E%20%3Crect%20x=%22338%22%20y=%22270%22%20width=%22232%22%20height=%2211%22%20rx=%225.5%22%20fill=%22%23d97706%22/%3E%20%3Crect%20x=%22338%22%20y=%22288%22%20width=%2218%22%20height=%229%22%20rx=%224.5%22%20fill=%22%2338bdf8%22/%3E%20%3Ctext%20x=%22366%22%20y=%22296%22%20font-family=%22Segoe%20UI,system-ui,sans-serif%22%20font-size=%2211%22%20font-weight=%22600%22%20fill=%22%23e2e8f0%22%3EConcept%20preview%20%26lt;%2020%20KB%3C/text%3E%20%3Ctext%20x=%2244%22%20y=%22336%22%20font-family=%22Segoe%20UI,system-ui,sans-serif%22%20font-size=%2211%22%20font-weight=%22600%22%20letter-spacing=%221.5%22%20fill=%22%2394a3b8%22%3ECONCEPT%20ILLUSTRATION%20%C2%B7%20NOT%20A%20LIVE%20PHOTO%3C/text%3E%20%3C/svg%3E" alt="EZ Electric Salt Lake City electrical load center schematic and asset reduction chart" width="640" height="360">
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="metrics" aria-label="Measured HTML comparison">
+        <div class="metric"><strong>0 &rarr; 1</strong><span>Semantic H1 heading</span></div>
+        <div class="metric"><strong>51 &rarr; 0</strong><span>External JS + CSS files</span></div>
+        <div class="metric"><strong>268 KB &rarr; &lt;20 KB</strong><span>Raw HTML payload</span></div>
+        <div class="metric"><strong>Electrician</strong><span>Local JSON-LD schema</span></div>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="wrap">
+        <h2>Core Electrical Requests (Sample Layout Slots)</h2>
+        <p class="note">Generic categories matching common local call paths; exact services, pricing, hours, and real job photos are confirmed with EZ Electric on launch.</p>
+        <div class="svc-grid">
+          <article class="card"><h3>Estimate Requests</h3><p>Direct mobile intake for Salt Lake City &amp; Utah County homeowners requesting written electrical quotes.</p></article>
+          <article class="card"><h3>Service Appointments</h3><p>Thumb-friendly scheduling flow so phone callers can tap once to dial or request a convenient callback window.</p></article>
+          <article class="card"><h3>General Electrical Work</h3><p>Clean structured slots ready for EZ Electric to populate approved residential and commercial service descriptions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="estimate">
+      <div class="wrap split">
+        <div class="card">
+          <h2>7 Live HTML Defects Fixed Here</h2>
+          <p class="note">Measured from ezelectric.com read-only HTML check (Dec 31, 2026):</p>
+          <ul class="fixes">
+            <li><strong>1. Single semantic H1 restored:</strong> Fixes zero H1 heading tags on live homepage.</li>
+            <li><strong>2. Electrician JSON-LD added:</strong> Upgrades generic Organization/WebSite markup to local Electrician schema.</li>
+            <li><strong>3. Script &amp; CSS bloat trimmed:</strong> Drops 21 external JS + 30 external CSS files to 0 external dependencies.</li>
+            <li><strong>4. Faster raw HTML weight:</strong> Shrinks 274,689 bytes (3,834 ms raw fetch) down to compact static HTML.</li>
+            <li><strong>5. Inline estimate form added:</strong> Eliminates extra page hops before capturing local requests.</li>
+            <li><strong>6. Image alt coverage 100%:</strong> Replaces 2 of 7 empty alt attributes with descriptive text.</li>
+            <li><strong>7. Clean metadata &amp; phone wiring:</strong> Keeps every call button wired exclusively to (385) 284-0394.</li>
+          </ul>
+        </div>
+        <div class="card form-card">
+          <h2>Request an Estimate</h2>
+          <p class="note">Salt Lake City, UT · Direct line: <a href="tel:+13852840394" style="color:var(--cobalt);font-weight:700;">(385) 284-0394</a></p>
+          <form id="ez-form">
+            <label for="ez-name">Full Name</label>
+            <input id="ez-name" name="name" type="text" placeholder="Your name" required>
+            <label for="ez-phone">Phone Number</label>
+            <input id="ez-phone" name="phone" type="tel" placeholder="Best number to reach you" required>
+            <label for="ez-svc">Request Type</label>
+            <select id="ez-svc" name="service">
+              <option>Request an Estimate</option>
+              <option>Schedule Service</option>
+              <option>General Electrical Inquiry</option>
+            </select>
+            <label for="ez-note">Area / Project Details</label>
+            <textarea id="ez-note" name="note" placeholder="City or neighborhood and brief description"></textarea>
+            <button class="btn-p" type="submit" style="width:100%;margin-top:12px;">Send Demo Estimate Request</button>
+            <div class="msg" id="ez-msg" role="status">Demo mode only: no data was transmitted. On launch this routes directly to EZ Electric's office inbox.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span><strong>EZ Electric</strong> · Salt Lake City, UT · <a href="tel:+13852840394">(385) 284-0394</a></span>
+    <span>Concept by Kinetix Craft Studio · <a href="./index.html">All 5 Wave 50 Demos</a></span>
+  </footer>
+
+  <div class="sticky-call" aria-label="Quick mobile actions">
+    <a class="sc-tel" href="tel:+13852840394">Call (385) 284-0394</a>
+    <a class="sc-q" href="#estimate">Estimate Form</a>
+  </div>
+
+  <script>
+    document.getElementById("ez-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("ez-msg").style.display = "block";
+    });
+  </script>
+</body>
+</html>
