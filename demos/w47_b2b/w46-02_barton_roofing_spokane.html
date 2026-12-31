@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barton Roofing | Spokane WA Mobile Concept Demo</title>
+  <meta name="description" content="Concept mobile redesign for Barton Roofing in Spokane, WA. Adds viewport meta, tap-to-call for (509) 535-3768, estimate form, and schema.">
+  <link rel="canonical" href="https://datng93656.github.io/lee-sinho-demos/demos/w47_b2b/w46-02_barton_roofing_spokane.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Barton Roofing | Spokane WA Mobile Concept Demo">
+  <meta property="og:description" content="Concept mobile redesign for Barton Roofing in Spokane, WA. Adds viewport meta, tap-to-call for (509) 535-3768, estimate form, and schema.">
+  <meta property="og:url" content="https://datng93656.github.io/lee-sinho-demos/demos/w47_b2b/w46-02_barton_roofing_spokane.html">
+  <meta property="og:image" content="https://datng93656.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png">
+  <meta property="og:image:alt" content="Kinetix Craft Studio concept preview card for Barton Roofing">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "RoofingContractor", "name": "Barton Roofing", "url": "https://datng93656.github.io/lee-sinho-demos/demos/w47_b2b/w46-02_barton_roofing_spokane.html", "telephone": "+15095353768", "areaServed": {"@type": "City", "name": "Spokane, WA"}, "address": {"@type": "PostalAddress", "addressLocality": "Spokane", "addressRegion": "WA", "addressCountry": "US"}}</script>
+  <style>
+    :root {
+      --bg:#faf6ef; --surface:#ffffff; --forest:#1b4d3e; --forest-hv:#13382d;
+      --cedar:#9a3412; --ink:#1f1b18; --sub:#463f3a; --muted:#615852; --line:#e3dbd0;
+      --font:Georgia,"Times New Roman",serif;
+      --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;overflow-x:clip;}
+    body{background:var(--bg);color:var(--ink);font-family:var(--ui);line-height:1.54;padding-bottom:78px;overflow-x:clip;}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cedar);outline-offset:2px;}
+    .wrap{width:min(1080px,calc(100% - 32px));margin:0 auto;}
+    .demo-bar{background:#14362c;color:#edf5f2;font-size:12px;font-weight:600;padding:9px 16px;text-align:center;}
+    .top-strip{background:var(--forest);color:#ffffff;padding:12px 0;}
+    .strip-in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+    .brand{font-family:var(--font);font-size:21px;font-weight:700;letter-spacing:-0.01em;}
+    .call-top{background:var(--cedar);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:8px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+    .hero{padding:28px 0 32px;}
+    .hero-grid{display:grid;gap:24px;align-items:center;}
+    .tag{display:inline-block;color:var(--cedar);background:#f7e9e3;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;margin-bottom:12px;}
+    h1{font-family:var(--font);font-size:clamp(28px,4.6vw,44px);line-height:1.12;color:var(--ink);margin-bottom:12px;letter-spacing:-0.02em;}
+    .hero p{font-size:15px;color:var(--sub);margin-bottom:20px;max-width:540px;}
+    .cta-row{display:flex;flex-wrap:wrap;gap:10px;}
+    .btn-p{display:inline-flex;align-items:center;justify-content:center;background:var(--forest);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 20px;border-radius:9px;border:none;cursor:pointer;font-variant-numeric:tabular-nums;}
+    .btn-p:hover{background:var(--forest-hv);}
+    .btn-s{display:inline-flex;align-items:center;justify-content:center;background:var(--surface);color:var(--forest);text-decoration:none;font-weight:700;font-size:14px;padding:12px 18px;border-radius:9px;border:1.5px solid var(--forest);}
+    .hero-media img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line);}
+    section.block{padding:20px 0 28px;}
+    h2{font-family:var(--font);font-size:clamp(22px,3vw,28px);margin-bottom:6px;}
+    .note{font-size:13.5px;color:var(--muted);margin-bottom:16px;}
+    .svc-row{display:grid;gap:12px;}
+    .svc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;}
+    .svc h3{font-size:16px;color:var(--forest);margin-bottom:5px;}
+    .svc p{font-size:13.5px;color:var(--sub);}
+    .split{display:grid;gap:18px;}
+    .fix-grid{display:grid;gap:8px;margin-top:8px;}
+    .fix-item{background:#eef5f2;border:1px solid #c6dcd3;border-radius:8px;padding:10px 12px;font-size:13px;color:#14362c;}
+    .form-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;}
+    .form-card label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;}
+    .form-card input,.form-card select,.form-card textarea{width:100%;padding:11px 12px;border:1px solid #c8bfb2;border-radius:8px;font:inherit;font-size:14px;background:#fff;color:var(--ink);}
+    .form-card textarea{min-height:80px;resize:vertical;}
+    .msg{display:none;margin-top:12px;background:#eef5f2;border:1px solid #a8cdbe;color:#14362c;padding:11px 12px;border-radius:8px;font-size:13px;font-weight:600;}
+    .foot{border-top:1px solid var(--line);padding:20px 0 28px;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;}
+    .foot a{color:var(--forest);font-weight:700;text-decoration:none;}
+    .sticky-call{position:fixed;left:0;right:0;bottom:0;background:var(--forest);padding:10px 16px;display:flex;gap:10px;border-top:2px solid var(--cedar);z-index:40;}
+    .sticky-call a{flex:1;text-align:center;padding:12px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;}
+    .sticky-call .sc-tel{background:var(--cedar);color:#fff;font-variant-numeric:tabular-nums;}
+    .sticky-call .sc-q{background:#fff;color:var(--forest);}
+    @media(min-width:768px){
+      body{padding-bottom:0;}
+      .sticky-call{display:none;}
+      .hero{padding:44px 0 48px;}
+      .hero-grid{grid-template-columns:1.1fr 0.95fr;gap:34px;}
+      .svc-row{grid-template-columns:repeat(3,1fr);}
+      .split{grid-template-columns:1fr 1fr;align-items:start;}
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">Concept Mobile Redesign Demo — Prepared for Barton Roofing</div>
+  <header class="top-strip">
+    <div class="wrap strip-in">
+      <div class="brand">Barton Roofing</div>
+      <a class="call-top" href="tel:+15095353768">(509) 535-3768</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="tag">Spokane, WA · Mobile-First Redesign Preview</span>
+          <h1>Spokane Roofing Help, One Tap Away</h1>
+          <p>Your current homepage lacks a mobile viewport tag and clickable phone links. This concept adds proper phone scaling, one-tap calling for (509) 535-3768, an estimate request form, and RoofingContractor schema.</p>
+          <div class="cta-row">
+            <a class="btn-p" href="tel:+15095353768">Call (509) 535-3768</a>
+            <a class="btn-s" href="#estimate">Request for Estimate</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20640%20360%22%20width=%22640%22%20height=%22360%22%3E%3Crect%20width=%22640%22%20height=%22360%22%20rx=%2220%22%20fill=%22%23efeae0%22/%3E%3Cpath%20d=%22M90%20198%20L320%2066%20L550%20198%22%20fill=%22none%22%20stroke=%22%231b4d3e%22%20stroke-width=%2214%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M126%20196%20L320%2086%20L514%20196%20L514%20294%20L126%20294%20Z%22%20fill=%22%23ffffff%22%20stroke=%22%231b4d3e%22%20stroke-width=%223%22/%3E%3Cpolygon%20points=%22126,196%20320,86%20514,196%22%20fill=%22%231b4d3e%22%20fill-opacity=%220.16%22/%3E%3Cg%20stroke=%22%239a3412%22%20stroke-opacity=%220.45%22%20stroke-width=%222%22%3E%3Cline%20x1=%22176%22%20y1=%22168%22%20x2=%22464%22%20y2=%22168%22/%3E%3Cline%20x1=%22216%22%20y1=%22145%22%20x2=%22424%22%20y2=%22145%22/%3E%3Cline%20x1=%22258%22%20y1=%22121%22%20x2=%22382%22%20y2=%22121%22/%3E%3C/g%3E%3Crect%20x=%22424%22%20y=%2288%22%20width=%2244%22%20height=%2262%22%20rx=%224%22%20fill=%22%239a3412%22/%3E%3Crect%20x=%22278%22%20y=%22216%22%20width=%2284%22%20height=%2278%22%20rx=%226%22%20fill=%22none%22%20stroke=%22%231b4d3e%22%20stroke-width=%223%22/%3E%3Cline%20x1=%22320%22%20y1=%22216%22%20x2=%22320%22%20y2=%22294%22%20stroke=%22%231b4d3e%22%20stroke-width=%222.5%22/%3E%3Cline%20x1=%22278%22%20y1=%22255%22%20x2=%22362%22%20y2=%22255%22%20stroke=%22%231b4d3e%22%20stroke-width=%222.5%22/%3E%3Crect%20x=%22174%22%20y=%22220%22%20width=%2266%22%20height=%2244%22%20rx=%224%22%20fill=%22%231b4d3e%22%20fill-opacity=%220.10%22%20stroke=%22%231b4d3e%22%20stroke-width=%222.5%22/%3E%3Crect%20x=%22400%22%20y=%22220%22%20width=%2266%22%20height=%2244%22%20rx=%224%22%20fill=%22%231b4d3e%22%20fill-opacity=%220.10%22%20stroke=%22%231b4d3e%22%20stroke-width=%222.5%22/%3E%3Cline%20x1=%2272%22%20y1=%22296%22%20x2=%22568%22%20y2=%22296%22%20stroke=%22%231b4d3e%22%20stroke-width=%224%22%20stroke-linecap=%22round%22/%3E%3Ctext%20x=%2272%22%20y=%22330%22%20font-family=%22Segoe%20UI,system-ui,sans-serif%22%20font-size=%2213%22%20font-weight=%22700%22%20letter-spacing=%221.6%22%20fill=%22%231b4d3e%22%3ESPOKANE%20ROOFING%20CONCEPT%3C/text%3E%3Ctext%20x=%22568%22%20y=%22330%22%20text-anchor=%22end%22%20font-family=%22Segoe%20UI,system-ui,sans-serif%22%20font-size=%2212%22%20font-weight=%22600%22%20fill=%22%239a3412%22%3EILLUSTRATION%3C/text%3E%3C/svg%3E" alt="Barton Roofing Spokane pitched gable roof architectural concept illustration" width="640" height="360">
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:6px;">
+      <div class="wrap">
+        <h2>Roofing Services (Sample Slots to Confirm)</h2>
+        <p class="note">Generic roofing categories shown for layout preview; exact services, warranty terms, and real project photos are added with Barton Roofing on launch.</p>
+        <div class="svc-row">
+          <article class="svc"><h3>Roof Estimate Requests</h3><p>Direct path for Spokane homeowners to request an inspection or written roof estimate from screen one.</p></article>
+          <article class="svc"><h3>Roof Repairs</h3><p>Clear mobile contact flow for leaks, missing shingles, flashing checks, and general roof upkeep.</p></article>
+          <article class="svc"><h3>Roof Replacement</h3><p>Simple layout ready to showcase your preferred roofing materials and Spokane project photography.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="estimate">
+      <div class="wrap split">
+        <div class="svc">
+          <h2>7 Live HTML Gaps Fixed Here</h2>
+          <p class="note">Measured from bartonroof.com read-only HTML check (Dec 31, 2026):</p>
+          <div class="fix-grid">
+            <div class="fix-item"><strong>1. Mobile viewport added:</strong> No more tiny desktop zoom-out on phones.</div>
+            <div class="fix-item"><strong>2. Clickable tel: links added:</strong> Turns plain-text (509) 535-3768 into instant tap-to-call.</div>
+            <div class="fix-item"><strong>3. RoofingContractor JSON-LD added:</strong> Replaces 0 structured data blocks.</div>
+            <div class="fix-item"><strong>4. Canonical &amp; OG tags added:</strong> Clean social shares and preferred URL indexing.</div>
+            <div class="fix-item"><strong>5. Inline estimate form added:</strong> Lets visitors request an estimate without leaving the homepage.</div>
+            <div class="fix-item"><strong>6. Title tightened (47 chars):</strong> Down from 71 chars to avoid search truncation.</div>
+            <div class="fix-item"><strong>7. Zero external JS/CSS bloat:</strong> Fast static HTML preview under 20 KB.</div>
+          </div>
+        </div>
+        <div class="form-card">
+          <h2>Request for Estimate</h2>
+          <p class="note">Spokane, WA · Direct line: <a href="tel:+15095353768" style="color:var(--forest);font-weight:700;">(509) 535-3768</a></p>
+          <form id="barton-form">
+            <label for="br-name">Full Name</label>
+            <input id="br-name" name="name" type="text" placeholder="Your name" required>
+            <label for="br-phone">Phone Number</label>
+            <input id="br-phone" name="phone" type="tel" placeholder="(509) 000-0000" required>
+            <label for="br-svc">Project Type</label>
+            <select id="br-svc" name="service">
+              <option>Roof Estimate / Inspection</option>
+              <option>Roof Repair</option>
+              <option>Full Roof Replacement</option>
+            </select>
+            <label for="br-note">Neighborhood / Notes</label>
+            <textarea id="br-note" name="note" placeholder="Spokane area and roof details"></textarea>
+            <button class="btn-p" type="submit" style="width:100%;margin-top:12px;">Send Demo Estimate Request</button>
+            <div class="msg" id="br-msg" role="status">Demo mode only: no data was transmitted. On launch submissions go straight to Barton Roofing's office email.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span><strong>Barton Roofing</strong> · Spokane, WA · <a href="tel:+15095353768">(509) 535-3768</a></span>
+    <span>Concept by Kinetix Craft Studio · <a href="./index.html">All 5 Wave 47 Demos</a></span>
+  </footer>
+
+  <div class="sticky-call" aria-label="Quick mobile actions">
+    <a class="sc-tel" href="tel:+15095353768">Call (509) 535-3768</a>
+    <a class="sc-q" href="#estimate">Estimate Form</a>
+  </div>
+
+  <script>
+    document.getElementById("barton-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("br-msg").style.display = "block";
+    });
+  </script>
+</body>
+</html>
