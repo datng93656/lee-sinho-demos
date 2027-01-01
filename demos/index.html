@@ -2,305 +2,536 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>B2B Mobile Conversion Demo Library — Lee Sinho / Kinetix Craft Studio</title>
-  <meta name="description" content="Directory of live 390x844 mobile conversion previews, interactive scroll before/after demo, and Kinetix Craft Studio 2026 portfolio lookbook PDF.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
+  <title>Client Preview Library | Lee Sinho &amp; Kinetix Craft Studio</title>
+  <meta name="description" content="Archive of 134 mobile website previews, MCP and x402 security reviews, and 60-second launch video storyboards by Kinetix Craft Studio.">
+  <link rel="canonical" href="https://datng93656.github.io/lee-sinho-demos/demos/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Client Preview Library | Lee Sinho &amp; Kinetix Craft Studio">
+  <meta property="og:description" content="Archive of 134 mobile website previews, MCP and x402 security reviews, and 60-second launch video storyboards by Kinetix Craft Studio.">
+  <meta property="og:url" content="https://datng93656.github.io/lee-sinho-demos/demos/index.html">
+  <meta property="og:image" content="https://datng93656.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png">
+  <meta property="og:image:alt" content="Kinetix Craft Studio client preview library">
   <style>
     :root {
-      --paper: #faf9f6; --surface: #ffffff; --ink: #141416; --muted: #55555e;
-      --line: rgba(20,20,22,0.12); --acc: #0e5a6f; --acc-soft: rgba(14,90,111,0.08);
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --paper: #f9f7f3;
+      --surface: #ffffff;
+      --wash: #f2efe9;
+      --ink: #181715;
+      --body: #4b4842;
+      --muted: #68645b;
+      --line: #e2ddd3;
+      --line-strong: #bdb5a6;
+      --accent: #1d4338;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); line-height: 1.5; }
-    .wrap { width: min(1140px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 64px; }
-    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-    .back { color: var(--acc); font-weight: 600; font-size: 14px; text-decoration: none; }
-    h1 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.03em; margin: 20px 0 8px; line-height: 1.12; }
-    .lead { color: var(--muted); max-width: 720px; margin: 0 0 24px; font-size: 16px; }
-    .featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 36px; }
-    .feat-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
-    .feat-card strong { font-size: 16px; }
-    .feat-card p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
-    .btn { display: inline-block; align-self: flex-start; background: var(--acc); color: #fff; padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; }
-    .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-    .jump a { background: var(--acc-soft); color: var(--acc); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; }
-    h2 { font-size: 20px; letter-spacing: -0.02em; margin: 32px 0 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
-    .meta { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--acc); text-transform: uppercase; }
-    .card h3 { margin: 0; font-size: 15px; line-height: 1.3; }
-    .card p { margin: 0; color: var(--muted); font-size: 13px; flex: 1; }
-    .link { margin-top: 6px; color: var(--acc); font-weight: 600; font-size: 13px; text-decoration: none; }
-    .link:hover, .back:hover { text-decoration: underline; }
-    footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      width: min(1140px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 72px;
+    }
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .mast-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; }
+    .brand { font-family: var(--serif); font-size: 16px; color: var(--ink); }
+    .sep { color: var(--line-strong); font-size: 14px; }
+    .back { color: var(--accent); font-size: 13.5px; font-weight: 500; text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+    .kicker { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+    header.intro { padding: 40px 0 28px; max-width: 70ch; }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(32px, 4.6vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .lead { font-size: 16px; color: var(--body); line-height: 1.62; }
+    .featured {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin: 4px 0 28px;
+    }
+    .feat-card {
+      background: var(--wash);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feat-card strong {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 20px;
+      color: var(--ink);
+    }
+    .feat-card p { font-size: 14px; color: var(--body); flex: 1; line-height: 1.56; }
+    .btn {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 6px;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .btn:hover { opacity: 0.92; }
+    nav.jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      padding: 16px 0 20px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    nav.jump a {
+      color: var(--body);
+      font-size: 13px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    nav.jump a:hover { color: var(--accent); text-decoration: underline; }
+    section { padding-top: 34px; }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 24px;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .sec-count { font-size: 12.5px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .card:hover { border-color: var(--line-strong); background: #fdfcfa; }
+    .card.hub-card { background: var(--wash); }
+    .meta {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .card h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 17.5px;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+    .card p { font-size: 13.5px; color: var(--body); line-height: 1.5; flex: 1; }
+    .link {
+      margin-top: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      text-decoration: none;
+      align-self: flex-start;
+    }
+    .link:hover { text-decoration: underline; }
+    footer {
+      margin-top: 52px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
-      <a class="back" href="../">&larr; Back to Portfolio Hub</a>
-      <span class="meta">87 SMB Mobile Previews + 30 High-Ticket Tech Previews (117 Live)</span>
-    </div>
-    <h1>B2B Mobile Conversion Demo Library</h1>
-    <p class="lead">100% bespoke coverage across all 67/67 SMB pipeline leads (Wave 58 adds 15 new US/AU/UK trade leads), 15/15 Mine 3 MCP &amp; x402 Security Audits ($750&ndash;$2,500), and 15/15 Mine 4 Code2Video 60s Launch Storyboards ($500&ndash;$1,500), paired with 20 additional mobile previews (117 live total), an interactive scroll-driven before/after proof demo, and the Kinetix Craft Studio lookbook PDF. All static HTML/CSS/JS with zero heavy plugins.</p>
+    <nav class="masthead" aria-label="Studio navigation">
+      <div class="mast-left">
+        <span class="brand">Kinetix Craft Studio</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <a class="back" href="../">&larr; Portfolio home</a>
+      </div>
+      <span class="kicker">Preview archive</span>
+    </nav>
+
+    <header class="intro">
+      <h1>Selected Client Previews</h1>
+      <p class="lead">An archive of 102 mobile website redesign concepts for local service businesses, 15 MCP and x402 security reviews, 15 sixty-second launch storyboards, and two studio sample kits. Everything here is plain static HTML and CSS built to load fast on a phone.</p>
+    </header>
+
     <div class="featured">
       <div class="feat-card">
-        <span class="meta">Featured Interactive Demo</span>
-        <strong>Scrollytelling Before / After (390px)</strong>
-        <p>Interactive scroll-driven comparison showing how removing horizontal overflow and adding a pinned tap-to-call bar fixes mobile conversion leaks.</p>
-        <a class="btn" href="./scrolly_b2b/">Open interactive demo</a>
+        <span class="meta">Interactive walkthrough</span>
+        <strong>Mobile Before / After (390px)</strong>
+        <p>Scroll through a side-by-side example showing how removing horizontal overflow and placing a tap-to-call button up top makes a trade site easier to use on phones.</p>
+        <a class="btn" href="./scrolly_b2b/">Open walkthrough</a>
       </div>
       <div class="feat-card">
-        <span class="meta">Studio Lookbook PDF · 6 Pages</span>
+        <span class="meta">Studio lookbook &middot; 6-page PDF</span>
         <strong>Kinetix Craft Studio Portfolio 2026</strong>
-        <p>Production portfolio PDF covering digital delivery workflow, sample packs, and scope tiers for remote teams.</p>
-        <a class="btn" href="../portfolio/Kinetix_Craft_Studio_Portfolio_2026.pdf">Open Portfolio PDF</a>
+        <p>An overview of how projects are scoped and delivered, with sample packs and fixed-fee options for remote teams.</p>
+        <a class="btn" href="../portfolio/Kinetix_Craft_Studio_Portfolio_2026.pdf">Open portfolio PDF</a>
       </div>
     </div>
-    <nav class="jump" aria-label="Demo batches">
-      <a href="#w58_b2b">Wave 58 B2B (15)</a>
-      <a href="#w57_mcp_audits">W57 MCP Audits (10)</a>
-      <a href="#w57_code2video">W57 Storyboards (10)</a>
-      <a href="#w56_mcp_audits">W56 MCP Audits (5)</a>
-      <a href="#w56_code2video">W56 Storyboards (5)</a>
-      <a href="#w55_b2b">Wave 55 Final 10 (10)</a>
-      <a href="#w52_b2b">Wave 52 B2B (5)</a>
-      <a href="#w51_b2b">Wave 51 B2B (5)</a>
-      <a href="#w50_b2b">Wave 50 B2B (5)</a>
-      <a href="#w50_kits">Wave 50 Kits (2)</a>
-      <a href="#w47_b2b">Wave 47 (5)</a>
-      <a href="#v2_1229">Dec 29 (12)</a>
-      <a href="#v2_1228">Dec 28 (10)</a>
-      <a href="#v2_1226">Dec 26 (10)</a>
-      <a href="#v2_1225">Dec 25 (10)</a>
-      <a href="#dec26">Existing Dec 26 Live (15)</a>
+
+    <nav class="jump" aria-label="Collections">
+      <a href="#w58_b2b">US, AU &amp; UK Trades (15)</a>
+      <a href="#w57_mcp_audits">Security Reviews Part 2 (10)</a>
+      <a href="#w57_code2video">Launch Storyboards Part 2 (10)</a>
+      <a href="#w56_mcp_audits">Security Reviews Part 1 (5)</a>
+      <a href="#w56_code2video">Launch Storyboards Part 1 (5)</a>
+      <a href="#w55_b2b">Regional Extended (10)</a>
+      <a href="#w52_b2b">Regional Priority (5)</a>
+      <a href="#w51_b2b">Trade Concepts Final (5)</a>
+      <a href="#w50_b2b">Trade Concepts Set 2 (5)</a>
+      <a href="#w50_kits">Sample Kits (2)</a>
+      <a href="#w47_b2b">Trade Concepts Set 1 (5)</a>
+      <a href="#v2_1229">Late December US (12)</a>
+      <a href="#v2_1228">December 28 US (10)</a>
+      <a href="#v2_1226">December 26 US (10)</a>
+      <a href="#v2_1225">December 25 Global (10)</a>
+      <a href="#dec26">Earlier Previews (15)</a>
     </nav>
+
     <section id="w58_b2b">
-      <h2>Wave 58 - 15 New US/AU/UK B2B Wave 4 Mobile Demos (67/67 Complete)</h2>
+      <div class="sec-head">
+        <h2>US, Australia &amp; UK Trade Previews</h2>
+        <span class="sec-count">15 contractor sites</span>
+      </div>
       <div class="grid">
-        <article class="card"><div class="meta">W58 &middot; HUB &middot; 15/15 100/100</div><h3>Wave 58 Concept Hub</h3><p>Overview of 15 new bespoke US, AU, and UK Wave 4 mobile-first previews raising the SMB pipeline from 52 to 67/67 bespoke live ($11,850 batch; $45,250 total).</p><a class="link" href="./w58_b2b/index.html">Open Wave 58 hub</a></article>
-        <article class="card"><div class="meta">W58-01 &middot; US &middot; HVAC &middot; 100/100</div><h3>M&amp;M Heating &amp; Cooling</h3><p>Toledo, OH mobile preview cutting 272 KB HTML and 27 scripts under 20 KB with (419) 243-3005 tap-to-call, quote form, og:image, and HVACBusiness schema.</p><a class="link" href="./w58_b2b/w58-01_mandm_heating_toledo.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W58-02 &middot; US &middot; Roofing &middot; 100/100</div><h3>JD Harper &amp; Sons Inc.</h3><p>Lexington, KY mobile preview adding 6 tel: CTAs for 859-252-1515, single H1, 100% image alt text, meta tags, and RoofingContractor schema.</p><a class="link" href="./w58_b2b/w58-02_harper_roofing_lexington.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W58-03 &middot; US &middot; Electrical &middot; 100/100</div><h3>Bell Electric</h3><p>Portland, ME mobile preview trimming 227 KB HTML under 20 KB with (857) 350-0950 call CTAs, single H1, alt text, og:image, and Electrician schema.</p><a class="link" href="./w58_b2b/w58-03_bell_electric_portland.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W58-04 &middot; US &middot; Garage Door &middot; 100/100</div><h3>Northgate Doors Inc.</h3><p>Chattanooga, TN mobile preview unlocking pinch-zoom, trimming 7 H1s to 1, wiring voice line 423-855-3939, adding quote form, and local schema.</p><a class="link" href="./w58_b2b/w58-04_northgate_doors_chattanooga.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W58-05 &middot; US &middot; Tree Service &middot; 100/100</div><h3>C+K Tree Care</h3><p>Lubbock, TX mobile preview adding 6 tel: CTAs for 806-392-3183, canonical tag, single H1, 100% alt text, estimate form, and LocalBusiness schema.</p><a class="link" href="./w58_b2b/w58-05_ck_tree_care_lubbock.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W58-06 &middot; AU &middot; HVAC &middot; 100/100</div><h3>BC &amp; TM Leggatt</h3><p>Toowoomba, QLD mobile preview unlocking zoom, shrinking 259 KB HTML under 20 KB, wiring (07) 4634 4895, fixing H1s, and adding HVACBusiness schema.</p><a class="link" href="./w58_b2b/w58-06_bctm_leggatt_toowoomba.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W58-07 &middot; AU &middot; Roofing &middot; 100/100</div><h3>Roofwest Roof Restorations</h3><p>Bunbury, WA mobile preview adding meta description, og:image, full alt text, 08 9795 9990 call CTAs, and RoofingContractor schema.</p><a class="link" href="./w58_b2b/w58-07_roofwest_bunbury.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W58-08 &middot; AU &middot; Electrical &middot; 100/100</div><h3>CMEH Electrical</h3><p>Albury Wodonga, NSW mobile preview dropping 44 JS and 10 CSS files, adding single H1, 100% alt text, 0421 111 390 CTAs, and Electrician schema.</p><a class="link" href="./w58_b2b/w58-08_cmeh_electrical_albury.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W58-09 &middot; AU &middot; Garage Door &middot; 100/100</div><h3>Bendigo Door Centre</h3><p>Bendigo, VIC mobile preview condensing 15 H1 tags to 1, shrinking 357 KB HTML under 20 KB, wiring 03 5443 6655, and adding local trade schema.</p><a class="link" href="./w58_b2b/w58-09_bendigo_door_centre.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W58-10 &middot; AU &middot; Tree Service &middot; 100/100</div><h3>STC Arborcare</h3><p>Sunshine Coast, QLD mobile preview fixing the movedigital.net.au redirect path, adding 0400 272 772 tel: CTAs, unlocked zoom, and LocalBusiness schema.</p><a class="link" href="./w58_b2b/w58-10_stc_arborcare_sunshine_coast.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W58-11 &middot; UK &middot; HVAC &middot; 100/100</div><h3>Midland Air Conditioning Ltd.</h3><p>Birmingham, UK mobile preview unlocking zoom, turning 0121 356 1809 into 5 tel: CTAs, trimming 196 KB HTML under 20 KB, and adding HVACBusiness schema.</p><a class="link" href="./w58_b2b/w58-11_midland_air_conditioning_birmingham.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W58-12 &middot; UK &middot; Roofing &middot; 100/100</div><h3>Lewis Roofing Solutions Ltd</h3><p>Gloucestershire, UK mobile preview adding meta description, canonical, Open Graph tags, quote form, 0780 347 1300 CTAs, and RoofingContractor schema.</p><a class="link" href="./w58_b2b/w58-12_lewis_roofing_gloucestershire.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W58-13 &middot; UK &middot; Electrical &middot; 100/100</div><h3>Salop Electrical Ltd</h3><p>Shrewsbury, UK mobile preview fixing 18/18 empty alt tags, adding canonical, OG tags, 01743 604020 E.164 call CTAs, and Electrician schema.</p><a class="link" href="./w58_b2b/w58-13_salop_electrical_shrewsbury.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W58-14 &middot; UK &middot; Garage Door &middot; 100/100</div><h3>Dorset Garage Doors</h3><p>Stalbridge, Dorset mobile preview wiring both 01963 363782 and 01258 472830 as tel: CTAs, fixing 4 H1s, adding form, and local trade schema.</p><a class="link" href="./w58_b2b/w58-14_dorset_garage_doors_stalbridge.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W58-15 &middot; UK &middot; Tree Service &middot; 100/100</div><h3>JJ Tree and Landscape Services Ltd</h3><p>Peterborough, UK mobile preview unlocking zoom, adding H1, quote form, meta/OG tags, 07771 526253 &amp; 07961 340005 CTAs, and LandscapingBusiness schema.</p><a class="link" href="./w58_b2b/w58-15_jj_tree_peterborough.html">Open mobile preview</a></article>
+        <article class="card hub-card"><div class="meta">Collection overview</div><h3>Trade Previews Hub</h3><p>Side-by-side summary of all 15 mobile redesign concepts across heating, roofing, electrical, garage door, and tree care firms.</p><a class="link" href="./w58_b2b/index.html">Open collection &rarr;</a></article>
+        <article class="card"><div class="meta">US &middot; HVAC</div><h3>M&amp;M Heating &amp; Cooling</h3><p>Toledo, OH. Lighter mobile page under 20 KB with direct (419) 243-3005 calling and a quick quote form.</p><a class="link" href="./w58_b2b/w58-01_mandm_heating_toledo.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">US &middot; Roofing</div><h3>JD Harper &amp; Sons Inc.</h3><p>Lexington, KY. Clickable 859-252-1515 phone buttons, cleaner heading structure, and full photo descriptions.</p><a class="link" href="./w58_b2b/w58-02_harper_roofing_lexington.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">US &middot; Electrical</div><h3>Bell Electric</h3><p>Portland, ME. Fast sub-20 KB page with direct (857) 350-0950 call buttons and readable service photos.</p><a class="link" href="./w58_b2b/w58-03_bell_electric_portland.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">US &middot; Garage Door</div><h3>Northgate Doors Inc.</h3><p>Chattanooga, TN. Unlocked mobile zoom, simplified headings, 423-855-3939 call links, and a quote form.</p><a class="link" href="./w58_b2b/w58-04_northgate_doors_chattanooga.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">US &middot; Tree Service</div><h3>C+K Tree Care</h3><p>Lubbock, TX. Direct 806-392-3183 tap-to-call buttons, clear headings, and a simple estimate request form.</p><a class="link" href="./w58_b2b/w58-05_ck_tree_care_lubbock.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">AU &middot; HVAC</div><h3>BC &amp; TM Leggatt</h3><p>Toowoomba, QLD. Unlocked zoom, trimmed page size under 20 KB, and easy (07) 4634 4895 calling.</p><a class="link" href="./w58_b2b/w58-06_bctm_leggatt_toowoomba.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">AU &middot; Roofing</div><h3>Roofwest Roof Restorations</h3><p>Bunbury, WA. Faster layout with a clear search summary, link preview image, and 08 9795 9990 call buttons.</p><a class="link" href="./w58_b2b/w58-07_roofwest_bunbury.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">AU &middot; Electrical</div><h3>CMEH Electrical</h3><p>Albury Wodonga, NSW. Removes heavy scripts and extra stylesheets, adds photo labels and 0421 111 390 call links.</p><a class="link" href="./w58_b2b/w58-08_cmeh_electrical_albury.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">AU &middot; Garage Door</div><h3>Bendigo Door Centre</h3><p>Bendigo, VIC. Cuts 357 KB page weight under 20 KB, simplifies 15 headings into one, and wires 03 5443 6655.</p><a class="link" href="./w58_b2b/w58-09_bendigo_door_centre.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">AU &middot; Tree Service</div><h3>STC Arborcare</h3><p>Sunshine Coast, QLD. Direct page without awkward redirects, unlocked zoom, and 0400 272 772 call links.</p><a class="link" href="./w58_b2b/w58-10_stc_arborcare_sunshine_coast.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">UK &middot; HVAC</div><h3>Midland Air Conditioning Ltd.</h3><p>Birmingham. Free mobile zoom, clickable 0121 356 1809 phone buttons, and trimmed sub-20 KB HTML.</p><a class="link" href="./w58_b2b/w58-11_midland_air_conditioning_birmingham.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">UK &middot; Roofing</div><h3>Lewis Roofing Solutions Ltd</h3><p>Gloucestershire. Adds a short quote form, 0780 347 1300 call buttons, and local search tags.</p><a class="link" href="./w58_b2b/w58-12_lewis_roofing_gloucestershire.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">UK &middot; Electrical</div><h3>Salop Electrical Ltd</h3><p>Shrewsbury. Labels 18 previously blank photos, adds share tags, and connects 01743 604020 for mobile dialing.</p><a class="link" href="./w58_b2b/w58-13_salop_electrical_shrewsbury.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">UK &middot; Garage Door</div><h3>Dorset Garage Doors</h3><p>Stalbridge, Dorset. Clickable 01963 363782 and 01258 472830 buttons, tidy headings, and an enquiry form.</p><a class="link" href="./w58_b2b/w58-14_dorset_garage_doors_stalbridge.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">UK &middot; Tree Service</div><h3>JJ Tree and Landscape Services Ltd</h3><p>Peterborough. Unlocked zoom, clear main heading, 07771 526253 and 07961 340005 call links, and a quote form.</p><a class="link" href="./w58_b2b/w58-15_jj_tree_peterborough.html">View preview &rarr;</a></article>
       </div>
     </section>
+
     <section id="w57_mcp_audits">
-      <h2>Wave 57 — Final 10 Bespoke MCP &amp; x402 Security Audits (15/15 Complete &middot; $750&ndash;$2,500)</h2>
+      <div class="sec-head">
+        <h2>MCP &amp; x402 Security Reviews (Part 2)</h2>
+        <span class="sec-count">10 repository reports</span>
+      </div>
       <div class="grid">
-        <article class="card"><div class="meta">W57 &middot; MINE 3 HUB &middot; 15/15 COMPLETE</div><h3>Wave 57 MCP Audit Hub</h3><p>Final ten read-only defensive readiness scorecards (M3-06..15) completing 100% bespoke coverage across the Mine 3 cohort.</p><a class="link" href="./w57_mcp_audits/index.html">Open audit hub</a></article>
-        <article class="card"><div class="meta">M3-06 &middot; JS &middot; 70/100 &middot; $1,500</div><h3>FurlPay/x402-guard</h3><p>Missing PR CI for 9 Redis Lua suites, SECURITY.md scope drift, per-caller rate-limit docs, and hash-chained refusal receipts.</p><a class="link" href="./w57_mcp_audits/m3-06_furlpay_x402_guard.html">Open audit report</a></article>
-        <article class="card"><div class="meta">M3-07 &middot; TS &middot; 35/100 &middot; $750&ndash;$2,500</div><h3>quanghuynguyen1902/jupiter-mcp-server</h3><p>Stale node:test swap imports vs vitest, self-referencing dep, SDK 0.5, missing fetch timeouts, and mainnet fallback.</p><a class="link" href="./w57_mcp_audits/m3-07_quanghuy_jupiter_mcp.html">Open audit report</a></article>
-        <article class="card"><div class="meta">M3-08 &middot; JS &middot; 45/100 &middot; $1,500</div><h3>x402node/x402-mcp</h3><p>5x spend-cap mismatch (MAX_PRICE_USD vs X402_MAX_PRICE_USD), float BigInt cap math, no PR CI, and unverified publish tarball.</p><a class="link" href="./w57_mcp_audits/m3-08_x402node_x402_mcp.html">Open audit report</a></article>
-        <article class="card"><div class="meta">M3-09 &middot; PY &middot; 65/100 &middot; $1,500</div><h3>xenarch-ai/x402-agent</h3><p>Missing PR CI and SECURITY.md, unknown-settlement budget state on timeout/5xx, and undocumented built-in 10s/5s timeouts.</p><a class="link" href="./w57_mcp_audits/m3-09_xenarch_x402_agent.html">Open audit report</a></article>
-        <article class="card"><div class="meta">M3-10 &middot; PY &middot; 40/100 &middot; $750&ndash;$1,500</div><h3>AiAgentKarl/x402-mcp-server</h3><p>No UNIQUE index on tx_signature, float USDC tolerance check, missing tests/CI/SECURITY.md, and undocumented 30s timeout.</p><a class="link" href="./w57_mcp_audits/m3-10_aiagentkarl_x402_mcp.html">Open audit report</a></article>
-        <article class="card"><div class="meta">M3-11 &middot; TS &middot; 55/100 &middot; $1,500&ndash;$2,500</div><h3>leandrogavidia/solx402-mcp-server</h3><p>Query-param privateKey transport, raw wallet error logs, wildcard CORS, bare service URL schema, and missing PR CI/tests.</p><a class="link" href="./w57_mcp_audits/m3-11_leandro_solx402_mcp.html">Open audit report</a></article>
-        <article class="card"><div class="meta">M3-12 &middot; TS &middot; 60/100 &middot; $1,500</div><h3>civicteam/x402-mcp</h3><p>Single-instance payment state with no replay cache, hex key in .env.example, missing root LICENSE, and archived release action.</p><a class="link" href="./w57_mcp_audits/m3-12_civicteam_x402_mcp.html">Open audit report</a></article>
-        <article class="card"><div class="meta">M3-13 &middot; TS &middot; 60/100 &middot; $1,500</div><h3>sol402proxy-ai/sol402</h3><p>Cloudflare Workers paywall proxy with float pricing, missing proxy timeouts/IPv6 SSRF guards, unbounded Map limiter, and no CI.</p><a class="link" href="./w57_mcp_audits/m3-13_sol402proxy_sol402.html">Open audit report</a></article>
-        <article class="card"><div class="meta">M3-14 &middot; TS &middot; 50/100 &middot; $2,500</div><h3>rapid402/rapid402-sdk</h3><p>Inactive nested workflows, silent mock settlement fallback, Base58 vs base64 mismatch, and missing root LICENSE/SECURITY.md.</p><a class="link" href="./w57_mcp_audits/m3-14_rapid402_sdk.html">Open audit report</a></article>
-        <article class="card"><div class="meta">M3-15 &middot; TS &middot; 60/100 &middot; $750&ndash;$2,500</div><h3>dcSpark/mcp-server-helius</h3><p>npm scope drift, EOL Node 18 Docker image, unallowlisted jitoApiUrl, publish workflow skipping tests, and dormant env handler.</p><a class="link" href="./w57_mcp_audits/m3-15_dcspark_helius_mcp.html">Open audit report</a></article>
+        <article class="card hub-card"><div class="meta">Collection overview</div><h3>Security Reviews Hub (Part 2)</h3><p>Ten read-only hygiene scorecards for public MCP servers and x402 payment tools, with package pricing from $750 to $2,500.</p><a class="link" href="./w57_mcp_audits/index.html">Open collection &rarr;</a></article>
+        <article class="card"><div class="meta">JavaScript &middot; 70/100</div><h3>FurlPay/x402-guard</h3><p>Missing PR CI for nine Redis Lua suites, SECURITY.md scope drift, rate-limit docs, and receipt notes.</p><a class="link" href="./w57_mcp_audits/m3-06_furlpay_x402_guard.html">Read report &rarr;</a></article>
+        <article class="card"><div class="meta">TypeScript &middot; 35/100</div><h3>quanghuynguyen1902/jupiter-mcp-server</h3><p>Broken swap test imports, self-referencing dependency, older SDK 0.5, missing timeouts, and mainnet default.</p><a class="link" href="./w57_mcp_audits/m3-07_quanghuy_jupiter_mcp.html">Read report &rarr;</a></article>
+        <article class="card"><div class="meta">JavaScript &middot; 45/100</div><h3>x402node/x402-mcp</h3><p>5x spend-cap variable mismatch, float BigInt conversion, missing PR CI, and unverified publish script.</p><a class="link" href="./w57_mcp_audits/m3-08_x402node_x402_mcp.html">Read report &rarr;</a></article>
+        <article class="card"><div class="meta">Python &middot; 65/100</div><h3>xenarch-ai/x402-agent</h3><p>No PR CI or SECURITY.md, unknown-settlement state on timeout or 5xx, and undocumented timeouts.</p><a class="link" href="./w57_mcp_audits/m3-09_xenarch_x402_agent.html">Read report &rarr;</a></article>
+        <article class="card"><div class="meta">Python &middot; 40/100</div><h3>AiAgentKarl/x402-mcp-server</h3><p>No UNIQUE index on tx_signature, float USDC checks, missing tests and CI, and undocumented 30s timeout.</p><a class="link" href="./w57_mcp_audits/m3-10_aiagentkarl_x402_mcp.html">Read report &rarr;</a></article>
+        <article class="card"><div class="meta">TypeScript &middot; 55/100</div><h3>leandrogavidia/solx402-mcp-server</h3><p>Query-param privateKey transport, raw wallet error logs, wildcard CORS, and missing PR CI or tests.</p><a class="link" href="./w57_mcp_audits/m3-11_leandro_solx402_mcp.html">Read report &rarr;</a></article>
+        <article class="card"><div class="meta">TypeScript &middot; 60/100</div><h3>civicteam/x402-mcp</h3><p>Single-instance payment state without replay cache, hex key in .env.example, and archived release action.</p><a class="link" href="./w57_mcp_audits/m3-12_civicteam_x402_mcp.html">Read report &rarr;</a></article>
+        <article class="card"><div class="meta">TypeScript &middot; 60/100</div><h3>sol402proxy-ai/sol402</h3><p>Workers paywall proxy with float pricing, missing timeouts and IPv6 SSRF checks, and no CI workflow.</p><a class="link" href="./w57_mcp_audits/m3-13_sol402proxy_sol402.html">Read report &rarr;</a></article>
+        <article class="card"><div class="meta">TypeScript &middot; 50/100</div><h3>rapid402/rapid402-sdk</h3><p>Inactive nested workflows, mock settlement fallback, Base58 vs base64 mismatch, and missing root license.</p><a class="link" href="./w57_mcp_audits/m3-14_rapid402_sdk.html">Read report &rarr;</a></article>
+        <article class="card"><div class="meta">TypeScript &middot; 60/100</div><h3>dcSpark/mcp-server-helius</h3><p>Package scope drift, EOL Node 18 Docker image, unallowlisted jitoApiUrl, and publish skipping tests.</p><a class="link" href="./w57_mcp_audits/m3-15_dcspark_helius_mcp.html">Read report &rarr;</a></article>
       </div>
     </section>
+
     <section id="w57_code2video">
-      <h2>Wave 57 — Final 10 Bespoke Code2Video 60s Launch Storyboards (15/15 Complete &middot; $500&ndash;$1,500)</h2>
+      <div class="sec-head">
+        <h2>60-Second Launch Storyboards (Part 2)</h2>
+        <span class="sec-count">10 product storyboards</span>
+      </div>
       <div class="grid">
-        <article class="card"><div class="meta">W57 &middot; MINE 4 HUB &middot; 15/15 COMPLETE</div><h3>Wave 57 Storyboard Hub</h3><p>Final ten interactive 4-act 16:9 launch video storyboards completing 100% bespoke coverage across the Mine 4 cohort.</p><a class="link" href="./w57_code2video/index.html">Open storyboard hub</a></article>
-        <article class="card"><div class="meta">M4-02 &middot; TOKEN CHECK &middot; $500</div><h3>Repo Bankroll</h3><p>60s storyboard turning a public GitHub repo URL into an AI token bill check with error bounds and README badges.</p><a class="link" href="./w57_code2video/m4-02_repobankroll.html">Open storyboard</a></article>
-        <article class="card"><div class="meta">M4-03 &middot; MCP SCANNER &middot; $500</div><h3>MCP Trust Lens</h3><p>60s storyboard covering commit-pinned rules, evidence_sha256 digests, and rug-pull drift pinning (complements 71s README demo).</p><a class="link" href="./w57_code2video/m4-03_mcp_trust_lens.html">Open storyboard</a></article>
-        <article class="card"><div class="meta">M4-07 &middot; GO SQL &middot; $500</div><h3>GoSQLX v1.20.0</h3><p>60s storyboard showcasing 287 ns/SELECT parsing (3.48M ops/sec), 9 SQL dialects, 30 lint rules, and 7 SQL MCP tools.</p><a class="link" href="./w57_code2video/m4-07_gosqlx.html">Open storyboard</a></article>
-        <article class="card"><div class="meta">M4-08 &middot; AGENT COMMS &middot; $500</div><h3>Crosswalk.to</h3><p>60s storyboard covering Streamable HTTP handoffs, 16-digit Crosswalk Telephone numbers, and 71,535 weekly connected agents.</p><a class="link" href="./w57_code2video/m4-08_crosswalk_to.html">Open storyboard</a></article>
-        <article class="card"><div class="meta">M4-09 &middot; SECRETS VAULT &middot; $950</div><h3>Keyorix</h3><p>60s storyboard covering AGPL-3.0 air-gapped vault, AES-256-GCM envelope encryption, dry-run migration, and read-only MCP.</p><a class="link" href="./w57_code2video/m4-09_keyorix.html">Open storyboard</a></article>
-        <article class="card"><div class="meta">M4-10 &middot; FLEET SECURITY &middot; $950</div><h3>Strict</h3><p>60s storyboard covering 6 local feeds in SQLite, Tailscale P2P control, and 30,000 Mac CI minutes at $0/min.</p><a class="link" href="./w57_code2video/m4-10_strict_ai.html">Open storyboard</a></article>
-        <article class="card"><div class="meta">M4-11 &middot; LEGAL IDE &middot; $950</div><h3>AI WorkDeck</h3><p>Mute-first 60s launch cut complementing the existing 2:13 film: Word tracked changes, local redaction, and MCP Marketplace.</p><a class="link" href="./w57_code2video/m4-11_ai_workdeck.html">Open storyboard</a></article>
-        <article class="card"><div class="meta">M4-13 &middot; RUST X402 &middot; $500</div><h3>r402</h3><p>60s storyboard covering 15 Rust crates for HTTP 402 v2, pinned spec conformance, and dual MIT/Apache-2.0 licensing.</p><a class="link" href="./w57_code2video/m4-13_r402_rust.html">Open storyboard</a></article>
-        <article class="card"><div class="meta">M4-14 &middot; AGENT MARKET &middot; $500</div><h3>Vibes-Coded</h3><p>60s storyboard covering 305 skills, signed A2A v1.0 ES256 agent cards, X-Vibes-Key trials, and $0.01 x402 pilot calls.</p><a class="link" href="./w57_code2video/m4-14_vibes_coded.html">Open storyboard</a></article>
-        <article class="card"><div class="meta">M4-15 &middot; SOLANA VAULT &middot; $950</div><h3>Beluga Agent Advisor</h3><p>60s storyboard covering scoped advisor keys, 0-100 bps fee caps, encrypted swap proposals, and 600s human approval.</p><a class="link" href="./w57_code2video/m4-15_beluga_advisor.html">Open storyboard</a></article>
+        <article class="card hub-card"><div class="meta">Collection overview</div><h3>Launch Storyboards Hub (Part 2)</h3><p>Ten four-act 16:9 product video treatments built from real docs and live product screens, from $500.</p><a class="link" href="./w57_code2video/index.html">Open collection &rarr;</a></article>
+        <article class="card"><div class="meta">Token estimator</div><h3>Repo Bankroll</h3><p>Turns a public GitHub repo URL into an AI token cost check with error bounds and README badges.</p><a class="link" href="./w57_code2video/m4-02_repobankroll.html">View storyboard &rarr;</a></article>
+        <article class="card"><div class="meta">MCP scanner</div><h3>MCP Trust Lens</h3><p>Commit-pinned rules, evidence_sha256 digests, and drift pinning alongside the 71s README video.</p><a class="link" href="./w57_code2video/m4-03_mcp_trust_lens.html">View storyboard &rarr;</a></article>
+        <article class="card"><div class="meta">Go SQL</div><h3>GoSQLX v1.20.0</h3><p>287 ns/SELECT parsing (3.48M ops/sec), nine SQL dialects, 30 lint rules, and seven SQL MCP tools.</p><a class="link" href="./w57_code2video/m4-07_gosqlx.html">View storyboard &rarr;</a></article>
+        <article class="card"><div class="meta">Agent messaging</div><h3>Crosswalk.to</h3><p>Streamable HTTP handoffs, 16-digit Crosswalk Telephone numbers, and 71,535 weekly connected agents.</p><a class="link" href="./w57_code2video/m4-08_crosswalk_to.html">View storyboard &rarr;</a></article>
+        <article class="card"><div class="meta">Secrets vault</div><h3>Keyorix</h3><p>AGPL-3.0 air-gapped vault, AES-256-GCM envelope encryption, dry-run migration, and read-only MCP.</p><a class="link" href="./w57_code2video/m4-09_keyorix.html">View storyboard &rarr;</a></article>
+        <article class="card"><div class="meta">Fleet security</div><h3>Strict</h3><p>Six local feeds in SQLite, Tailscale P2P control, and 30,000 Mac CI minutes at $0/min.</p><a class="link" href="./w57_code2video/m4-10_strict_ai.html">View storyboard &rarr;</a></article>
+        <article class="card"><div class="meta">Legal IDE</div><h3>AI WorkDeck</h3><p>Short 60s launch cut with Word tracked changes, local redaction, and the MCP Marketplace.</p><a class="link" href="./w57_code2video/m4-11_ai_workdeck.html">View storyboard &rarr;</a></article>
+        <article class="card"><div class="meta">Rust x402</div><h3>r402</h3><p>15 Rust crates for HTTP 402 v2, pinned spec checks, and dual MIT/Apache-2.0 licensing.</p><a class="link" href="./w57_code2video/m4-13_r402_rust.html">View storyboard &rarr;</a></article>
+        <article class="card"><div class="meta">Agent market</div><h3>Vibes-Coded</h3><p>305 skills, signed A2A v1.0 ES256 agent cards, X-Vibes-Key trials, and $0.01 x402 pilot calls.</p><a class="link" href="./w57_code2video/m4-14_vibes_coded.html">View storyboard &rarr;</a></article>
+        <article class="card"><div class="meta">Solana vault</div><h3>Beluga Agent Advisor</h3><p>Scoped advisor keys, 0-100 bps fee caps, encrypted swap proposals, and 600s human approval.</p><a class="link" href="./w57_code2video/m4-15_beluga_advisor.html">View storyboard &rarr;</a></article>
       </div>
     </section>
+
     <section id="w56_mcp_audits">
-      <h2>Wave 56 — Top 5 Bespoke MCP &amp; x402 Security Audits ($750&ndash;$2,500)</h2>
+      <div class="sec-head">
+        <h2>MCP &amp; x402 Security Reviews (Part 1)</h2>
+        <span class="sec-count">5 repository reports</span>
+      </div>
       <div class="grid">
-        <article class="card"><div class="meta">W56 &middot; MINE 3 HUB &middot; 5/5 LIVE</div><h3>Wave 56 MCP Audit Hub</h3><p>Read-only defensive readiness scorecards across five active MCP and x402 repos, backed by SolGuard v1.6.0 demo proof and PR #104.</p><a class="link" href="./w56_mcp_audits/index.html">Open audit hub</a></article>
-        <article class="card"><div class="meta">M3-01 &middot; TS &middot; 65/100 &middot; $1,500&ndash;$2,500</div><h3>nirholas/x402-deploy</h3><p>Inactive test-yml.md workflow (pnpm vs package-lock.json), proprietary LICENSE terms, SECURITY.md present, missing server.json and refusal-receipt docs.</p><a class="link" href="./w56_mcp_audits/m3-01_nirholas_x402_deploy.html">Open audit report</a></article>
-        <article class="card"><div class="meta">M3-02 &middot; TS &middot; 70/100 &middot; $1,500</div><h3>Zenidp/solinkify-mcp</h3><p>No SECURITY.md, ci.yml missing npm test and permissions block, float usd6 rounding in SpendGuard, and undocumented 60s AbortSignal timeout.</p><a class="link" href="./w56_mcp_audits/m3-02_zenidp_solinkify_mcp.html">Open audit report</a></article>
-        <article class="card"><div class="meta">M3-03 &middot; JS &middot; 30/100 &middot; $750&ndash;$2,500</div><h3>edkdev/defi-trading-mcp</h3><p>Missing root LICENSE, test.js, and .env.example referenced by package.json, no PR CI gate, no Zod validator, and Node 18 publish workflow.</p><a class="link" href="./w56_mcp_audits/m3-03_edkdev_defi_trading_mcp.html">Open audit report</a></article>
-        <article class="card"><div class="meta">M3-04 &middot; TS &middot; 65/100 &middot; $1,500</div><h3>kaditang/agent-wallet-mcp</h3><p>Retired hosted autoyield backend (local stdio 0.4.0), strong SECURITY.md and Vitest suites, PR CI gap, floating @v4 tags, and RPC timeout docs.</p><a class="link" href="./w56_mcp_audits/m3-04_kaditang_agent_wallet_mcp.html">Open audit report</a></article>
-        <article class="card"><div class="meta">M3-05 &middot; TS &middot; 70/100 &middot; $1,500</div><h3>BofAI/x402</h3><p>Strong 5-workflow CI, missing root SECURITY.md, conflicting MIT/ISC/Apache-2.0 licenses across packages, and undocumented replay/rate-limit rules.</p><a class="link" href="./w56_mcp_audits/m3-05_bofai_x402.html">Open audit report</a></article>
+        <article class="card hub-card"><div class="meta">Collection overview</div><h3>Security Reviews Hub (Part 1)</h3><p>Five read-only hygiene scorecards across active MCP and x402 repos, backed by SolGuard v1.6.0 and PR #104.</p><a class="link" href="./w56_mcp_audits/index.html">Open collection &rarr;</a></article>
+        <article class="card"><div class="meta">TypeScript &middot; 65/100</div><h3>nirholas/x402-deploy</h3><p>Inactive markdown workflow file, proprietary license wording, missing server.json, and receipt docs.</p><a class="link" href="./w56_mcp_audits/m3-01_nirholas_x402_deploy.html">Read report &rarr;</a></article>
+        <article class="card"><div class="meta">TypeScript &middot; 70/100</div><h3>Zenidp/solinkify-mcp</h3><p>Missing SECURITY.md, CI skipping npm test, float usd6 rounding, and undocumented 60s timeout.</p><a class="link" href="./w56_mcp_audits/m3-02_zenidp_solinkify_mcp.html">Read report &rarr;</a></article>
+        <article class="card"><div class="meta">JavaScript &middot; 30/100</div><h3>edkdev/defi-trading-mcp</h3><p>Missing root LICENSE, test.js, and .env.example, no PR CI gate or Zod checks, and Node 18 publish.</p><a class="link" href="./w56_mcp_audits/m3-03_edkdev_defi_trading_mcp.html">Read report &rarr;</a></article>
+        <article class="card"><div class="meta">TypeScript &middot; 65/100</div><h3>kaditang/agent-wallet-mcp</h3><p>Retired hosted backend (local stdio 0.4.0), strong tests and SECURITY.md, PR CI gap, and RPC timeout docs.</p><a class="link" href="./w56_mcp_audits/m3-04_kaditang_agent_wallet_mcp.html">Read report &rarr;</a></article>
+        <article class="card"><div class="meta">TypeScript &middot; 70/100</div><h3>BofAI/x402</h3><p>Solid 5-workflow CI, missing root SECURITY.md, conflicting monorepo licenses, and replay doc gaps.</p><a class="link" href="./w56_mcp_audits/m3-05_bofai_x402.html">Read report &rarr;</a></article>
       </div>
     </section>
+
     <section id="w56_code2video">
-      <h2>Wave 56 — Top 5 Bespoke Code2Video 60s Launch Storyboards ($500&ndash;$1,500)</h2>
+      <div class="sec-head">
+        <h2>60-Second Launch Storyboards (Part 1)</h2>
+        <span class="sec-count">5 product storyboards</span>
+      </div>
       <div class="grid">
-        <article class="card"><div class="meta">W56 &middot; MINE 4 HUB &middot; 5/5 LIVE</div><h3>Wave 56 Storyboard Hub</h3><p>Interactive 4-act 16:9 launch video storyboards mapped to real features across AI, MCP, and Solana startups using HTML, SVG, and FFmpeg.</p><a class="link" href="./w56_code2video/index.html">Open storyboard hub</a></article>
-        <article class="card"><div class="meta">M4-01 &middot; AI / MCP &middot; $500</div><h3>Realdetector MCP</h3><p>60s storyboard covering 4-modal forensics, 2-layer prompt-injection firewall, zero-retention edge scans, and Ed25519 JWS receipts.</p><a class="link" href="./w56_code2video/m4-01_realdetector_mcp.html">Open storyboard</a></article>
-        <article class="card"><div class="meta">M4-04 &middot; MCP GATEWAY &middot; $950</div><h3>AnywhereMCP</h3><p>60s storyboard covering the v1.0.2 browser console at 127.0.0.1:8932, Approve once / Reject flow, and scoped client connection tokens.</p><a class="link" href="./w56_code2video/m4-04_anywheremcp.html">Open storyboard</a></article>
-        <article class="card"><div class="meta">M4-05 &middot; FAILURE MEMORY &middot; $950</div><h3>MisakaNet</h3><p>60s storyboard covering 1,501 D1-backed failure-recovery lessons, BM25+RRF remote MCP search with no signup, and one-command setup.</p><a class="link" href="./w56_code2video/m4-05_misakanet.html">Open storyboard</a></article>
-        <article class="card"><div class="meta">M4-06 &middot; RUST DESKTOP &middot; $1,500</div><h3>Muxin</h3><p>60s storyboard condensing 41 screenshots into one mute-first clip covering persistent agents, 4K desktops, P2P share, and 90+ MCP tools.</p><a class="link" href="./w56_code2video/m4-06_muxin_dev.html">Open storyboard</a></article>
-        <article class="card"><div class="meta">M4-12 &middot; AGENT PAYMENTS &middot; $950</div><h3>Provably</h3><p>60s storyboard mapped to Stripe Testnet and Solana Devnet sandbox, POST /v1/payments/authorize, policy firewall, and pay-on-proof escrow.</p><a class="link" href="./w56_code2video/m4-12_provably.html">Open storyboard</a></article>
+        <article class="card hub-card"><div class="meta">Collection overview</div><h3>Launch Storyboards Hub (Part 1)</h3><p>Five four-act 16:9 launch video treatments mapped to real features across AI, MCP, and Solana startups.</p><a class="link" href="./w56_code2video/index.html">Open collection &rarr;</a></article>
+        <article class="card"><div class="meta">AI / MCP security</div><h3>Realdetector MCP</h3><p>Four-modal forensics, two-layer firewall, zero-retention edge scans, and Ed25519 JWS receipts.</p><a class="link" href="./w56_code2video/m4-01_realdetector_mcp.html">View storyboard &rarr;</a></article>
+        <article class="card"><div class="meta">MCP gateway</div><h3>AnywhereMCP</h3><p>Local console at 127.0.0.1:8932, Approve once or Reject flow, and scoped client connection tokens.</p><a class="link" href="./w56_code2video/m4-04_anywheremcp.html">View storyboard &rarr;</a></article>
+        <article class="card"><div class="meta">Agent memory</div><h3>MisakaNet</h3><p>1,501 D1-backed failure lessons, BM25+RRF remote MCP search with no signup, and one-line setup.</p><a class="link" href="./w56_code2video/m4-05_misakanet.html">View storyboard &rarr;</a></article>
+        <article class="card"><div class="meta">Rust desktop</div><h3>Muxin</h3><p>One short clip covering persistent agents, 4K desktops, P2P sharing, and 90+ MCP tools.</p><a class="link" href="./w56_code2video/m4-06_muxin_dev.html">View storyboard &rarr;</a></article>
+        <article class="card"><div class="meta">Agent payments</div><h3>Provably</h3><p>Stripe Testnet and Solana Devnet sandbox, authorize endpoint, policy firewall, and escrow.</p><a class="link" href="./w56_code2video/m4-12_provably.html">View storyboard &rarr;</a></article>
       </div>
     </section>
+
     <section id="w55_b2b">
-      <h2>Wave 55 — Final 10 Wave 50 US/AU/UK SMB Mobile Demos (52/52 Complete)</h2>
+      <div class="sec-head">
+        <h2>Regional Contractor Previews: Extended Set</h2>
+        <span class="sec-count">10 contractor sites</span>
+      </div>
       <div class="grid">
-        <article class="card"><div class="meta">W55 · HUB · 10/10 100/100</div><h3>Wave 55 Concept Hub</h3><p>Overview of the final ten bespoke mobile-first previews completing 15/15 Wave 50 and 52/52 full pipeline coverage across US, AU, and UK trades.</p><a class="link" href="./w55_b2b/index.html">Open Wave 55 hub</a></article>
-        <article class="card"><div class="meta">W50-03 · US · HVAC · 100/100</div><h3>Hendricks Heating &amp; Air Conditioning</h3><p>Grand Rapids, MI mobile preview for heating, cooling, and heat pumps with single H1, (616) 452-6064 tap-to-call, service form, and HVACBusiness schema.</p><a class="link" href="./w55_b2b/w50-03_hendricks_hvac_grand_rapids.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W50-04 · US · Roofing · 100/100</div><h3>Bauer Roofing, Siding, Windows &amp; Doors</h3><p>Dayton, OH mobile preview for roofing and exterior remodeling with (937) 298-3100 call CTAs, estimate form, og:image, and RoofingContractor schema.</p><a class="link" href="./w55_b2b/w50-04_bauer_roofing_dayton.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W50-05 · US · Garage Door · 100/100</div><h3>Dad &amp; Daughter Garage Doors</h3><p>Nashville and Brentwood, TN mobile preview with verified 615-422-5800 and 423-440-8004 voice lines, fast repair request card, and local schema.</p><a class="link" href="./w55_b2b/w50-05_dad_daughter_garage_nashville.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W50-08 · AU · Electrical · 100/100</div><h3>A L Parker Electrical</h3><p>Bendigo, VIC mobile preview for A-Grade electricians (REC 25590) with single H1, meta description, 0409 866 197 call CTAs, and Electrician schema.</p><a class="link" href="./w55_b2b/w50-08_al_parker_electrical_bendigo.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W50-09 · AU · Tree Service · 100/100</div><h3>Arbscape</h3><p>Launceston, TAS mobile preview for qualified arborists with clean H1, og:image, 0416 064 837 call CTAs, quote form, and LocalBusiness schema.</p><a class="link" href="./w55_b2b/w50-09_arbscape_launceston.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W50-10 · AU · Roofing · 100/100</div><h3>Coverage By Design</h3><p>Gold Coast, QLD mobile preview for roof restoration and painting with lightweight layout, 0468 074 800 CTAs, quote form, and RoofingContractor schema.</p><a class="link" href="./w55_b2b/w50-10_coverage_by_design_gold_coast.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W50-12 · UK · Tree Service · 100/100</div><h3>Downlands Tree Surgery</h3><p>Wiltshire, Bath, and Somerset mobile preview with unlocked zoom, single H1, verified office and mobile voice links, quote form, and local schema.</p><a class="link" href="./w55_b2b/w50-12_downlands_tree_wiltshire.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W50-13 · UK · Garage Door · 100/100</div><h3>Solent Garage Doors</h3><p>Southampton, UK mobile preview for door supply, repairs, and automation with full alt text, 01489 786273 call CTAs, og:image, and local schema.</p><a class="link" href="./w55_b2b/w50-13_solent_garage_southampton.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W50-14 · UK · HVAC · 100/100</div><h3>Atkins Air Conditioning</h3><p>Nottingham, UK mobile preview for domestic and commercial air conditioning with compact enquiry card, 07361 589687 CTAs, and HVACBusiness schema.</p><a class="link" href="./w55_b2b/w50-14_atkins_ac_nottingham.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W50-15 · UK · Electrical · 100/100</div><h3>ELB Electrical Gloucester Ltd</h3><p>Gloucester, UK mobile preview for NICEIC electricians with repeat 07760 885788 call CTAs, og:image preview, lightweight HTML, and Electrician schema.</p><a class="link" href="./w55_b2b/w50-15_elb_electrical_gloucester.html">Open mobile preview</a></article>
+        <article class="card hub-card"><div class="meta">Collection overview</div><h3>Extended Previews Hub</h3><p>Ten mobile redesign concepts for heating, roofing, garage door, electrical, and tree care firms in the US, AU, and UK.</p><a class="link" href="./w55_b2b/index.html">Open collection &rarr;</a></article>
+        <article class="card"><div class="meta">US &middot; HVAC</div><h3>Hendricks Heating &amp; Air Conditioning</h3><p>Grand Rapids, MI. Clean heading order, direct (616) 452-6064 calling, and a homepage service form.</p><a class="link" href="./w55_b2b/w50-03_hendricks_hvac_grand_rapids.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">US &middot; Roofing</div><h3>Bauer Roofing, Siding, Windows &amp; Doors</h3><p>Dayton, OH. Direct (937) 298-3100 calling, estimate request form, and share preview image.</p><a class="link" href="./w55_b2b/w50-04_bauer_roofing_dayton.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">US &middot; Garage Door</div><h3>Dad &amp; Daughter Garage Doors</h3><p>Nashville and Brentwood, TN. Verified 615-422-5800 and 423-440-8004 voice lines plus a repair form.</p><a class="link" href="./w55_b2b/w50-05_dad_daughter_garage_nashville.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">AU &middot; Electrical</div><h3>A L Parker Electrical</h3><p>Bendigo, VIC. Clean single heading, search summary, 0409 866 197 call buttons, and photo labels.</p><a class="link" href="./w55_b2b/w50-08_al_parker_electrical_bendigo.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">AU &middot; Tree Service</div><h3>Arbscape</h3><p>Launceston, TAS. Tidy headings, share image, 0416 064 837 call buttons, and a short quote form.</p><a class="link" href="./w55_b2b/w50-09_arbscape_launceston.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">AU &middot; Roofing</div><h3>Coverage By Design</h3><p>Gold Coast, QLD. Lightweight layout, 29 new photo labels, 0468 074 800 calling, and quote form.</p><a class="link" href="./w55_b2b/w50-10_coverage_by_design_gold_coast.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">UK &middot; Tree Service</div><h3>Downlands Tree Surgery</h3><p>Wiltshire, Bath, and Somerset. Unlocked zoom, single heading, direct call buttons, and quote form.</p><a class="link" href="./w55_b2b/w50-12_downlands_tree_wiltshire.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">UK &middot; Garage Door</div><h3>Solent Garage Doors</h3><p>Southampton. Full image labels, 01489 786273 call buttons, and clean repair and supply layout.</p><a class="link" href="./w55_b2b/w50-13_solent_garage_southampton.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">UK &middot; HVAC</div><h3>Atkins Air Conditioning</h3><p>Nottingham. Compact enquiry card, 07361 589687 call links, and 14 labeled service photos.</p><a class="link" href="./w55_b2b/w50-14_atkins_ac_nottingham.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">UK &middot; Electrical</div><h3>ELB Electrical Gloucester Ltd</h3><p>Gloucester. Repeat 07760 885788 mobile buttons, share preview image, and lightweight layout.</p><a class="link" href="./w55_b2b/w50-15_elb_electrical_gloucester.html">View preview &rarr;</a></article>
       </div>
     </section>
+
     <section id="w52_b2b">
-      <h2>Wave 52 — Top 5 Wave 50 US/AU/UK SMB Mobile Demos</h2>
+      <div class="sec-head">
+        <h2>Regional Contractor Previews: Priority Set</h2>
+        <span class="sec-count">5 contractor sites</span>
+      </div>
       <div class="grid">
-        <article class="card"><div class="meta">W52 · HUB · 5/5 100/100</div><h3>Wave 52 Concept Hub</h3><p>Overview of five bespoke mobile-first previews built for UK, US, and Australian roofing, electrical, tree care, garage door, and HVAC contractors.</p><a class="link" href="./w52_b2b/index.html">Open Wave 52 hub</a></article>
-        <article class="card"><div class="meta">W50-11 · UK · Roofing · 100/100</div><h3>Coventry Roofs and Trims</h3><p>Coventry, UK mobile preview for new roofs, fascias, and roofline trims with one-tap 024 7661 0400 calling, quotation form, and RoofingContractor schema.</p><a class="link" href="./w52_b2b/w50-11_coventry_roofs_trims.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W50-01 · US · Electrical · 100/100</div><h3>Duball Electric, Inc.</h3><p>Cedar Rapids, IA mobile preview for commercial and residential electrical service with unlocked pinch-zoom, 319-368-1393 tel: CTAs, and Electrician schema.</p><a class="link" href="./w52_b2b/w50-01_duball_electric_cedar_rapids.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W50-02 · US · Tree Service · 100/100</div><h3>Bowler&#x27;s Tree Service</h3><p>Richmond, VA mobile preview for tree removal, stump removal, and crane service with one-tap 804-980-6101 dialing, estimate form, and LandscapingBusiness schema.</p><a class="link" href="./w52_b2b/w50-02_bowlers_tree_service_richmond.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W50-06 · AU · Garage Door · 100/100</div><h3>Moss Garage Door Repairs</h3><p>Newcastle, NSW mobile preview for garage door repairs and emergency call-outs with unlocked zoom, 0419 335 581 callback form, and lightweight static code.</p><a class="link" href="./w52_b2b/w50-06_moss_garage_door_newcastle.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W50-07 · AU · HVAC · 100/100</div><h3>Ice Ice Baby Air</h3><p>Cairns, QLD mobile preview for air conditioning installation, repairs, and servicing with one-tap 0417 776 791 CTAs, quote form, and HVACBusiness schema.</p><a class="link" href="./w52_b2b/w50-07_ice_ice_baby_air_cairns.html">Open mobile preview</a></article>
+        <article class="card hub-card"><div class="meta">Collection overview</div><h3>Priority Previews Hub</h3><p>Five mobile redesigns focused on UK, US, and Australian trade sites that needed clearer phone layouts.</p><a class="link" href="./w52_b2b/index.html">Open collection &rarr;</a></article>
+        <article class="card"><div class="meta">UK &middot; Roofing</div><h3>Coventry Roofs and Trims</h3><p>Coventry. Proper phone scaling, one-tap 024 7661 0400 calling, and a short quotation form.</p><a class="link" href="./w52_b2b/w50-11_coventry_roofs_trims.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">US &middot; Electrical</div><h3>Duball Electric, Inc.</h3><p>Cedar Rapids, IA. Unlocked pinch-to-zoom, 319-368-1393 voice call links, and cleaner search tags.</p><a class="link" href="./w52_b2b/w50-01_duball_electric_cedar_rapids.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">US &middot; Tree Service</div><h3>Bowler&#x27;s Tree Service</h3><p>Richmond, VA. Direct 804-980-6101 dialing, tidy headings, expanded summary, and estimate form.</p><a class="link" href="./w52_b2b/w50-02_bowlers_tree_service_richmond.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">AU &middot; Garage Door</div><h3>Moss Garage Door Repairs</h3><p>Newcastle, NSW. Unlocked zoom, 0419 335 581 callback form, and fast static HTML.</p><a class="link" href="./w52_b2b/w50-06_moss_garage_door_newcastle.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">AU &middot; HVAC</div><h3>Ice Ice Baby Air</h3><p>Cairns, QLD. Clear main heading, one-tap 0417 776 791 calling, photo labels, and quote form.</p><a class="link" href="./w52_b2b/w50-07_ice_ice_baby_air_cairns.html">View preview &rarr;</a></article>
       </div>
     </section>
+
     <section id="w51_b2b">
-      <h2>Wave 51 — Final 5 US/AU/UK SMB Mobile Demos (Wave 46 15/15 Complete)</h2>
+      <div class="sec-head">
+        <h2>US, Australia &amp; UK Trade Concepts: Final 5</h2>
+        <span class="sec-count">5 contractor sites</span>
+      </div>
       <div class="grid">
-        <article class="card"><div class="meta">W51 · HUB · 5/5 100/100</div><h3>Wave 51 Concept Hub</h3><p>Overview of the final five bespoke US, AU, and UK mobile-first concept redesigns completing all 15/15 Wave 46 trade previews.</p><a class="link" href="./w51_b2b/index.html">Open Wave 51 hub</a></article>
-        <article class="card"><div class="meta">W46-01 · US · Roofing · 100/100</div><h3>AAA Roofing Company, Inc.</h3><p>Des Moines, IA mobile concept adding meta description, extra one-tap 515-282-6510 tel: CTAs, quote form, and RoofingContractor schema.</p><a class="link" href="./w51_b2b/w46-01_aaa_roofing_des_moines.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W46-03 · US · HVAC · 100/100</div><h3>Millard Heating &amp; Cooling</h3><p>Omaha, NE mobile concept slimming 152 KB to 17.3 KB, adding og:image, full image alt text, unobstructed call CTAs, and HVACBusiness schema.</p><a class="link" href="./w51_b2b/w46-03_millard_hvac_omaha.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W46-07 · AU · Roofing · 100/100</div><h3>Prompt Roofing</h3><p>Perth, WA mobile concept updating the 2017 copyright footer to 2027, adding canonical, OG tags, full image alt text, and RoofingContractor schema.</p><a class="link" href="./w51_b2b/w46-07_prompt_roofing_perth.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W46-13 · UK · HVAC · 100/100</div><h3>Ashton Air</h3><p>Bristol, UK mobile concept consolidating 4 duplicate H1 tags to 1, adding full image alt text, enquiry form, and HVACBusiness schema.</p><a class="link" href="./w51_b2b/w46-13_ashton_air_bristol.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W46-14 · UK · Electrical · 100/100</div><h3>Preston Electrical Ltd</h3><p>Thirsk &amp; Huddersfield, Yorkshire mobile concept adding verified dual-office tel: links (01845 587500 / 01484 644000), single H1, enquiry form, OG tags, and Electrician schema.</p><a class="link" href="./w51_b2b/w46-14_preston_electrical_yorkshire.html">Open mobile preview</a></article>
+        <article class="card hub-card"><div class="meta">Collection overview</div><h3>Trade Concepts Hub</h3><p>Five mobile redesign concepts for roofing, heating, cooling, and electrical contractors in three countries.</p><a class="link" href="./w51_b2b/index.html">Open collection &rarr;</a></article>
+        <article class="card"><div class="meta">US &middot; Roofing</div><h3>AAA Roofing Company, Inc.</h3><p>Des Moines, IA. Repeat 515-282-6510 call buttons, search summary, and quick quote form.</p><a class="link" href="./w51_b2b/w46-01_aaa_roofing_des_moines.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">US &middot; HVAC</div><h3>Millard Heating &amp; Cooling</h3><p>Omaha, NE. Slims a 152 KB page down to 17.3 KB with full photo descriptions and unobstructed call buttons.</p><a class="link" href="./w51_b2b/w46-03_millard_hvac_omaha.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">AU &middot; Roofing</div><h3>Prompt Roofing</h3><p>Perth, WA. Updates the 2017 footer to 2027, adds search and link tags, and labels site photos.</p><a class="link" href="./w51_b2b/w46-07_prompt_roofing_perth.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">UK &middot; HVAC</div><h3>Ashton Air</h3><p>Bristol. Simplifies four stacked headings into one, labels 12 photos, and adds an enquiry form.</p><a class="link" href="./w51_b2b/w46-13_ashton_air_bristol.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">UK &middot; Electrical</div><h3>Preston Electrical Ltd</h3><p>Thirsk &amp; Huddersfield. Both office numbers wired for calling (01845 587500 / 01484 644000) plus enquiry form.</p><a class="link" href="./w51_b2b/w46-14_preston_electrical_yorkshire.html">View preview &rarr;</a></article>
       </div>
     </section>
+
     <section id="w50_b2b">
-      <h2>Wave 50 — Next 5 US/AU/UK SMB Mobile Demos</h2>
+      <div class="sec-head">
+        <h2>US, Australia &amp; UK Trade Concepts: Set 2</h2>
+        <span class="sec-count">5 contractor sites</span>
+      </div>
       <div class="grid">
-        <article class="card"><div class="meta">W50 · HUB · 5/5 100/100</div><h3>Wave 50 Concept Hub</h3><p>Overview of the next five bespoke US, AU, and UK mobile-first concept redesigns with verified corporate MX and real HTML defect summaries.</p><a class="link" href="./w50_b2b/index.html">Open Wave 50 hub</a></article>
-        <article class="card"><div class="meta">W46-05 · US · Electrical · 100/100</div><h3>EZ Electric</h3><p>Salt Lake City, UT mobile concept restoring a clear H1, trimming 21 JS and 30 CSS external files, and adding an estimate form plus Electrician schema.</p><a class="link" href="./w50_b2b/w46-05_ez_electric_salt_lake.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W46-06 · AU · Roofing · 100/100</div><h3>Hindmarsh Roofing</h3><p>Adelaide, SA mobile concept replacing a 402 KB payload with a fast 16 KB page, clear H1, quote form, alt text coverage, and RoofingContractor schema.</p><a class="link" href="./w50_b2b/w46-06_hindmarsh_roofing_adelaide.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W46-10 · AU · Electrical · 100/100</div><h3>Independent Electrical Contractors</h3><p>Hobart, TAS mobile concept unlocking pinch-to-zoom viewport settings, adding extra one-tap tel: CTAs, full image alt text, and Electrician schema.</p><a class="link" href="./w50_b2b/w46-10_independent_electrical_hobart.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W46-08 · AU · HVAC · 100/100</div><h3>Mason Geelong</h3><p>Geelong, VIC mobile concept adding a clear H1, og:image metadata, full image alt text, lightweight layout, and HVACBusiness schema.</p><a class="link" href="./w50_b2b/w46-08_mason_geelong_hvac.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W46-15 · UK · Electrical · 100/100</div><h3>Norwich Electrical Ltd</h3><p>Norwich, UK mobile concept turning 01603 488298 into one-tap tel: links, fixing duplicate H1 tags, adding an enquiry form, and Electrician schema.</p><a class="link" href="./w50_b2b/w46-15_norwich_electrical_norwich.html">Open mobile preview</a></article>
+        <article class="card hub-card"><div class="meta">Collection overview</div><h3>Trade Concepts Set 2 Hub</h3><p>Mobile-first previews for five regional electrical, roofing, and HVAC businesses.</p><a class="link" href="./w50_b2b/index.html">Open collection &rarr;</a></article>
+        <article class="card"><div class="meta">US &middot; Electrical</div><h3>EZ Electric</h3><p>Salt Lake City, UT. Clear main heading, drops heavy script bundles, and adds an estimate form.</p><a class="link" href="./w50_b2b/w46-05_ez_electric_salt_lake.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">AU &middot; Roofing</div><h3>Hindmarsh Roofing</h3><p>Adelaide, SA. Cuts a 402 KB page down to 16 KB with clear headings, alt text, and a quote form.</p><a class="link" href="./w50_b2b/w46-06_hindmarsh_roofing_adelaide.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">AU &middot; Electrical</div><h3>Independent Electrical Contractors</h3><p>Hobart, TAS. Unlocks pinch-to-zoom, adds extra tap-to-call buttons, and labels site photos.</p><a class="link" href="./w50_b2b/w46-10_independent_electrical_hobart.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">AU &middot; HVAC</div><h3>Mason Geelong</h3><p>Geelong, VIC. Adds a clear heading, share preview image, photo labels, and lighter mobile code.</p><a class="link" href="./w50_b2b/w46-08_mason_geelong_hvac.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">UK &middot; Electrical</div><h3>Norwich Electrical Ltd</h3><p>Norwich. Clickable 01603 488298 phone links, cleaned-up headings, and a simple enquiry form.</p><a class="link" href="./w50_b2b/w46-15_norwich_electrical_norwich.html">View preview &rarr;</a></article>
       </div>
     </section>
+
     <section id="w50_kits">
-      <h2>Wave 50 — Security Audit &amp; Launch Video Showcases</h2>
+      <div class="sec-head">
+        <h2>Security Review &amp; Video Studio Samples</h2>
+        <span class="sec-count">2 studio samples</span>
+      </div>
       <div class="grid">
-        <article id="w50_mcp_audit" class="card"><div class="meta">W50 · MINE 3 · DEFENSIVE AUDIT</div><h3>Sample MCP &amp; x402 Security Audit</h3><p>Read-only 10-point readiness scorecard, remediation diffs, PaySem D1-D9 mapping, and offline SHA-256 refusal receipt check backed by SolGuard v1.6.0 ($750 / $1,500 / $2,500).</p><a class="link" href="./w50_mcp_audit/sample_mcp_security_audit.html">Open sample report</a></article>
-        <article id="w50_code2video" class="card"><div class="meta">W50 · MINE 4 · 1080P EXPLAINERS</div><h3>Code-to-Video Launch Studio</h3><p>Deterministic HTML, SVG, and FFmpeg 1920&times;1080 30fps launch explainers (H.264, AAC -19 dB, faststart) with interactive 4-act storyboard and async brief builder ($500 / $950 / $1,500).</p><a class="link" href="./w50_code2video/index.html">Open studio showcase</a></article>
+        <article id="w50_mcp_audit" class="card hub-card"><div class="meta">Security review sample</div><h3>Sample MCP &amp; x402 Security Audit</h3><p>Read-only 10-point scorecard, remediation diffs, and offline SHA-256 refusal receipt check backed by SolGuard v1.6.0 ($750, $1,500, or $2,500).</p><a class="link" href="./w50_mcp_audit/sample_mcp_security_audit.html">Open sample report &rarr;</a></article>
+        <article id="w50_code2video" class="card hub-card"><div class="meta">Video studio sample</div><h3>Code-to-Video Launch Studio</h3><p>HTML, SVG, and FFmpeg 1920&times;1080 30fps product explainers with a four-act storyboard and simple brief builder ($500, $950, or $1,500).</p><a class="link" href="./w50_code2video/index.html">Open studio page &rarr;</a></article>
       </div>
     </section>
+
     <section id="w47_b2b">
-      <h2>Wave 47 — 5 New US/AU/UK SMB Mobile Demos</h2>
+      <div class="sec-head">
+        <h2>US, Australia &amp; UK Trade Concepts: Set 1</h2>
+        <span class="sec-count">5 contractor sites</span>
+      </div>
       <div class="grid">
-        <article class="card"><div class="meta">W47 · HUB · 5/5 100/100</div><h3>Wave 47 Concept Hub</h3><p>Overview of all five bespoke US, AU, and UK mobile-first concept redesigns with verified HTML defect summaries.</p><a class="link" href="./w47_b2b/index.html">Open Wave 47 hub</a></article>
-        <article class="card"><div class="meta">W46-04 · US · HVAC · 100/100</div><h3>White &amp; Williams Co. Inc.</h3><p>Asheville, NC mobile concept fixing the mismatched tap-to-call link, adding HVACBusiness schema, callback form, and OG tags.</p><a class="link" href="./w47_b2b/w46-04_white_williams_hvac_asheville.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W46-09 · AU · Electrical · 100/100</div><h3>ACT In-Line Electrical</h3><p>Canberra, ACT mobile concept removing the leftover placeholder H1, adding canonical, OG tags, and Electrician schema.</p><a class="link" href="./w47_b2b/w46-09_act_inline_electrical_canberra.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W46-02 · US · Roofing · 100/100</div><h3>Barton Roofing</h3><p>Spokane, WA mobile concept adding viewport meta, one-tap tel: link, estimate form, canonical, OG, and RoofingContractor schema.</p><a class="link" href="./w47_b2b/w46-02_barton_roofing_spokane.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W46-11 · UK · Roofing · 100/100</div><h3>Paul Eshelby Roofing</h3><p>Sheffield, UK mobile concept adding H1, one-tap tel: calling, meta description, enquiry form, and RoofingContractor schema.</p><a class="link" href="./w47_b2b/w46-11_paul_eshelby_roofing_sheffield.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">W46-12 · UK · HVAC · 100/100</div><h3>Cardiff Cooling</h3><p>Cardiff, UK mobile concept replacing generic Home title and Gallery H1, adding meta description, OG tags, and image alt text.</p><a class="link" href="./w47_b2b/w46-12_cardiff_cooling_hvac_cardiff.html">Open mobile preview</a></article>
+        <article class="card hub-card"><div class="meta">Collection overview</div><h3>Trade Concepts Set 1 Hub</h3><p>Initial group of five mobile redesign previews for local HVAC, electrical, and roofing businesses.</p><a class="link" href="./w47_b2b/index.html">Open collection &rarr;</a></article>
+        <article class="card"><div class="meta">US &middot; HVAC</div><h3>White &amp; Williams Co. Inc.</h3><p>Asheville, NC. Fixes the mismatched tap-to-call link, adds a callback form, and cleans up share tags.</p><a class="link" href="./w47_b2b/w46-04_white_williams_hvac_asheville.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">AU &middot; Electrical</div><h3>ACT In-Line Electrical</h3><p>Canberra, ACT. Removes leftover placeholder heading text and adds clean search and share tags.</p><a class="link" href="./w47_b2b/w46-09_act_inline_electrical_canberra.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">US &middot; Roofing</div><h3>Barton Roofing</h3><p>Spokane, WA. Adds mobile scaling, one-tap calling, an estimate form, and search details.</p><a class="link" href="./w47_b2b/w46-02_barton_roofing_spokane.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">UK &middot; Roofing</div><h3>Paul Eshelby Roofing</h3><p>Sheffield. Adds a main heading, tap-to-call link, search summary, and a simple enquiry form.</p><a class="link" href="./w47_b2b/w46-11_paul_eshelby_roofing_sheffield.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">UK &middot; HVAC</div><h3>Cardiff Cooling</h3><p>Cardiff. Replaces generic title and heading labels, adds a search summary, and labels photos.</p><a class="link" href="./w47_b2b/w46-12_cardiff_cooling_hvac_cardiff.html">View preview &rarr;</a></article>
       </div>
     </section>
+
     <section id="v2_1229">
-      <h2>Dec 29, 2026 Batch (12 US B2B Previews)</h2>
+      <div class="sec-head">
+        <h2>US Local Service Previews, Late December</h2>
+        <span class="sec-count">12 mobile sites</span>
+      </div>
       <div class="grid">
-        <article class="card"><div class="meta">V2_1229 · 390×844</div><h3>JTS Plumbing Services LLC</h3><p>JTS Plumbing Services LLC mobile preview for Meridianville, AL.</p><a class="link" href="./v2_1229/d29-01_jts_plumbing_meridianville_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1229 · 390×844</div><h3>SMART Roof Plus</h3><p>SMART Roof Plus mobile preview for Sparta, MO.</p><a class="link" href="./v2_1229/d29-02_smart_roof_plus_sparta_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1229 · 390×844</div><h3>River Dental</h3><p>River Dental mobile preview for Fayetteville, AR.</p><a class="link" href="./v2_1229/d29-03_river_dental_fayetteville_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1229 · 390×844</div><h3>Priority One Heating &amp; Air</h3><p>Priority One Heating &amp; Air mobile preview for Eugene, OR.</p><a class="link" href="./v2_1229/d29-04_priority_one_eugene_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1229 · 390×844</div><h3>Climate Pros of Northern Nevada</h3><p>Climate Pros of Northern Nevada mobile preview for Reno, NV.</p><a class="link" href="./v2_1229/d29-05_climate_pros_reno_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1229 · 390×844</div><h3>Home Solutions of Nebraska</h3><p>Home Solutions of Nebraska mobile preview for Lincoln, NE.</p><a class="link" href="./v2_1229/d29-06_home_solutions_lincoln_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1229 · 390×844</div><h3>Amped Electric, LLC</h3><p>Amped Electric, LLC mobile preview for North Charleston, SC.</p><a class="link" href="./v2_1229/d29-07_amped_electric_charleston_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1229 · 390×844</div><h3>Oberlander Electric Company</h3><p>Oberlander Electric Company mobile preview for Mossville, IL.</p><a class="link" href="./v2_1229/d29-08_oberlander_electric_peoria_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1229 · 390×844</div><h3>Dale&#x27;s Roofing Inc.</h3><p>Dale&#x27;s Roofing Inc. mobile preview for Rogersville, MO.</p><a class="link" href="./v2_1229/d29-09_dales_roofing_rogersville_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1229 · 390×844</div><h3>All Hours Air</h3><p>All Hours Air mobile preview for Sparks, NV.</p><a class="link" href="./v2_1229/d29-10_all_hours_air_sparks_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1229 · 390×844</div><h3>Mountain West Heating &amp; Air</h3><p>Mountain West Heating &amp; Air mobile preview for New Washoe City, NV.</p><a class="link" href="./v2_1229/d29-11_mountain_west_washoe_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1229 · 390×844</div><h3>Sequoyah Dental</h3><p>Sequoyah Dental mobile preview for Fayetteville, AR.</p><a class="link" href="./v2_1229/d29-12_sequoyah_dental_fayetteville_mobile.html">Open mobile preview</a></article>
+        <article class="card"><div class="meta">Alabama &middot; Mobile</div><h3>JTS Plumbing Services LLC</h3><p>Meridianville, AL.</p><a class="link" href="./v2_1229/d29-01_jts_plumbing_meridianville_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Missouri &middot; Mobile</div><h3>SMART Roof Plus</h3><p>Sparta, MO.</p><a class="link" href="./v2_1229/d29-02_smart_roof_plus_sparta_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Arkansas &middot; Mobile</div><h3>River Dental</h3><p>Fayetteville, AR.</p><a class="link" href="./v2_1229/d29-03_river_dental_fayetteville_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Oregon &middot; Mobile</div><h3>Priority One Heating &amp; Air</h3><p>Eugene, OR.</p><a class="link" href="./v2_1229/d29-04_priority_one_eugene_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Nevada &middot; Mobile</div><h3>Climate Pros of Northern Nevada</h3><p>Reno, NV.</p><a class="link" href="./v2_1229/d29-05_climate_pros_reno_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Nebraska &middot; Mobile</div><h3>Home Solutions of Nebraska</h3><p>Lincoln, NE.</p><a class="link" href="./v2_1229/d29-06_home_solutions_lincoln_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">South Carolina &middot; Mobile</div><h3>Amped Electric, LLC</h3><p>North Charleston, SC.</p><a class="link" href="./v2_1229/d29-07_amped_electric_charleston_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Illinois &middot; Mobile</div><h3>Oberlander Electric Company</h3><p>Mossville, IL.</p><a class="link" href="./v2_1229/d29-08_oberlander_electric_peoria_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Missouri &middot; Mobile</div><h3>Dale&#x27;s Roofing Inc.</h3><p>Rogersville, MO.</p><a class="link" href="./v2_1229/d29-09_dales_roofing_rogersville_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Nevada &middot; Mobile</div><h3>All Hours Air</h3><p>Sparks, NV.</p><a class="link" href="./v2_1229/d29-10_all_hours_air_sparks_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Nevada &middot; Mobile</div><h3>Mountain West Heating &amp; Air</h3><p>New Washoe City, NV.</p><a class="link" href="./v2_1229/d29-11_mountain_west_washoe_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Arkansas &middot; Mobile</div><h3>Sequoyah Dental</h3><p>Fayetteville, AR.</p><a class="link" href="./v2_1229/d29-12_sequoyah_dental_fayetteville_mobile.html">View preview &rarr;</a></article>
       </div>
     </section>
+
     <section id="v2_1228">
-      <h2>Dec 28, 2026 Batch (10 US B2B Previews)</h2>
+      <div class="sec-head">
+        <h2>US Local Service Previews, December 28</h2>
+        <span class="sec-count">10 mobile sites</span>
+      </div>
       <div class="grid">
-        <article class="card"><div class="meta">V2_1228 · 390×844</div><h3>Titan Heating &amp; Air</h3><p>Titan Heating &amp; Air mobile service preview for Chattanooga, TN.</p><a class="link" href="./v2_1228/d28-01_titan_heating_chattanooga_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1228 · 390×844</div><h3>JRD Electric</h3><p>JRD Electric mobile service preview for Colorado Springs, CO.</p><a class="link" href="./v2_1228/d28-02_jrd_electric_colorado_springs_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1228 · 390×844</div><h3>Howe, Inc.</h3><p>Howe, Inc. mobile service preview for Sioux Falls, SD.</p><a class="link" href="./v2_1228/d28-03_howe_inc_sioux_falls_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1228 · 390×844</div><h3>Action Exteriors</h3><p>Action Exteriors mobile service preview for Greenville, SC.</p><a class="link" href="./v2_1228/d28-04_action_exteriors_greenville_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1228 · 390×844</div><h3>VersaCon Roofing</h3><p>VersaCon Roofing mobile service preview for Mulvane, KS.</p><a class="link" href="./v2_1228/d28-05_versacon_roofing_wichita_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1228 · 390×844</div><h3>Good Light Electric</h3><p>Good Light Electric mobile service preview for Colorado Springs, CO.</p><a class="link" href="./v2_1228/d28-06_good_light_electric_co_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1228 · 390×844</div><h3>Revive Heating &amp; AC</h3><p>Revive Heating &amp; AC mobile service preview for Spokane, WA.</p><a class="link" href="./v2_1228/d28-07_revive_heating_spokane_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1228 · 390×844</div><h3>Sanders Plumbing HVAC</h3><p>Sanders Plumbing HVAC mobile service preview for North Little Rock, AR.</p><a class="link" href="./v2_1228/d28-08_sanders_plumbing_hvac_ar_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1228 · 390×844</div><h3>Rhoden Roofing</h3><p>Rhoden Roofing mobile service preview for Wichita, KS.</p><a class="link" href="./v2_1228/d28-09_rhoden_roofing_wichita_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1228 · 390×844</div><h3>Gilstrap Roofing</h3><p>Gilstrap Roofing mobile service preview for Greenville, SC.</p><a class="link" href="./v2_1228/d28-10_gilstrap_roofing_greenville_mobile.html">Open mobile preview</a></article>
+        <article class="card"><div class="meta">Tennessee &middot; Mobile</div><h3>Titan Heating &amp; Air</h3><p>Chattanooga, TN.</p><a class="link" href="./v2_1228/d28-01_titan_heating_chattanooga_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Colorado &middot; Mobile</div><h3>JRD Electric</h3><p>Colorado Springs, CO.</p><a class="link" href="./v2_1228/d28-02_jrd_electric_colorado_springs_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">South Dakota &middot; Mobile</div><h3>Howe, Inc.</h3><p>Sioux Falls, SD.</p><a class="link" href="./v2_1228/d28-03_howe_inc_sioux_falls_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">South Carolina &middot; Mobile</div><h3>Action Exteriors</h3><p>Greenville, SC.</p><a class="link" href="./v2_1228/d28-04_action_exteriors_greenville_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Kansas &middot; Mobile</div><h3>VersaCon Roofing</h3><p>Mulvane, KS.</p><a class="link" href="./v2_1228/d28-05_versacon_roofing_wichita_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Colorado &middot; Mobile</div><h3>Good Light Electric</h3><p>Colorado Springs, CO.</p><a class="link" href="./v2_1228/d28-06_good_light_electric_co_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Washington &middot; Mobile</div><h3>Revive Heating &amp; AC</h3><p>Spokane, WA.</p><a class="link" href="./v2_1228/d28-07_revive_heating_spokane_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Arkansas &middot; Mobile</div><h3>Sanders Plumbing HVAC</h3><p>North Little Rock, AR.</p><a class="link" href="./v2_1228/d28-08_sanders_plumbing_hvac_ar_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Kansas &middot; Mobile</div><h3>Rhoden Roofing</h3><p>Wichita, KS.</p><a class="link" href="./v2_1228/d28-09_rhoden_roofing_wichita_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">South Carolina &middot; Mobile</div><h3>Gilstrap Roofing</h3><p>Greenville, SC.</p><a class="link" href="./v2_1228/d28-10_gilstrap_roofing_greenville_mobile.html">View preview &rarr;</a></article>
       </div>
     </section>
+
     <section id="v2_1226">
-      <h2>Dec 26, 2026 Batch (10 US B2B Previews)</h2>
+      <div class="sec-head">
+        <h2>US Local Service Previews, December 26</h2>
+        <span class="sec-count">10 mobile sites</span>
+      </div>
       <div class="grid">
-        <article class="card"><div class="meta">V2_1226 · 390×844</div><h3>Plumb Zebra</h3><p>Plumb Zebra mobile service preview for Spokane Valley, WA.</p><a class="link" href="./v2_1226/d26-01_plumb_zebra_spokane_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1226 · 390×844</div><h3>Scottco</h3><p>Scottco mobile service preview for Tacoma, WA.</p><a class="link" href="./v2_1226/d26-02_scottco_tacoma_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1226 · 390×844</div><h3>Eco Electric, LLC</h3><p>Eco Electric, LLC mobile service preview for Grand Rapids, MI.</p><a class="link" href="./v2_1226/d26-03_eco_electric_grand_rapids_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1226 · 390×844</div><h3>Rocketman Plumbing</h3><p>Rocketman Plumbing mobile service preview for Albuquerque, NM.</p><a class="link" href="./v2_1226/d26-04_rocketman_plumbing_abq_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1226 · 390×844</div><h3>Rob&#x27;s Roofing LLC</h3><p>Rob&#x27;s Roofing LLC mobile service preview for West Allis, WI.</p><a class="link" href="./v2_1226/d26-05_robs_roofing_west_allis_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1226 · 390×844</div><h3>Billy Goat Roofing</h3><p>Billy Goat Roofing mobile service preview for Milwaukee, WI.</p><a class="link" href="./v2_1226/d26-06_billy_goat_roofing_mke_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1226 · 390×844</div><h3>Wire Wizards Electrical</h3><p>Wire Wizards Electrical mobile service preview for Kentwood, MI.</p><a class="link" href="./v2_1226/d26-07_wire_wizards_kentwood_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1226 · 390×844</div><h3>JLR Plumbing</h3><p>JLR Plumbing mobile service preview for Spokane, WA.</p><a class="link" href="./v2_1226/d26-08_jlr_plumbing_spokane_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1226 · 390×844</div><h3>Zam Zam Roofing</h3><p>Zam Zam Roofing mobile service preview for Oak Creek, WI.</p><a class="link" href="./v2_1226/d26-09_zam_zam_roofing_oak_creek_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1226 · 390×844</div><h3>All City Exteriors, Inc.</h3><p>All City Exteriors, Inc. mobile service preview for Madison, WI.</p><a class="link" href="./v2_1226/d26-10_all_city_exteriors_madison_mobile.html">Open mobile preview</a></article>
+        <article class="card"><div class="meta">Washington &middot; Mobile</div><h3>Plumb Zebra</h3><p>Spokane Valley, WA.</p><a class="link" href="./v2_1226/d26-01_plumb_zebra_spokane_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Washington &middot; Mobile</div><h3>Scottco</h3><p>Tacoma, WA.</p><a class="link" href="./v2_1226/d26-02_scottco_tacoma_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Michigan &middot; Mobile</div><h3>Eco Electric, LLC</h3><p>Grand Rapids, MI.</p><a class="link" href="./v2_1226/d26-03_eco_electric_grand_rapids_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">New Mexico &middot; Mobile</div><h3>Rocketman Plumbing</h3><p>Albuquerque, NM.</p><a class="link" href="./v2_1226/d26-04_rocketman_plumbing_abq_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Wisconsin &middot; Mobile</div><h3>Rob&#x27;s Roofing LLC</h3><p>West Allis, WI.</p><a class="link" href="./v2_1226/d26-05_robs_roofing_west_allis_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Wisconsin &middot; Mobile</div><h3>Billy Goat Roofing</h3><p>Milwaukee, WI.</p><a class="link" href="./v2_1226/d26-06_billy_goat_roofing_mke_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Michigan &middot; Mobile</div><h3>Wire Wizards Electrical</h3><p>Kentwood, MI.</p><a class="link" href="./v2_1226/d26-07_wire_wizards_kentwood_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Washington &middot; Mobile</div><h3>JLR Plumbing</h3><p>Spokane, WA.</p><a class="link" href="./v2_1226/d26-08_jlr_plumbing_spokane_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Wisconsin &middot; Mobile</div><h3>Zam Zam Roofing</h3><p>Oak Creek, WI.</p><a class="link" href="./v2_1226/d26-09_zam_zam_roofing_oak_creek_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Wisconsin &middot; Mobile</div><h3>All City Exteriors, Inc.</h3><p>Madison, WI.</p><a class="link" href="./v2_1226/d26-10_all_city_exteriors_madison_mobile.html">View preview &rarr;</a></article>
       </div>
     </section>
+
     <section id="v2_1225">
-      <h2>Dec 25, 2026 Batch (10 US/AU B2B Previews)</h2>
+      <div class="sec-head">
+        <h2>US, UK &amp; Australia Previews, December 25</h2>
+        <span class="sec-count">10 mobile sites</span>
+      </div>
       <div class="grid">
-        <article class="card"><div class="meta">V2_1225 · 390×844</div><h3>Abacus Plumbing Company</h3><p>Abacus Plumbing Company mobile service preview for Tucson, AZ.</p><a class="link" href="./v2_1225/d25-01_abacus_plumbing_tucson_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1225 · 390×844</div><h3>Drain Time Plumbing Of Sacramento</h3><p>Drain Time Plumbing Of Sacramento mobile service preview for Sacramento, CA.</p><a class="link" href="./v2_1225/d25-02_drain_time_sacramento_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1225 · 390×844</div><h3>The Trenchless Co.</h3><p>The Trenchless Co. mobile service preview for Sacramento, CA.</p><a class="link" href="./v2_1225/d25-03_the_trenchless_co_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1225 · 390×844</div><h3>Menyhart Plumbing &amp; Heating Supply Co</h3><p>Menyhart Plumbing &amp; Heating Supply Co mobile service preview for Cleveland, OH.</p><a class="link" href="./v2_1225/d25-04_menyhart_plumbing_supply_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1225 · 390×844</div><h3>Birmingham Drain Services Ltd</h3><p>Birmingham Drain Services Ltd mobile service preview for Birmingham, UK.</p><a class="link" href="./v2_1225/d25-05_birmingham_drain_services_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1225 · 390×844</div><h3>360 Degrees Sydney Electrical</h3><p>360 Degrees Sydney Electrical mobile service preview for Artarmon, NSW, AU.</p><a class="link" href="./v2_1225/d25-06_sydney_360_electrical_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1225 · 390×844</div><h3>Imperial Plumbing</h3><p>Imperial Plumbing mobile service preview for Tucson, AZ.</p><a class="link" href="./v2_1225/d25-07_imperial_plumbing_tucson_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1225 · 390×844</div><h3>Rite Way Heating, Cooling &amp; Plumbing</h3><p>Rite Way Heating, Cooling &amp; Plumbing mobile service preview for Tucson, AZ.</p><a class="link" href="./v2_1225/d25-08_rite_way_tucson_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1225 · 390×844</div><h3>Code Blue Plumbing</h3><p>Code Blue Plumbing mobile service preview for Tucson, AZ.</p><a class="link" href="./v2_1225/d25-09_code_blue_plumbing_mobile.html">Open mobile preview</a></article>
-        <article class="card"><div class="meta">V2_1225 · 390×844</div><h3>Morris Electric</h3><p>Morris Electric mobile service preview for Tampa, FL.</p><a class="link" href="./v2_1225/d25-10_morris_electric_tampa_mobile.html">Open mobile preview</a></article>
+        <article class="card"><div class="meta">Arizona &middot; Mobile</div><h3>Abacus Plumbing Company</h3><p>Tucson, AZ.</p><a class="link" href="./v2_1225/d25-01_abacus_plumbing_tucson_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">California &middot; Mobile</div><h3>Drain Time Plumbing Of Sacramento</h3><p>Sacramento, CA.</p><a class="link" href="./v2_1225/d25-02_drain_time_sacramento_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">California &middot; Mobile</div><h3>The Trenchless Co.</h3><p>Sacramento, CA.</p><a class="link" href="./v2_1225/d25-03_the_trenchless_co_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Ohio &middot; Mobile</div><h3>Menyhart Plumbing &amp; Heating Supply Co</h3><p>Cleveland, OH.</p><a class="link" href="./v2_1225/d25-04_menyhart_plumbing_supply_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">UK &middot; Mobile</div><h3>Birmingham Drain Services Ltd</h3><p>Birmingham, UK.</p><a class="link" href="./v2_1225/d25-05_birmingham_drain_services_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Australia &middot; Mobile</div><h3>360 Degrees Sydney Electrical</h3><p>Artarmon, NSW.</p><a class="link" href="./v2_1225/d25-06_sydney_360_electrical_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Arizona &middot; Mobile</div><h3>Imperial Plumbing</h3><p>Tucson, AZ.</p><a class="link" href="./v2_1225/d25-07_imperial_plumbing_tucson_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Arizona &middot; Mobile</div><h3>Rite Way Heating, Cooling &amp; Plumbing</h3><p>Tucson, AZ.</p><a class="link" href="./v2_1225/d25-08_rite_way_tucson_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Arizona &middot; Mobile</div><h3>Code Blue Plumbing</h3><p>Tucson, AZ.</p><a class="link" href="./v2_1225/d25-09_code_blue_plumbing_mobile.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Florida &middot; Mobile</div><h3>Morris Electric</h3><p>Tampa, FL.</p><a class="link" href="./v2_1225/d25-10_morris_electric_tampa_mobile.html">View preview &rarr;</a></article>
       </div>
     </section>
+
     <section id="dec26">
-      <h2>Existing Dec 26 Live Previews (15)</h2>
+      <div class="sec-head">
+        <h2>Earlier Mobile Previews</h2>
+        <span class="sec-count">15 mobile sites</span>
+      </div>
       <div class="grid">
-        <article class="card"><div class="meta">DEC26 · LIVE</div><h3>Anchor Roofing</h3><a class="link" href="./dec26_anchor_roofing.html">Open live preview</a></article>
-        <article class="card"><div class="meta">DEC26 · LIVE</div><h3>Bakers Mechanical</h3><a class="link" href="./dec26_bakers_mechanical.html">Open live preview</a></article>
-        <article class="card"><div class="meta">DEC26 · LIVE</div><h3>Carolina Electric</h3><a class="link" href="./dec26_carolina_electric.html">Open live preview</a></article>
-        <article class="card"><div class="meta">DEC26 · LIVE</div><h3>Cook Plumbing</h3><a class="link" href="./dec26_cook_plumbing.html">Open live preview</a></article>
-        <article class="card"><div class="meta">DEC26 · LIVE</div><h3>Dodd Electric</h3><a class="link" href="./dec26_dodd_electric.html">Open live preview</a></article>
-        <article class="card"><div class="meta">DEC26 · LIVE</div><h3>Drain Time Sacramento</h3><a class="link" href="./dec26_drain_time_sacramento.html">Open live preview</a></article>
-        <article class="card"><div class="meta">DEC26 · LIVE</div><h3>Elite Service Company</h3><a class="link" href="./dec26_elite_service_company.html">Open live preview</a></article>
-        <article class="card"><div class="meta">DEC26 · LIVE</div><h3>His And Hers Roofing</h3><a class="link" href="./dec26_his_and_hers_roofing.html">Open live preview</a></article>
-        <article class="card"><div class="meta">DEC26 · LIVE</div><h3>Ideal Air Az</h3><a class="link" href="./dec26_ideal_air_az.html">Open live preview</a></article>
-        <article class="card"><div class="meta">DEC26 · LIVE</div><h3>Red Beard Electrical</h3><a class="link" href="./dec26_red_beard_electrical.html">Open live preview</a></article>
-        <article class="card"><div class="meta">DEC26 · LIVE</div><h3>Robins Plumbing</h3><a class="link" href="./dec26_robins_plumbing.html">Open live preview</a></article>
-        <article class="card"><div class="meta">DEC26 · LIVE</div><h3>Roof X Tampa</h3><a class="link" href="./dec26_roof_x_tampa.html">Open live preview</a></article>
-        <article class="card"><div class="meta">DEC26 · LIVE</div><h3>Rose City Plumbing</h3><a class="link" href="./dec26_rose_city_plumbing.html">Open live preview</a></article>
-        <article class="card"><div class="meta">DEC26 · LIVE</div><h3>Specialty Roofing</h3><a class="link" href="./dec26_specialty_roofing.html">Open live preview</a></article>
-        <article class="card"><div class="meta">DEC26 · LIVE</div><h3>The Aussie Plumber</h3><a class="link" href="./dec26_the_aussie_plumber.html">Open live preview</a></article>
+        <article class="card"><div class="meta">Roofing</div><h3>Anchor Roofing</h3><a class="link" href="./dec26_anchor_roofing.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Mechanical</div><h3>Bakers Mechanical</h3><a class="link" href="./dec26_bakers_mechanical.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Electrical</div><h3>Carolina Electric</h3><a class="link" href="./dec26_carolina_electric.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Plumbing</div><h3>Cook Plumbing</h3><a class="link" href="./dec26_cook_plumbing.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Electrical</div><h3>Dodd Electric</h3><a class="link" href="./dec26_dodd_electric.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Plumbing</div><h3>Drain Time Sacramento</h3><a class="link" href="./dec26_drain_time_sacramento.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Home services</div><h3>Elite Service Company</h3><a class="link" href="./dec26_elite_service_company.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Roofing</div><h3>His And Hers Roofing</h3><a class="link" href="./dec26_his_and_hers_roofing.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">HVAC</div><h3>Ideal Air Az</h3><a class="link" href="./dec26_ideal_air_az.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Electrical</div><h3>Red Beard Electrical</h3><a class="link" href="./dec26_red_beard_electrical.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Plumbing</div><h3>Robins Plumbing</h3><a class="link" href="./dec26_robins_plumbing.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Roofing</div><h3>Roof X Tampa</h3><a class="link" href="./dec26_roof_x_tampa.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Plumbing</div><h3>Rose City Plumbing</h3><a class="link" href="./dec26_rose_city_plumbing.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Roofing</div><h3>Specialty Roofing</h3><a class="link" href="./dec26_specialty_roofing.html">View preview &rarr;</a></article>
+        <article class="card"><div class="meta">Plumbing</div><h3>The Aussie Plumber</h3><a class="link" href="./dec26_the_aussie_plumber.html">View preview &rarr;</a></article>
       </div>
     </section>
-    <footer>Lee Sinho &middot; Kinetix Craft Studio &middot; Static preview library hosted on GitHub Pages.</footer>
+
+    <footer>
+      <span>Lee Sinho &middot; Kinetix Craft Studio &middot; Independent concept previews, not affiliated with the listed businesses.</span>
+      <span>Updated January 2027</span>
+    </footer>
   </div>
 </body>
 </html>

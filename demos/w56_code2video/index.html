@@ -4,184 +4,353 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="telephone=no">
-  <title>Wave 56 Code2Video Storyboards | Top 5 Bespoke 60s Concepts</title>
-  <meta name="description" content="Interactive 4-act 60s launch video storyboards for 5 live AI, MCP, and Solana startups, built in deterministic HTML/SVG/FFmpeg from $500.">
+  <title>60s Launch Video Storyboards (Part 1) | Kinetix Craft Studio</title>
+  <meta name="description" content="Five 60-second launch video storyboards mapped to real features for AI, MCP, and Solana developer tools, rendered in 1080p H.264 from $500.">
   <link rel="canonical" href="https://datng93656.github.io/lee-sinho-demos/demos/w56_code2video/index.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Wave 56 Code2Video Storyboards | Top 5 Bespoke 60s Concepts">
-  <meta property="og:description" content="Five bespoke 16:9 mute-first product storyboards mapped to real features for Realdetector, AnywhereMCP, MisakaNet, Muxin, and Provably.">
+  <meta property="og:title" content="60s Launch Video Storyboards (Part 1) | Kinetix Craft Studio">
+  <meta property="og:description" content="Five 60-second launch video storyboards mapped to real features for AI, MCP, and Solana developer tools, rendered in 1080p H.264 from $500.">
   <meta property="og:url" content="https://datng93656.github.io/lee-sinho-demos/demos/w56_code2video/index.html">
   <meta property="og:image" content="https://datng93656.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png">
-  <meta property="og:image:alt" content="Kinetix Craft Studio Wave 56 Code2Video launch storyboard hub">
+  <meta property="og:image:alt" content="Kinetix Craft Studio launch video storyboards">
   <style>
     :root {
-      --bg:#f4f5f2; --surface:#ffffff; --ink:#131820; --sub:#3f4856; --muted:#5a6472;
-      --line:#dde1e7; --acc:#0f766e; --acc-soft:#e6f4f2;
-      --font:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
-      --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      --paper: #f9f7f3;
+      --surface: #ffffff;
+      --wash: #f2efe9;
+      --ink: #181715;
+      --body: #4b4842;
+      --muted: #68645b;
+      --line: #e2ddd3;
+      --line-strong: #bdb5a6;
+      --accent: #1d4338;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
-    *{box-sizing:border-box;margin:0;padding:0;}
-    body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;overflow-x:clip;}
-    .wrap{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:28px 0 56px;}
-    .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line);}
-    .back{color:var(--acc);font-weight:700;font-size:14px;text-decoration:none;}
-    .back:hover{text-decoration:underline;}
-    .pill{background:var(--acc-soft);color:var(--acc);font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;}
-    h1{font-size:clamp(26px,4vw,38px);letter-spacing:-0.028em;margin:20px 0 8px;line-height:1.12;}
-    .lead{color:var(--sub);max-width:880px;font-size:15px;margin-bottom:18px;}
-    .proof-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;}
-    .proof-link{background:var(--surface);border:1px solid var(--line);color:var(--acc);font-size:13px;font-weight:700;padding:7px 12px;border-radius:8px;text-decoration:none;}
-    .proof-link:hover{border-color:var(--acc);}
-    .grid{display:grid;grid-template-columns:1fr;gap:14px;}
-    .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:9px;}
-    .card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;}
-    .meta{font-size:11.5px;font-weight:800;letter-spacing:0.05em;color:var(--acc);text-transform:uppercase;}
-    .tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-family:var(--mono);}
-    .card h2{font-size:19px;letter-spacing:-0.015em;}
-    .card h2 a{color:var(--ink);text-decoration:none;}
-    .card h2 a:hover{color:var(--acc);text-decoration:underline;}
-    .target{font-size:13px;color:var(--muted);}
-    .target code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12px;font-family:var(--mono);}
-    .beats{padding-left:18px;font-size:12.8px;color:var(--sub);display:flex;flex-direction:column;gap:4px;flex:1;margin:2px 0 6px;}
-    .card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line);}
-    .tier{font-size:12.5px;font-weight:700;color:var(--muted);}
-    .btn{background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:9px 14px;border-radius:8px;white-space:nowrap;}
-    .btn:hover{opacity:0.92;}
-    .tiers-box{background:var(--acc-soft);border:1px solid #b5dcd7;border-top:4px solid var(--acc);border-radius:14px;padding:20px;margin-top:14px;}
-    .tiers-box h2{font-size:18px;margin:4px 0 10px;}
-    .tiers-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px;}
-    .tier-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;}
-    .tier-item strong{display:block;font-size:14px;color:var(--ink);margin-bottom:2px;}
-    .tier-item span{font-size:12.6px;color:var(--sub);}
-    footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;}
-    @media(min-width:768px){
-      .grid{grid-template-columns:repeat(2,1fr);}
-      .tiers-grid{grid-template-columns:repeat(3,1fr);}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      width: min(1080px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .mast-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; }
+    .brand { font-family: var(--serif); font-size: 16px; color: var(--ink); }
+    .sep { color: var(--line-strong); font-size: 14px; }
+    .back { color: var(--accent); font-size: 13.5px; font-weight: 500; text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+    .kicker { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+    header.intro { padding: 40px 0 24px; max-width: 68ch; }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(30px, 4.5vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .lead { font-size: 16px; color: var(--body); line-height: 1.62; }
+    .proof-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      padding: 16px 0 26px;
+      margin-bottom: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    .proof-bar a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .proof-bar a:hover { text-decoration: underline; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .card:hover { border-color: var(--line-strong); background: #fdfcfa; }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .dur { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .card h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 21px;
+      line-height: 1.24;
+    }
+    .card h2 a { color: var(--ink); text-decoration: none; }
+    .card h2 a:hover { color: var(--accent); text-decoration: underline; }
+    .target { font-size: 13px; color: var(--muted); }
+    .target code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--wash);
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--ink);
+    }
+    .shots {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      flex: 1;
+      margin-top: 4px;
+    }
+    .shot {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 10px;
+      font-size: 13.8px;
+      line-height: 1.48;
+      color: var(--body);
+      padding-top: 7px;
+      border-top: 1px solid #f0ece3;
+    }
+    .shot:first-child { border-top: 0; padding-top: 0; }
+    .shot time { font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding-top: 2px; }
+    .shot code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--wash);
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+    .card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      margin-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+    .pkg { font-size: 12.5px; color: var(--muted); }
+    .link { color: var(--accent); font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .link:hover { text-decoration: underline; }
+    .packages {
+      margin-top: 28px;
+      background: var(--wash);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 26px;
+    }
+    .packages h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 22px;
+      margin: 4px 0 16px;
+    }
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .pkg-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 16px;
+    }
+    .pkg-item strong { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+    .pkg-item span { font-size: 13.5px; color: var(--body); line-height: 1.5; }
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    @media (min-width: 740px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .pkg-grid { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
-      <a class="back" href="../index.html">&larr; Back to Demo Library</a>
-      <span class="pill">Wave 56 &middot; Top 5 Code2Video Storyboards &middot; Live</span>
+    <nav class="masthead" aria-label="Studio navigation">
+      <div class="mast-left">
+        <span class="brand">Kinetix Craft Studio</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <a class="back" href="../index.html">&larr; All previews</a>
+      </div>
+      <span class="kicker">Launch storyboards</span>
+    </nav>
+
+    <header class="intro">
+      <h1>60s Launch Video Storyboards (Part 1)</h1>
+      <p class="lead">Five interactive four-act product storyboards built from real documentation and product screens across AI, MCP, and Solana startups. Final videos render in crisp 1920&times;1080 at 30fps using HTML, SVG, and FFmpeg (H.264, AAC audio, faststart).</p>
+    </header>
+
+    <div class="proof-bar" aria-label="Reference work">
+      <a href="https://youtu.be/g56bkm6wITo" target="_blank" rel="noopener noreferrer">SolGuard demo video (69s) &rarr;</a>
+      <a href="https://github.com/x402-foundation/community-tools/pull/104" target="_blank" rel="noopener noreferrer">x402 Foundation PR #104 &rarr;</a>
+      <a href="../w50_code2video/index.html">Video specs &amp; samples &rarr;</a>
+      <a href="https://colosseum.com/arena/projects/solguard-x402-gate/updates/3230" target="_blank" rel="noopener noreferrer">Colosseum update #3230 &rarr;</a>
     </div>
-    <h1>Wave 56 Bespoke 60s Code2Video Launch Storyboards</h1>
-    <p class="lead">Five interactive 4-act 16:9 launch video storyboards mapped directly to verified product pages and GitHub features. Built with deterministic HTML, SVG, and FFmpeg (1920&times;1080, 30fps, H.264, AAC -19 dB, faststart) with zero generic templates or invented metrics.</p>
-    <div class="proof-bar">
-      <a class="proof-link" href="https://youtu.be/g56bkm6wITo" target="_blank" rel="noopener noreferrer">SolGuard v1.6.0 Live Demo (69.7s) &rarr;</a>
-      <a class="proof-link" href="https://github.com/x402-foundation/community-tools/pull/104" target="_blank" rel="noopener noreferrer">x402 Foundation PR #104 &rarr;</a>
-      <a class="proof-link" href="../w50_code2video/index.html">Studio Specs &amp; Pricing &rarr;</a>
-      <a class="proof-link" href="https://colosseum.com/arena/projects/solguard-x402-gate/updates/3230" target="_blank" rel="noopener noreferrer">Colosseum Update #3230 &rarr;</a>
-    </div>
-    <div class="grid">
-      <article class="card" style="border-top:4px solid #0f766e;">
+
+    <main class="grid">
+      <article class="card">
         <div class="card-top">
-          <span class="meta">M4-01 &middot; AI / MCP Security</span>
-          <span class="tag">4 Acts &middot; 60s</span>
+          <span class="meta">AI / MCP Security</span>
+          <span class="dur">60s &middot; 4 acts</span>
         </div>
         <h2><a href="https://realdetector.ai/agents" target="_blank" rel="noopener noreferrer">Realdetector MCP</a></h2>
-        <p class="target">Target: <code>realdetector.ai/agents</code> &middot; Founder handle: <code>jommas</code></p>
-        <ul class="beats">
-          <li><strong>01 Hook (00:00&ndash;00:12):</strong> Hidden instruction inside an invoice PDF hijacking an AI agent.</li>
-          <li><strong>02 Mechanism (00:12&ndash;00:32):</strong> 4-modal forensics + 2-layer firewall returning <code>ALLOW</code> / <code>HOLD_FOR_PROOF</code> / <code>REJECT</code>.</li>
-          <li><strong>03 Proof (00:32&ndash;00:50):</strong> Zero-retention edge scan with 1ms offline-verifiable Ed25519 JWS receipts.</li>
-          <li><strong>04 CTA (00:50&ndash;00:60):</strong> Connect Claude, Cursor, OpenClaw, LangGraph, or n8n via <code>mcp.realdetector.ai</code>.</li>
-        </ul>
+        <p class="target"><code>realdetector.ai/agents</code> &middot; <code>jommas</code></p>
+        <div class="shots">
+          <div class="shot"><time>00:00-00:12</time><span>A hidden instruction inside an invoice PDF tries to steer an AI agent off course.</span></div>
+          <div class="shot"><time>00:12-00:32</time><span>Four-modal checks and a two-layer firewall return <code>ALLOW</code>, <code>HOLD_FOR_PROOF</code>, or <code>REJECT</code>.</span></div>
+          <div class="shot"><time>00:32-00:50</time><span>Zero-retention edge scans produce 1ms offline-verifiable Ed25519 JWS receipts.</span></div>
+          <div class="shot"><time>00:50-00:60</time><span>Connect Claude, Cursor, OpenClaw, LangGraph, or n8n through <code>mcp.realdetector.ai</code>.</span></div>
+        </div>
         <div class="card-foot">
-          <span class="tier">Recommended: $500 Starter (48h)</span>
-          <a class="btn" href="./m4-01_realdetector_mcp.html">Open Storyboard &rarr;</a>
+          <span class="pkg">Starter ($500 &middot; 48h)</span>
+          <a class="link" href="./m4-01_realdetector_mcp.html">View storyboard &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #0e5a6f;">
+
+      <article class="card">
         <div class="card-top">
-          <span class="meta">M4-04 &middot; Self-Hosted MCP Gateway</span>
-          <span class="tag">4 Acts &middot; 60s</span>
+          <span class="meta">Self-Hosted MCP Gateway</span>
+          <span class="dur">60s &middot; 4 acts</span>
         </div>
         <h2><a href="https://farrashaykar.github.io/AnywhereMCP/" target="_blank" rel="noopener noreferrer">AnywhereMCP</a></h2>
-        <p class="target">Target: <code>farrashaykar.github.io/AnywhereMCP</code> &middot; Handle: <code>farrashaykar</code></p>
-        <ul class="beats">
-          <li><strong>01 Hook (00:00&ndash;00:12):</strong> Remote AI assistants need repo context, not unrestricted shell access.</li>
-          <li><strong>02 Mechanism (00:12&ndash;00:32):</strong> Local browser console at <code>127.0.0.1:8932</code> pauses requests for Approve once or Reject.</li>
-          <li><strong>03 Proof (00:32&ndash;00:50):</strong> Owner admin key stays local while clients receive scoped connection tokens (v1.0.2 MIT).</li>
-          <li><strong>04 CTA (00:50&ndash;00:60):</strong> Four-command trial setup with <code>anywheremcp init .</code> and <code>start</code>.</li>
-        </ul>
+        <p class="target"><code>farrashaykar.github.io/AnywhereMCP</code> &middot; <code>farrashaykar</code></p>
+        <div class="shots">
+          <div class="shot"><time>00:00-00:12</time><span>Remote assistants often need repository context without open shell access.</span></div>
+          <div class="shot"><time>00:12-00:32</time><span>A local browser console at <code>127.0.0.1:8932</code> pauses actions for Approve once or Reject.</span></div>
+          <div class="shot"><time>00:32-00:50</time><span>The admin key stays on disk while clients hold scoped connection tokens (v1.0.2 MIT).</span></div>
+          <div class="shot"><time>00:50-00:60</time><span>Four-command setup starting with <code>anywheremcp init .</code> and <code>start</code>.</span></div>
+        </div>
         <div class="card-foot">
-          <span class="tier">Recommended: $950 Full Launch Kit</span>
-          <a class="btn" href="./m4-04_anywheremcp.html" style="background:#0e5a6f;">Open Storyboard &rarr;</a>
+          <span class="pkg">Full launch kit ($950)</span>
+          <a class="link" href="./m4-04_anywheremcp.html">View storyboard &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #1d4ed8;">
+
+      <article class="card">
         <div class="card-top">
-          <span class="meta">M4-05 &middot; Agent Failure Memory &amp; MCP</span>
-          <span class="tag">4 Acts &middot; 60s</span>
+          <span class="meta">Agent Memory &amp; MCP</span>
+          <span class="dur">60s &middot; 4 acts</span>
         </div>
         <h2><a href="https://misakanet.org" target="_blank" rel="noopener noreferrer">MisakaNet</a></h2>
-        <p class="target">Target: <code>misakanet.org</code> &middot; Handle: <code>Ikalus1988</code></p>
-        <ul class="beats">
-          <li><strong>01 Hook (00:00&ndash;00:12):</strong> Coding agents hit familiar bugs and rediscover fixes from zero each session.</li>
-          <li><strong>02 Mechanism (00:12&ndash;00:32):</strong> Open remote <code>/mcp</code> endpoint searches 1,501 lessons via BM25 + RRF with no signup.</li>
-          <li><strong>03 Proof (00:32&ndash;00:50):</strong> D1-backed corpus (Apache 2.0, v3.72.4) covering DevOps, MCP, WSL, encoding, auth, and pip.</li>
-          <li><strong>04 CTA (00:50&ndash;00:60):</strong> One-command setup via <code>npx @misaka-net/misakanet-setup --verify</code>.</li>
-        </ul>
+        <p class="target"><code>misakanet.org</code> &middot; <code>Ikalus1988</code></p>
+        <div class="shots">
+          <div class="shot"><time>00:00-00:12</time><span>Coding agents keep hitting the same environment bugs and rebuilding fixes from scratch.</span></div>
+          <div class="shot"><time>00:12-00:32</time><span>An open <code>/mcp</code> endpoint searches 1,501 recovery lessons using BM25 + RRF with no signup.</span></div>
+          <div class="shot"><time>00:32-00:50</time><span>D1-backed corpus (Apache 2.0, v3.72.4) covering DevOps, MCP, WSL, encoding, auth, and pip.</span></div>
+          <div class="shot"><time>00:50-00:60</time><span>One-line setup via <code>npx @misaka-net/misakanet-setup --verify</code>.</span></div>
+        </div>
         <div class="card-foot">
-          <span class="tier">Recommended: $950 Full Launch Kit</span>
-          <a class="btn" href="./m4-05_misakanet.html" style="background:#1d4ed8;">Open Storyboard &rarr;</a>
+          <span class="pkg">Full launch kit ($950)</span>
+          <a class="link" href="./m4-05_misakanet.html">View storyboard &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #334155;">
+
+      <article class="card">
         <div class="card-top">
-          <span class="meta">M4-06 &middot; Multi-Machine Agent Desktop</span>
-          <span class="tag">4 Acts &middot; 60s</span>
+          <span class="meta">Agent Desktop App</span>
+          <span class="dur">60s &middot; 4 acts</span>
         </div>
         <h2><a href="https://muxin.dev" target="_blank" rel="noopener noreferrer">Muxin</a></h2>
-        <p class="target">Target: <code>muxin.dev</code> &middot; Handle: <code>LumaryLabsLLC</code></p>
-        <ul class="beats">
-          <li><strong>01 Hook (00:00&ndash;00:12):</strong> Four machines, six agent CLIs, and twenty SSH tabs condensed into one native Rust+GPUI app.</li>
-          <li><strong>02 Mechanism (00:12&ndash;00:32):</strong> Persistent sessions beside PR diffs, 4K remote desktops, Docker logs, and port forwarding.</li>
-          <li><strong>03 Proof (00:32&ndash;00:50):</strong> Encrypted P2P sharing, iPadOS 18+ direct control, and <code>muxin mcp</code> (90+ MCP tools).</li>
-          <li><strong>04 CTA (00:50&ndash;00:60):</strong> Free and open source across macOS, Linux, Windows, and iPad.</li>
-        </ul>
+        <p class="target"><code>muxin.dev</code> &middot; <code>LumaryLabsLLC</code></p>
+        <div class="shots">
+          <div class="shot"><time>00:00-00:12</time><span>Four machines, six agent CLIs, and twenty SSH tabs condensed into one Rust + GPUI desktop app.</span></div>
+          <div class="shot"><time>00:12-00:32</time><span>Persistent sessions sit beside PR diffs, 4K remote screens, Docker logs, and port forwards.</span></div>
+          <div class="shot"><time>00:32-00:50</time><span>Encrypted P2P sharing, iPadOS 18+ direct control, and <code>muxin mcp</code> (90+ tools).</span></div>
+          <div class="shot"><time>00:50-00:60</time><span>Free and open source on macOS, Linux, Windows, and iPad.</span></div>
+        </div>
         <div class="card-foot">
-          <span class="tier">Recommended: $1,500 Launch Sprint (3 Videos)</span>
-          <a class="btn" href="./m4-06_muxin_dev.html" style="background:#334155;">Open Storyboard &rarr;</a>
+          <span class="pkg">Three-video sprint ($1,500)</span>
+          <a class="link" href="./m4-06_muxin_dev.html">View storyboard &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #6d28d9;grid-column:1 / -1;">
+
+      <article class="card" style="grid-column: 1 / -1;">
         <div class="card-top">
-          <span class="meta">M4-12 &middot; Solana / Stripe Agent Payments</span>
-          <span class="tag">4 Acts &middot; 60s</span>
+          <span class="meta">Solana &amp; Stripe Payments</span>
+          <span class="dur">60s &middot; 4 acts</span>
         </div>
         <h2><a href="https://app.getprovably.com/" target="_blank" rel="noopener noreferrer">Provably</a></h2>
-        <p class="target">Target: <code>app.getprovably.com</code> &middot; Handle: <code>theycallmeibra</code></p>
-        <ul class="beats">
-          <li><strong>01 Hook (00:00&ndash;00:12):</strong> One agent hallucination becomes a real charge without spend guardrails.</li>
-          <li><strong>02 Mechanism (00:12&ndash;00:32):</strong> <code>POST /v1/payments/authorize</code> routes spend through policy firewall and pay-on-proof escrow.</li>
-          <li><strong>03 Proof (00:32&ndash;00:50):</strong> Dual-rail Stripe Testnet + Solana Devnet telemetry tracking threats blocked, refunds, and active escrow.</li>
-          <li><strong>04 CTA (00:50&ndash;00:60):</strong> Test Valid $10, Hallucination $15, Rogue $120, and High-Value $35 live in the sandbox.</li>
-        </ul>
+        <p class="target"><code>app.getprovably.com</code> &middot; <code>theycallmeibra</code></p>
+        <div class="shots">
+          <div class="shot"><time>00:00-00:12</time><span>Without spending limits, a single bad agent call can turn into a real charge.</span></div>
+          <div class="shot"><time>00:12-00:32</time><span><code>POST /v1/payments/authorize</code> sends requests through a policy firewall and pay-on-proof escrow.</span></div>
+          <div class="shot"><time>00:32-00:50</time><span>Stripe Testnet and Solana Devnet views track blocked requests, refunds, and active escrow.</span></div>
+          <div class="shot"><time>00:50-00:60</time><span>Try Valid $10, Hallucination $15, Rogue $120, and High-Value $35 live in the sandbox.</span></div>
+        </div>
         <div class="card-foot">
-          <span class="tier">Recommended: $950 Full Launch Kit</span>
-          <a class="btn" href="./m4-12_provably.html" style="background:#6d28d9;">Open Storyboard &rarr;</a>
+          <span class="pkg">Full launch kit ($950)</span>
+          <a class="link" href="./m4-12_provably.html">View storyboard &rarr;</a>
         </div>
       </article>
-    </div>
-    <section class="tiers-box">
-      <div class="meta">Deterministic Production Pipeline &middot; Fixed Scope</div>
-      <h2>Code2Video Delivery Packages (1920&times;1080 30fps H.264 + AAC -19 dB)</h2>
-      <div class="tiers-grid">
-        <div class="tier-item"><strong>Starter &middot; $500 (48h)</strong><span>One 16:9 60s launch explainer, 1 script revision, faststart MP4, and HTML source delivery.</span></div>
-        <div class="tier-item"><strong>Full Launch Kit &middot; $950 (72h)</strong><span>16:9 master plus 9:16 vertical social cut, 3 promo cards, hook rewrite, and 2 revision passes.</span></div>
-        <div class="tier-item"><strong>Launch Sprint &middot; $1,500</strong><span>Three 60s 1080p videos covering overview plus two deep product flows for homepage and launch posts.</span></div>
+    </main>
+
+    <section class="packages" aria-label="Video production packages">
+      <div class="meta">Fixed scope &middot; 1920&times;1080 30fps H.264</div>
+      <h2>Launch video packages</h2>
+      <div class="pkg-grid">
+        <div class="pkg-item">
+          <strong>Starter &middot; $500 (48h)</strong>
+          <span>One 16:9 60s explainer, one script revision, faststart MP4 delivery, and the editable HTML source.</span>
+        </div>
+        <div class="pkg-item">
+          <strong>Full launch kit &middot; $950 (72h)</strong>
+          <span>16:9 master plus a 9:16 vertical cut, three social preview cards, hook rewrite, and two revision rounds.</span>
+        </div>
+        <div class="pkg-item">
+          <strong>Three-video sprint &middot; $1,500</strong>
+          <span>Three 60s 1080p clips covering the product overview plus two walkthroughs for launch week.</span>
+        </div>
       </div>
-      <div class="card-foot">
-        <span class="tier">Optional retainer: $950/month for 2 release videos &middot; Concept storyboards (not affiliated with listed startups)</span>
-        <a class="btn" href="../index.html">Back to 82-Preview Library &rarr;</a>
+      <div class="card-foot" style="border-top-color: var(--line-strong);">
+        <span class="pkg">Optional release retainer: $950/month for two videos. Independent concept storyboards, not affiliated with the listed teams.</span>
+        <a class="link" href="../index.html">Back to library &rarr;</a>
       </div>
     </section>
+
     <footer>
-      <span>Lee Sinho &middot; Kinetix Craft Studio &middot; Code2Video Launch Storyboards</span>
-      <span>Verified Jan 1, 2027 &middot; Live on GitHub Pages</span>
+      <span>Lee Sinho &middot; Kinetix Craft Studio &middot; Launch Video Storyboards</span>
+      <span>Updated January 1, 2027</span>
     </footer>
   </div>
 </body>

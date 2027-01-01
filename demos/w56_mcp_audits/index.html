@@ -4,194 +4,353 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="telephone=no">
-  <title>Wave 56 MCP &amp; x402 Security Audits | Top 5 Bespoke Reports</title>
-  <meta name="description" content="Read-only defensive readiness audits for 5 active MCP and x402 repos, with hygiene scorecards, remediation notes, and fixed USD audit tiers.">
+  <title>MCP &amp; x402 Security Reviews (Part 1) | Kinetix Craft Studio</title>
+  <meta name="description" content="Read-only security hygiene reviews for five active MCP and x402 repositories, covering CI checks, licenses, spend caps, and fixed USD packages.">
   <link rel="canonical" href="https://datng93656.github.io/lee-sinho-demos/demos/w56_mcp_audits/index.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Wave 56 MCP &amp; x402 Security Audits | Top 5 Bespoke Reports">
-  <meta property="og:description" content="Five bespoke defensive MCP and x402 readiness audits covering CI gates, license clarity, BigInt spend guards, and fixed $750-$2,500 scopes.">
+  <meta property="og:title" content="MCP &amp; x402 Security Reviews (Part 1) | Kinetix Craft Studio">
+  <meta property="og:description" content="Read-only security hygiene reviews for five active MCP and x402 repositories, covering CI checks, licenses, spend caps, and fixed USD packages.">
   <meta property="og:url" content="https://datng93656.github.io/lee-sinho-demos/demos/w56_mcp_audits/index.html">
   <meta property="og:image" content="https://datng93656.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png">
-  <meta property="og:image:alt" content="Kinetix Craft Studio Wave 56 MCP and x402 defensive audit hub">
+  <meta property="og:image:alt" content="Kinetix Craft Studio MCP and x402 security reviews">
   <style>
     :root {
-      --bg:#f4f5f2; --surface:#ffffff; --ink:#131820; --sub:#3f4856; --muted:#5a6472;
-      --line:#dde1e7; --acc:#0e5a6f; --acc-soft:#e6f1f4; --ok:#0f5c4d; --ok-soft:#e8f5f1;
-      --warn:#92400e; --warn-soft:#fef3c7; --fix:#991b1b; --fix-soft:#fee2e2;
-      --font:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
-      --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      --paper: #f9f7f3;
+      --surface: #ffffff;
+      --wash: #f2efe9;
+      --ink: #181715;
+      --body: #4b4842;
+      --muted: #68645b;
+      --line: #e2ddd3;
+      --line-strong: #bdb5a6;
+      --accent: #1d4338;
+      --ok-bg: #eef4ef; --ok-ink: #1e4b35; --ok-line: #cbd9cf;
+      --mid-bg: #f6f1e4; --mid-ink: #6b4f18; --mid-line: #e2d7bc;
+      --low-bg: #f6eae7; --low-ink: #7a2f22; --low-line: #e3cbc5;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
-    *{box-sizing:border-box;margin:0;padding:0;}
-    body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;overflow-x:clip;}
-    .wrap{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:28px 0 56px;}
-    .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line);}
-    .back{color:var(--acc);font-weight:700;font-size:14px;text-decoration:none;}
-    .back:hover{text-decoration:underline;}
-    .pill{background:var(--acc-soft);color:var(--acc);font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;}
-    h1{font-size:clamp(26px,4vw,38px);letter-spacing:-0.028em;margin:20px 0 8px;line-height:1.12;}
-    .lead{color:var(--sub);max-width:880px;font-size:15px;margin-bottom:18px;}
-    .proof-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;}
-    .proof-link{background:var(--surface);border:1px solid var(--line);color:var(--acc);font-size:13px;font-weight:700;padding:7px 12px;border-radius:8px;text-decoration:none;}
-    .proof-link:hover{border-color:var(--acc);}
-    .grid{display:grid;grid-template-columns:1fr;gap:14px;}
-    .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:9px;}
-    .card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;}
-    .meta{font-size:11.5px;font-weight:800;letter-spacing:0.05em;color:var(--acc);text-transform:uppercase;}
-    .score{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;font-family:var(--mono);}
-    .score-ok{background:var(--ok-soft);color:var(--ok);}
-    .score-warn{background:var(--warn-soft);color:var(--warn);}
-    .score-fix{background:var(--fix-soft);color:var(--fix);}
-    .card h2{font-size:19px;letter-spacing:-0.015em;}
-    .card h2 a{color:var(--ink);text-decoration:none;}
-    .card h2 a:hover{color:var(--acc);text-decoration:underline;}
-    .repo-meta{font-size:13px;color:var(--muted);}
-    .repo-meta code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12px;font-family:var(--mono);}
-    .counts{font-size:12px;font-weight:700;color:var(--ok);background:var(--ok-soft);display:inline-block;align-self:flex-start;padding:3px 8px;border-radius:6px;}
-    .findings{padding-left:18px;font-size:12.8px;color:var(--sub);display:flex;flex-direction:column;gap:4px;flex:1;margin:2px 0 6px;}
-    .card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line);}
-    .tier{font-size:12.5px;font-weight:700;color:var(--muted);}
-    .btn{background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:9px 14px;border-radius:8px;white-space:nowrap;}
-    .btn:hover{opacity:0.92;}
-    .tiers-box{background:var(--acc-soft);border:1px solid #b6d2db;border-top:4px solid var(--acc);border-radius:14px;padding:20px;margin-top:14px;}
-    .tiers-box h2{font-size:18px;margin:4px 0 10px;}
-    .tiers-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px;}
-    .tier-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;}
-    .tier-item strong{display:block;font-size:14px;color:var(--ink);margin-bottom:2px;}
-    .tier-item span{font-size:12.6px;color:var(--sub);}
-    footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;}
-    @media(min-width:768px){
-      .grid{grid-template-columns:repeat(2,1fr);}
-      .tiers-grid{grid-template-columns:repeat(3,1fr);}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      width: min(1080px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .mast-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; }
+    .brand { font-family: var(--serif); font-size: 16px; color: var(--ink); }
+    .sep { color: var(--line-strong); font-size: 14px; }
+    .back { color: var(--accent); font-size: 13.5px; font-weight: 500; text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+    .kicker { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+    header.intro { padding: 40px 0 24px; max-width: 68ch; }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(30px, 4.5vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .lead { font-size: 16px; color: var(--body); line-height: 1.62; }
+    .proof-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      padding: 16px 0 26px;
+      margin-bottom: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    .proof-bar a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .proof-bar a:hover { text-decoration: underline; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .card:hover { border-color: var(--line-strong); background: #fdfcfa; }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .score {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+    }
+    .score-ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-line); }
+    .score-mid { background: var(--mid-bg); color: var(--mid-ink); border-color: var(--mid-line); }
+    .score-low { background: var(--low-bg); color: var(--low-ink); border-color: var(--low-line); }
+    .card h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .card h2 a { color: var(--ink); text-decoration: none; }
+    .card h2 a:hover { color: var(--accent); text-decoration: underline; }
+    .repo-meta { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .repo-meta code {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      background: var(--wash);
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--ink);
+    }
+    .findings {
+      padding-left: 17px;
+      font-size: 14px;
+      color: var(--body);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      margin: 2px 0 4px;
+    }
+    .findings code {
+      font-family: var(--mono);
+      font-size: 12.2px;
+      background: var(--wash);
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+    .card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      margin-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+    .pkg { font-size: 12.5px; color: var(--muted); }
+    .link { color: var(--accent); font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .link:hover { text-decoration: underline; }
+    .packages {
+      margin-top: 28px;
+      background: var(--wash);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 26px;
+    }
+    .packages h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 22px;
+      margin: 4px 0 16px;
+    }
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .pkg-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 16px;
+    }
+    .pkg-item strong { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+    .pkg-item span { font-size: 13.5px; color: var(--body); line-height: 1.5; }
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    @media (min-width: 740px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .pkg-grid { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
-      <a class="back" href="../index.html">&larr; Back to Demo Library</a>
-      <span class="pill">Wave 56 &middot; Top 5 MCP &amp; x402 Audits &middot; Live</span>
+    <nav class="masthead" aria-label="Studio navigation">
+      <div class="mast-left">
+        <span class="brand">Kinetix Craft Studio</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <a class="back" href="../index.html">&larr; All previews</a>
+      </div>
+      <span class="kicker">Security reviews</span>
+    </nav>
+
+    <header class="intro">
+      <h1>MCP &amp; x402 Security Reviews (Part 1)</h1>
+      <p class="lead">Five public repository hygiene reviews for Model Context Protocol servers and x402 payment tools. Every note is based on reading default-branch manifests, workflows, and docs as of January 1, 2027, with no live probing or private endpoints touched.</p>
+    </header>
+
+    <div class="proof-bar" aria-label="Reference work">
+      <a href="https://youtu.be/g56bkm6wITo" target="_blank" rel="noopener noreferrer">SolGuard demo video (69s) &rarr;</a>
+      <a href="https://github.com/x402-foundation/community-tools/pull/104" target="_blank" rel="noopener noreferrer">x402 Foundation PR #104 &rarr;</a>
+      <a href="https://github.com/leesinho52-spec/multihopper-solana-router" target="_blank" rel="noopener noreferrer">SolGuard open-source repo &rarr;</a>
+      <a href="https://colosseum.com/arena/projects/solguard-x402-gate/updates/3230" target="_blank" rel="noopener noreferrer">Colosseum update #3230 &rarr;</a>
     </div>
-    <h1>Wave 56 Defensive MCP &amp; x402 Security Audits</h1>
-    <p class="lead">Five read-only public GitHub hygiene scorecards built for active Model Context Protocol (MCP) and x402 agent-payment repositories. Zero exploit probes were run and zero private endpoints were touched. Every finding maps directly to live default-branch manifests, workflows, and README docs verified on January 1, 2027.</p>
-    <div class="proof-bar">
-      <a class="proof-link" href="https://youtu.be/g56bkm6wITo" target="_blank" rel="noopener noreferrer">SolGuard v1.6.0 Demo (69.7s) &rarr;</a>
-      <a class="proof-link" href="https://github.com/x402-foundation/community-tools/pull/104" target="_blank" rel="noopener noreferrer">x402 Foundation PR #104 &rarr;</a>
-      <a class="proof-link" href="https://github.com/leesinho52-spec/multihopper-solana-router" target="_blank" rel="noopener noreferrer">SolGuard MIT Source (98/98 Tests) &rarr;</a>
-      <a class="proof-link" href="https://colosseum.com/arena/projects/solguard-x402-gate/updates/3230" target="_blank" rel="noopener noreferrer">Colosseum Update #3230 &rarr;</a>
-    </div>
-    <div class="grid">
-      <article class="card" style="border-top:4px solid #0e5a6f;">
+
+    <main class="grid">
+      <article class="card">
         <div class="card-top">
-          <span class="meta">M3-01 &middot; TypeScript &middot; 26 Stars</span>
-          <span class="score score-warn">65 / 100</span>
+          <span class="meta">TypeScript &middot; 26 stars</span>
+          <span class="score score-mid">65 / 100</span>
         </div>
         <h2><a href="https://github.com/nirholas/x402-deploy" target="_blank" rel="noopener noreferrer">nirholas/x402-deploy</a></h2>
-        <p class="repo-meta"><code>main @ e631bc05244d</code> &middot; Push 2026-12-31 &middot; License: All Rights Reserved (SPDX: NOASSERTION)</p>
-        <p class="counts">5 Pass &middot; 3 Warn &middot; 2 Fix &middot; SECURITY.md Present</p>
+        <p class="repo-meta"><code>main @ e631bc05244d</code> &middot; Updated 2026-12-31 &middot; All Rights Reserved (SPDX: NOASSERTION)</p>
         <ul class="findings">
-          <li><code>.github/workflows/test-yml.md</code> is inactive (not <code>.yml</code>) and invokes <code>pnpm</code> despite <code>package-lock.json</code>.</li>
-          <li>Proprietary All Rights Reserved LICENSE text (GitHub SPDX NOASSERTION).</li>
-          <li>Missing root <code>server.json</code> and <code>.env.example</code> alongside existing <code>glama.json</code>.</li>
-          <li>README omits timeout defaults, rate-limit knobs, and hash-chained refusal receipts.</li>
+          <li><code>.github/workflows/test-yml.md</code> is saved as markdown instead of <code>.yml</code> and calls <code>pnpm</code> even though the repo tracks <code>package-lock.json</code>.</li>
+          <li>License file uses proprietary All Rights Reserved language, leaving SPDX unset on GitHub.</li>
+          <li>Root <code>server.json</code> and <code>.env.example</code> are missing alongside <code>glama.json</code>, and the README omits timeout and rate-limit defaults.</li>
         </ul>
         <div class="card-foot">
-          <span class="tier">Scope fit: Tier 2 ($1,500) / Tier 3 ($2,500)</span>
-          <a class="btn" href="./m3-01_nirholas_x402_deploy.html">Open Audit Report &rarr;</a>
+          <span class="pkg">Standard ($1,500) or PR fixes ($2,500)</span>
+          <a class="link" href="./m3-01_nirholas_x402_deploy.html">Read report &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #0f766e;">
+
+      <article class="card">
         <div class="card-top">
-          <span class="meta">M3-02 &middot; TypeScript &middot; Solana x402</span>
+          <span class="meta">TypeScript &middot; Solana x402</span>
           <span class="score score-ok">70 / 100</span>
         </div>
         <h2><a href="https://github.com/Zenidp/solinkify-mcp" target="_blank" rel="noopener noreferrer">Zenidp/solinkify-mcp</a></h2>
-        <p class="repo-meta"><code>main @ aa6d021f6995</code> &middot; Push 2026-12-29 &middot; License: MIT</p>
-        <p class="counts">6 Pass &middot; 2 Warn &middot; 2 Fix &middot; Docker Probe Ready</p>
+        <p class="repo-meta"><code>main @ aa6d021f6995</code> &middot; Updated 2026-12-29 &middot; MIT</p>
         <ul class="findings">
-          <li>No root or <code>.github/SECURITY.md</code> disclosure policy for a server holding a funded USDC keypair.</li>
-          <li><code>ci.yml</code> builds and probes MCP handshakes but never runs <code>npm test</code> or sets <code>permissions:</code>.</li>
-          <li><code>src/guard.ts</code> uses floating-point <code>usd6(n)</code> rounding rather than integer <code>BigInt</code> units.</li>
-          <li><code>src/x402.ts</code> sets <code>REQUEST_TIMEOUT_MS = 60_000</code> without README timeout, replay, or <code>.env.example</code> docs.</li>
+          <li>No <code>SECURITY.md</code> disclosure policy is present for a server that holds a funded USDC keypair.</li>
+          <li><code>ci.yml</code> checks Docker MCP handshakes but skips <code>npm test</code> and leaves workflow <code>permissions:</code> unset.</li>
+          <li><code>src/guard.ts</code> rounds amounts with floating-point <code>usd6(n)</code> instead of integer <code>BigInt</code>, and the 60s request timeout goes undocumented.</li>
         </ul>
         <div class="card-foot">
-          <span class="tier">Scope fit: Tier 2 ($1,500)</span>
-          <a class="btn" href="./m3-02_zenidp_solinkify_mcp.html" style="background:#0f766e;">Open Audit Report &rarr;</a>
+          <span class="pkg">Standard review ($1,500)</span>
+          <a class="link" href="./m3-02_zenidp_solinkify_mcp.html">Read report &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #b45309;">
+
+      <article class="card">
         <div class="card-top">
-          <span class="meta">M3-03 &middot; JavaScript &middot; 61 Stars</span>
-          <span class="score score-fix">30 / 100</span>
+          <span class="meta">JavaScript &middot; 61 stars</span>
+          <span class="score score-low">30 / 100</span>
         </div>
         <h2><a href="https://github.com/edkdev/defi-trading-mcp" target="_blank" rel="noopener noreferrer">edkdev/defi-trading-mcp</a></h2>
-        <p class="repo-meta"><code>main @ 6d06a46cd497</code> &middot; Push 2026-12-19 &middot; License: Missing root LICENSE (pkg says MIT)</p>
-        <p class="counts">2 Pass &middot; 2 Warn &middot; 6 Fix &middot; Autonomous Swap Signing</p>
+        <p class="repo-meta"><code>main @ 6d06a46cd497</code> &middot; Updated 2026-12-19 &middot; Missing root LICENSE (pkg lists MIT)</p>
         <ul class="findings">
-          <li><code>package.json</code> references MIT, <code>node test.js</code>, and <code>.env.example</code>, yet all three files are absent at root.</li>
-          <li>No <code>SECURITY.md</code>, no <code>zod</code> validator, and <code>@modelcontextprotocol/sdk</code> pinned at <code>^1.0.3</code>.</li>
-          <li>Only <code>publish.yml</code> exists (Node 18, <code>setup-node@v3</code>, no PR checks or <code>permissions:</code> block).</li>
-          <li>README omits mainnet real-funds cautions (mixing MonadTestnet with mainnets) and plaintext key risks.</li>
+          <li><code>package.json</code> points to MIT, <code>node test.js</code>, and <code>.env.example</code>, but none of those three files exist at the repo root.</li>
+          <li>No <code>SECURITY.md</code>, no <code>zod</code> schema validation, and <code>@modelcontextprotocol/sdk</code> is still on <code>^1.0.3</code>.</li>
+          <li>Only <code>publish.yml</code> runs (Node 18, no PR checks or permissions block), and README lacks clear real-funds mainnet warnings.</li>
         </ul>
         <div class="card-foot">
-          <span class="tier">Scope fit: Tier 1 ($750) / Tier 3 ($2,500)</span>
-          <a class="btn" href="./m3-03_edkdev_defi_trading_mcp.html" style="background:#b45309;">Open Audit Report &rarr;</a>
+          <span class="pkg">Quick check ($750) or PR fixes ($2,500)</span>
+          <a class="link" href="./m3-03_edkdev_defi_trading_mcp.html">Read report &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #334155;">
+
+      <article class="card">
         <div class="card-top">
-          <span class="meta">M3-04 &middot; TypeScript &middot; 3 Stars</span>
-          <span class="score score-warn">65 / 100</span>
+          <span class="meta">TypeScript &middot; 3 stars</span>
+          <span class="score score-mid">65 / 100</span>
         </div>
         <h2><a href="https://github.com/kaditang/agent-wallet-mcp" target="_blank" rel="noopener noreferrer">kaditang/agent-wallet-mcp</a></h2>
-        <p class="repo-meta"><code>main @ 17ab587812c3</code> &middot; Push 2026-12-02 &middot; License: MIT &middot; Local Stdio 0.4.0</p>
-        <p class="counts">5 Pass &middot; 3 Warn &middot; 2 Fix &middot; Strong SECURITY.md &amp; 25+ Vitest Suites</p>
+        <p class="repo-meta"><code>main @ 17ab587812c3</code> &middot; Updated 2026-12-02 &middot; MIT &middot; Local stdio 0.4.0</p>
         <ul class="findings">
-          <li>Hosted <code>autoyield</code> backend retired on 2026-10-31; notes apply to forks and local stdio 0.4.0 operators.</li>
-          <li><code>fly-deploy.yml</code> runs tests only on push to <code>main</code> (not PRs) and omits <code>permissions:</code>.</li>
-          <li>Workflows pin floating <code>@v4</code> tags; hourly <code>snapshot.yml</code> uses <code>contents: write</code> with no Dependabot.</li>
-          <li><code>SECURITY.md</code> covers replay/nonce semantics well, while README omits RPC/Jupiter timeout defaults.</li>
+          <li>The hosted <code>autoyield</code> backend retired on 2026-10-31; findings apply to forks and local stdio 0.4.0 setups.</li>
+          <li><code>fly-deploy.yml</code> runs the 25+ Vitest suites only on pushes to <code>main</code> rather than pull requests and omits <code>permissions:</code>.</li>
+          <li>Workflows pin floating <code>@v4</code> tags without Dependabot, and README leaves out RPC and Jupiter timeout defaults.</li>
         </ul>
         <div class="card-foot">
-          <span class="tier">Scope fit: Tier 2 ($1,500) [Forks / Successors]</span>
-          <a class="btn" href="./m3-04_kaditang_agent_wallet_mcp.html" style="background:#334155;">Open Audit Report &rarr;</a>
+          <span class="pkg">Standard review ($1,500) for forks</span>
+          <a class="link" href="./m3-04_kaditang_agent_wallet_mcp.html">Read report &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #1d4ed8;grid-column:1 / -1;">
+
+      <article class="card" style="grid-column: 1 / -1;">
         <div class="card-top">
-          <span class="meta">M3-05 &middot; TypeScript Monorepo &middot; 63 Stars</span>
+          <span class="meta">TypeScript Monorepo &middot; 63 stars</span>
           <span class="score score-ok">70 / 100</span>
         </div>
         <h2><a href="https://github.com/BofAI/x402" target="_blank" rel="noopener noreferrer">BofAI/x402</a></h2>
-        <p class="repo-meta"><code>develop @ e6581f1d6575</code> &middot; Release 2.1.6 &middot; Push 2026-12-02 &middot; License: MIT root / ISC ts / Apache-2.0 pkgs</p>
-        <p class="counts">6 Pass &middot; 2 Warn &middot; 2 Fix &middot; Mature 5-Workflow PR CI</p>
+        <p class="repo-meta"><code>develop @ e6581f1d6575</code> &middot; Release 2.1.6 &middot; Updated 2026-12-02 &middot; MIT root / ISC ts / Apache-2.0 packages</p>
         <ul class="findings">
-          <li>No root or <code>.github/SECURITY.md</code> policy despite TRON and BSC mainnet payment packages.</li>
-          <li>Monorepo license conflict: root <code>MIT</code>, <code>typescript/package.json</code> <code>ISC</code>, and <code>packages/core</code> + <code>packages/mcp</code> <code>Apache-2.0</code>.</li>
-          <li>README omits replay/nonce semantics, facilitator rate limits, refusal receipts, and <code>server.json</code> for <code>packages/mcp</code>.</li>
-          <li>Floating <code>@v4</code> action tags and silent fallback to <code>https://hptg.bankofai.io</code> when <code>TRON_GRID_API_KEY</code> is unset.</li>
+          <li>No <code>SECURITY.md</code> file is present despite TRON and BSC mainnet payment packages, though 5-workflow PR CI is already in good shape.</li>
+          <li>Licenses conflict across the monorepo: root MIT, <code>typescript/package.json</code> ISC, and core plus MCP packages Apache-2.0.</li>
+          <li>README omits replay and nonce rules, facilitator rate limits, and <code>server.json</code>; falls back silently to <code>https://hptg.bankofai.io</code> when <code>TRON_GRID_API_KEY</code> is unset.</li>
         </ul>
         <div class="card-foot">
-          <span class="tier">Scope fit: Tier 2 ($1,500)</span>
-          <a class="btn" href="./m3-05_bofai_x402.html" style="background:#1d4ed8;">Open Audit Report &rarr;</a>
+          <span class="pkg">Standard review ($1,500)</span>
+          <a class="link" href="./m3-05_bofai_x402.html">Read report &rarr;</a>
         </div>
       </article>
-    </div>
-    <section class="tiers-box">
-      <div class="meta">Fixed-Scope Audit Pricing &middot; Zero Retainer Required</div>
-      <h2>Defensive Remediation Packages (100% Read-Only Until Approved)</h2>
-      <div class="tiers-grid">
-        <div class="tier-item"><strong>Tier 1 &middot; $750 (48h)</strong><span>Rapid MCP readiness check (&lt;=15 tools), schema/CI/license hygiene scorecard, SHA-256 receipt.</span></div>
-        <div class="tier-item"><strong>Tier 2 &middot; $1,500 (4 days)</strong><span>Full MCP + x402 payment audit: BigInt guards, dual-envelope checks, replay/rollback review, 60s summary MP4.</span></div>
-        <div class="tier-item"><strong>Tier 3 &middot; $2,500 (7 days)</strong><span>Audit plus merge-ready remediation PR, 20+ CI regression tests, and one post-merge verification pass.</span></div>
+    </main>
+
+    <section class="packages" aria-label="Fixed-scope review packages">
+      <div class="meta">Fixed scope &middot; No retainer required</div>
+      <h2>Review and remediation packages</h2>
+      <div class="pkg-grid">
+        <div class="pkg-item">
+          <strong>Quick check &middot; $750 (48h)</strong>
+          <span>Hygiene review for up to 15 MCP tools covering schemas, CI, licenses, and a signed SHA-256 summary receipt.</span>
+        </div>
+        <div class="pkg-item">
+          <strong>Standard review &middot; $1,500 (4 days)</strong>
+          <span>Full MCP and x402 payment review: integer spend math, replay checks, rollback behavior, and a 60s walkthrough clip.</span>
+        </div>
+        <div class="pkg-item">
+          <strong>Audit + PR fixes &middot; $2,500 (7 days)</strong>
+          <span>Full review plus a merge-ready pull request, 20+ CI regression tests, and a post-merge check.</span>
+        </div>
       </div>
-      <div class="card-foot">
-        <span class="tier">Optional maintenance: $450/quarter schema drift check &middot; Independent review (not affiliated with listed repos)</span>
-        <a class="btn" href="../index.html">Back to 82-Preview Library &rarr;</a>
+      <div class="card-foot" style="border-top-color: var(--line-strong);">
+        <span class="pkg">Optional quarterly drift check: $450. Independent reviews, not affiliated with the listed repositories.</span>
+        <a class="link" href="../index.html">Back to library &rarr;</a>
       </div>
     </section>
+
     <footer>
-      <span>Lee Sinho &middot; Kinetix Craft Studio &middot; Defensive Read-Only MCP &amp; x402 Readiness Audits</span>
-      <span>Verified Jan 1, 2027 &middot; Live on GitHub Pages</span>
+      <span>Lee Sinho &middot; Kinetix Craft Studio &middot; MCP &amp; x402 Security Reviews</span>
+      <span>Reviewed January 1, 2027</span>
     </footer>
   </div>
 </body>

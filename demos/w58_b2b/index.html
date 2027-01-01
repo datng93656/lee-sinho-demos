@@ -4,239 +4,425 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="telephone=no">
-  <title>Wave 58 B2B Wave 4 Demos | 15 New US, AU &amp; UK Previews</title>
-  <meta name="description" content="Mobile-first website previews for 15 new Wave 58 HVAC, roofing, electrical, garage door, and tree care contractors across the US, Australia, and UK.">
+  <title>US, Australia &amp; UK Trade Previews | Kinetix Craft Studio</title>
+  <meta name="description" content="Mobile website redesign previews for 15 heating, roofing, electrical, garage door, and tree care contractors across the US, Australia, and UK.">
   <link rel="canonical" href="https://datng93656.github.io/lee-sinho-demos/demos/w58_b2b/index.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Wave 58 B2B Wave 4 Demos | 15 New US, AU &amp; UK Previews">
-  <meta property="og:description" content="Mobile-first website previews for 15 new Wave 58 HVAC, roofing, electrical, garage door, and tree care contractors across the US, Australia, and UK.">
+  <meta property="og:title" content="US, Australia &amp; UK Trade Previews | Kinetix Craft Studio">
+  <meta property="og:description" content="Mobile website redesign previews for 15 heating, roofing, electrical, garage door, and tree care contractors across the US, Australia, and UK.">
   <meta property="og:url" content="https://datng93656.github.io/lee-sinho-demos/demos/w58_b2b/index.html">
   <meta property="og:image" content="https://datng93656.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png">
-  <meta property="og:image:alt" content="Kinetix Craft Studio Wave 58 B2B Wave 4 demo hub">
+  <meta property="og:image:alt" content="Kinetix Craft Studio mobile trade website previews">
   <style>
     :root {
-      --bg:#f4f5f2; --surface:#ffffff; --ink:#131820; --sub:#3f4856; --muted:#5a6472;
-      --line:#dde1e7; --acc:#16324f; --acc-soft:#e8eff6;
-      --font:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+      --paper: #f9f7f3;
+      --surface: #ffffff;
+      --wash: #f2efe9;
+      --ink: #181715;
+      --body: #4b4842;
+      --muted: #68645b;
+      --line: #e2ddd3;
+      --line-strong: #bdb5a6;
+      --accent: #1d4338;
+      --accent-wash: #edf2ef;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
     }
-    *{box-sizing:border-box;margin:0;padding:0;}
-    body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;overflow-x:clip;}
-    .wrap{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:28px 0 56px;}
-    .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line);}
-    .back{color:var(--acc);font-weight:700;font-size:14px;text-decoration:none;}
-    .pill{background:var(--acc-soft);color:var(--acc);font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;}
-    h1{font-size:clamp(26px,4vw,38px);letter-spacing:-0.028em;margin:20px 0 8px;line-height:1.12;}
-    .lead{color:var(--sub);max-width:880px;font-size:15px;margin-bottom:24px;}
-    .grid{display:grid;grid-template-columns:1fr;gap:14px;}
-    .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;}
-    .meta{font-size:11.5px;font-weight:800;letter-spacing:0.05em;color:var(--acc);}
-    .card h3{font-size:19px;letter-spacing:-0.015em;}
-    .loc{font-size:13px;color:var(--muted);}
-    .loc code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12px;}
-    .mx{font-size:12px;font-weight:700;color:#0f5c4d;background:#e8f5f1;display:inline-block;align-self:flex-start;padding:3px 8px;border-radius:6px;}
-    .defects{padding-left:18px;font-size:12.5px;color:var(--sub);display:flex;flex-direction:column;gap:4px;flex:1;margin:4px 0 8px;}
-    .card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line);}
-    .tier{font-size:12.5px;font-weight:700;color:var(--muted);}
-    .btn{background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:9px 14px;border-radius:8px;white-space:nowrap;}
-    footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;}
-    @media(min-width:768px){
-      .grid{grid-template-columns:repeat(2,1fr);}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      width: min(1080px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .mast-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 16px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .sep { color: var(--line-strong); font-size: 14px; }
+    .back {
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .back:hover { text-decoration: underline; }
+    .kicker {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    header.intro {
+      padding: 40px 0 32px;
+      max-width: 68ch;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(30px, 4.5vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .lead {
+      font-size: 16px;
+      color: var(--body);
+      line-height: 1.62;
+    }
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 16px 0 28px;
+      margin-bottom: 8px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .summary-strip strong { color: var(--ink); font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .card:hover {
+      border-color: var(--line-strong);
+      background: #fdfcfa;
+    }
+    .meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .card h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 21px;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+    }
+    .loc {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .note {
+      font-size: 14.5px;
+      color: var(--body);
+      line-height: 1.56;
+      flex: 1;
+      margin-top: 4px;
+    }
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      margin-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .scope {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .link {
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .link:hover { text-decoration: underline; }
+    .method {
+      margin-top: 32px;
+      background: var(--wash);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 24px 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .method h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 20px;
+      color: var(--ink);
+    }
+    .method p {
+      font-size: 14.5px;
+      color: var(--body);
+      max-width: 72ch;
+    }
+    .method-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 24px;
+      list-style: none;
+      font-size: 13.5px;
+      color: var(--body);
+      padding-top: 6px;
+    }
+    .method-list li {
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    @media (min-width: 740px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
-      <a class="back" href="../index.html">&larr; Back to Demo Library</a>
-      <span class="pill">Wave 58 &middot; 15 New Wave 4 Leads &middot; 67/67 Pipeline Complete &middot; Live</span>
+    <nav class="masthead" aria-label="Studio navigation">
+      <div class="mast-left">
+        <span class="brand">Kinetix Craft Studio</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <a class="back" href="../index.html">&larr; All previews</a>
+      </div>
+      <span class="kicker">Trade site previews</span>
+    </nav>
+
+    <header class="intro">
+      <h1>US, Australia &amp; UK Trade Previews</h1>
+      <p class="lead">Fifteen mobile-first homepage concepts built for local heating, roofing, electrical, garage door, and tree care businesses. Each preview focuses on what a homeowner actually needs on a phone: fast loading, readable services, a direct button to call, and a short form to ask for a quote.</p>
+    </header>
+
+    <div class="summary-strip" aria-label="Collection summary">
+      <span><strong>15</strong> standalone previews</span>
+      <span><strong>3</strong> markets (US, Australia, UK)</span>
+      <span><strong>5</strong> trades covered</span>
+      <span><strong>Static HTML</strong> with no external bloat</span>
     </div>
-    <h1>Wave 58 B2B Wave 4 Bespoke Concept Demos</h1>
-    <p class="lead">Built for 15 newly researched Wave 4 contractors across all 5 trades (HVAC, roofing, electrical, garage door, tree service) and 3 markets (US, AU, UK), raising the combined SMB pipeline from 52 to 67/67 bespoke live previews (117 total directory previews including 30 high-ticket tech showcases). Wave 58 batch value: $11,850 (US $4,150, AU $3,850, UK $3,850; combined 67-lead pipeline: $45,250). Every voice phone number was verified via read-only HTTP GET on Jan 1, 2027, with fax numbers excluded from tel links. Zero fabricated claims, reviews, certifications, or unmasked emails.</p>
-    <div class="grid">
-      <article class="card" style="border-top:4px solid #0284c7;">
-        <div class="meta">W58-01 &middot; US &middot; HVAC &middot; 100/100</div>
-        <h3>M&amp;M Heating &amp; Cooling</h3>
-        <p class="loc">Toledo, OH &middot; (419) 243-3005 &middot; <code>HVACBusiness</code></p>
-        <p class="mx">MX: MX_VALID_M365 &middot; Defects measured: 3</p>
-        <ul class="defects"><li>HEAVY_HTML_PAYLOAD (272 KB)</li><li>MISSING_OG_IMAGE</li><li>NO_HOMEPAGE_FORM</li></ul>
+
+    <main class="grid">
+      <article class="card">
+        <div class="meta">US &middot; HVAC</div>
+        <h2>M&amp;M Heating &amp; Cooling</h2>
+        <p class="loc">Toledo, OH &middot; (419) 243-3005</p>
+        <p class="note">Trims a heavy 272 KB homepage and dozens of extra scripts down under 20 KB. Adds a tap-to-call button above the fold, a simple quote request form, and a clean preview card when links are shared.</p>
         <div class="card-foot">
-          <span class="tier">Tier target: $650</span>
-          <a class="btn" href="./w58-01_mandm_heating_toledo.html" style="background:#0284c7;">Open Demo &rarr;</a>
+          <span class="scope">Speed &amp; quote flow</span>
+          <a class="link" href="./w58-01_mandm_heating_toledo.html">View preview &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #a84a20;">
-        <div class="meta">W58-02 &middot; US &middot; ROOFING &middot; 100/100</div>
-        <h3>JD Harper &amp; Sons Inc.</h3>
-        <p class="loc">Lexington, KY &middot; 859-252-1515 &middot; <code>RoofingContractor</code></p>
-        <p class="mx">MX: MX_VALID_OTHER &middot; Defects measured: 9 (+5 more)</p>
-        <ul class="defects"><li>ZERO_CLICKABLE_TEL_LINKS</li><li>SHORT_TITLE (14c)</li><li>MISSING_META_DESCRIPTION</li><li>MULTIPLE_H1_TAGS (4)</li></ul>
+
+      <article class="card">
+        <div class="meta">US &middot; Roofing</div>
+        <h2>JD Harper &amp; Sons Inc.</h2>
+        <p class="loc">Lexington, KY &middot; 859-252-1515</p>
+        <p class="note">Turns the main office number into easy tap-to-call buttons, organizes stacked headings into a clear page outline, and adds descriptive photo labels alongside a readable search title and summary.</p>
         <div class="card-foot">
-          <span class="tier">Tier target: $950</span>
-          <a class="btn" href="./w58-02_harper_roofing_lexington.html" style="background:#a84a20;">Open Demo &rarr;</a>
+          <span class="scope">Mobile calling &amp; clarity</span>
+          <a class="link" href="./w58-02_harper_roofing_lexington.html">View preview &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #d97706;">
-        <div class="meta">W58-03 &middot; US &middot; ELECTRICAL &middot; 100/100</div>
-        <h3>Bell Electric</h3>
-        <p class="loc">Portland, ME &middot; (857) 350-0950 &middot; <code>Electrician</code></p>
-        <p class="mx">MX: MX_VALID_OTHER &middot; Defects measured: 7 (+3 more)</p>
-        <ul class="defects"><li>SHORT_TITLE (13c)</li><li>MISSING_META_DESCRIPTION</li><li>MULTIPLE_H1_TAGS (2)</li><li>LOW_IMG_ALT_COVERAGE (55.3%)</li></ul>
+
+      <article class="card">
+        <div class="meta">US &middot; Electrical</div>
+        <h2>Bell Electric</h2>
+        <p class="loc">Portland, ME &middot; (857) 350-0950</p>
+        <p class="note">Cuts a bloated 227 KB page down for quick loading on cell data. Places clear phone buttons across the page, fixes heading hierarchy, and labels every service photo for accessibility and search.</p>
         <div class="card-foot">
-          <span class="tier">Tier target: $950</span>
-          <a class="btn" href="./w58-03_bell_electric_portland.html" style="background:#d97706;">Open Demo &rarr;</a>
+          <span class="scope">Mobile speed &amp; SEO basics</span>
+          <a class="link" href="./w58-03_bell_electric_portland.html">View preview &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #0d7377;">
-        <div class="meta">W58-04 &middot; US &middot; GARAGE DOOR &middot; 100/100</div>
-        <h3>Northgate Doors Inc.</h3>
-        <p class="loc">Chattanooga, TN &middot; 423-855-3939 &middot; <code>HomeAndConstructionBusiness</code></p>
-        <p class="mx">MX: MX_VALID_OTHER &middot; Defects measured: 6 (+2 more)</p>
-        <ul class="defects"><li>LONG_META_DESCRIPTION (241c)</li><li>MULTIPLE_H1_TAGS (7)</li><li>NO_LOCAL_TRADE_SCHEMA</li><li>LOW_IMG_ALT_COVERAGE (66.7%)</li></ul>
+
+      <article class="card">
+        <div class="meta">US &middot; Garage Door</div>
+        <h2>Northgate Doors Inc.</h2>
+        <p class="loc">Chattanooga, TN &middot; 423-855-3939</p>
+        <p class="note">Unlocks pinch-to-zoom on phones, consolidates seven competing main headings into one, wires the voice line for quick dialing, and adds a compact quote form plus local business search details.</p>
         <div class="card-foot">
-          <span class="tier">Tier target: $950</span>
-          <a class="btn" href="./w58-04_northgate_doors_chattanooga.html" style="background:#0d7377;">Open Demo &rarr;</a>
+          <span class="scope">Readability &amp; enquiries</span>
+          <a class="link" href="./w58-04_northgate_doors_chattanooga.html">View preview &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #2d5a42;">
-        <div class="meta">W58-05 &middot; US &middot; TREE SERVICE &middot; 100/100</div>
-        <h3>C+K Tree Care</h3>
-        <p class="loc">Lubbock, TX &middot; 806-392-3183 &middot; <code>LocalBusiness</code></p>
-        <p class="mx">MX: MX_VALID_OTHER &middot; Defects measured: 7 (+3 more)</p>
-        <ul class="defects"><li>ZERO_CLICKABLE_TEL_LINKS</li><li>SHORT_TITLE (13c)</li><li>MULTIPLE_H1_TAGS (2)</li><li>NO_LOCAL_TRADE_SCHEMA</li></ul>
+
+      <article class="card">
+        <div class="meta">US &middot; Tree Service</div>
+        <h2>C+K Tree Care</h2>
+        <p class="loc">Lubbock, TX &middot; 806-392-3183</p>
+        <p class="note">Replaces plain text phone numbers with tap-to-call buttons, cleans up the heading outline, adds a simple estimate request form, and fills in missing image descriptions and search tags.</p>
         <div class="card-foot">
-          <span class="tier">Tier target: $650</span>
-          <a class="btn" href="./w58-05_ck_tree_care_lubbock.html" style="background:#2d5a42;">Open Demo &rarr;</a>
+          <span class="scope">Direct calls &amp; estimates</span>
+          <a class="link" href="./w58-05_ck_tree_care_lubbock.html">View preview &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #0284c7;">
-        <div class="meta">W58-06 &middot; AU &middot; HVAC &middot; 100/100</div>
-        <h3>BC &amp; TM Leggatt</h3>
-        <p class="loc">Toowoomba, QLD &middot; (07) 4634 4895 &middot; <code>HVACBusiness</code></p>
-        <p class="mx">MX: MX_VALID_OTHER &middot; Defects measured: 7 (+3 more)</p>
-        <ul class="defects"><li>VIEWPORT_ZOOM_LOCKED</li><li>META_DESCRIPTION_DEFECT</li><li>H1_HIERARCHY_DEFECT</li><li>NO_LOCAL_TRADE_SCHEMA</li></ul>
+
+      <article class="card">
+        <div class="meta">AU &middot; HVAC</div>
+        <h2>BC &amp; TM Leggatt</h2>
+        <p class="loc">Toowoomba, QLD &middot; (07) 4634 4895</p>
+        <p class="note">Shrinks a 259 KB layout under 20 KB, restores phone zoom, sets up clear headings and search summaries, and keeps the main Toowoomba number one tap away from every section.</p>
         <div class="card-foot">
-          <span class="tier">Tier target: $950</span>
-          <a class="btn" href="./w58-06_bctm_leggatt_toowoomba.html" style="background:#0284c7;">Open Demo &rarr;</a>
+          <span class="scope">Lightweight rebuild</span>
+          <a class="link" href="./w58-06_bctm_leggatt_toowoomba.html">View preview &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #a84a20;">
-        <div class="meta">W58-07 &middot; AU &middot; ROOFING &middot; 100/100</div>
-        <h3>Roofwest Roof Restorations</h3>
-        <p class="loc">Bunbury, WA &middot; 08 9795 9990 &middot; <code>RoofingContractor</code></p>
-        <p class="mx">MX: MX_VALID_M365 &middot; Defects measured: 5 (+1 more)</p>
-        <ul class="defects"><li>META_DESCRIPTION_DEFECT</li><li>NO_LOCAL_TRADE_SCHEMA</li><li>LOW_IMG_ALT_COVERAGE</li><li>HEAVY_HTML_PAYLOAD (172 KB)</li></ul>
+
+      <article class="card">
+        <div class="meta">AU &middot; Roofing</div>
+        <h2>Roofwest Roof Restorations</h2>
+        <p class="loc">Bunbury, WA &middot; 08 9795 9990</p>
+        <p class="note">Replaces a heavy 172 KB page with a calm, fast mobile layout. Adds a concise search summary, share preview image, complete photo descriptions, and prominent call buttons.</p>
         <div class="card-foot">
-          <span class="tier">Tier target: $650</span>
-          <a class="btn" href="./w58-07_roofwest_bunbury.html" style="background:#a84a20;">Open Demo &rarr;</a>
+          <span class="scope">Speed &amp; search polish</span>
+          <a class="link" href="./w58-07_roofwest_bunbury.html">View preview &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #d97706;">
-        <div class="meta">W58-08 &middot; AU &middot; ELECTRICAL &middot; 100/100</div>
-        <h3>CMEH Electrical</h3>
-        <p class="loc">Albury Wodonga, NSW &middot; 0421 111 390 &middot; <code>Electrician</code></p>
-        <p class="mx">MX: MX_VALID_GOOGLE &middot; Defects measured: 4</p>
-        <ul class="defects"><li>META_DESCRIPTION_DEFECT</li><li>H1_HIERARCHY_DEFECT</li><li>LOW_IMG_ALT_COVERAGE</li><li>HEAVY_HTML_PAYLOAD (182 KB)</li></ul>
+
+      <article class="card">
+        <div class="meta">AU &middot; Electrical</div>
+        <h2>CMEH Electrical</h2>
+        <p class="loc">Albury Wodonga, NSW &middot; 0421 111 390</p>
+        <p class="note">Removes 44 unnecessary scripts and 10 extra stylesheets that slowed down phone loading. Adds a single clear main heading, full image labels, and direct mobile call links.</p>
         <div class="card-foot">
-          <span class="tier">Tier target: $650</span>
-          <a class="btn" href="./w58-08_cmeh_electrical_albury.html" style="background:#d97706;">Open Demo &rarr;</a>
+          <span class="scope">Clean front-end rebuild</span>
+          <a class="link" href="./w58-08_cmeh_electrical_albury.html">View preview &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #0d7377;">
-        <div class="meta">W58-09 &middot; AU &middot; GARAGE DOOR &middot; 100/100</div>
-        <h3>Bendigo Door Centre</h3>
-        <p class="loc">Bendigo, VIC &middot; 03 5443 6655 &middot; <code>HomeAndConstructionBusiness</code></p>
-        <p class="mx">MX: MX_VALID_M365 &middot; Defects measured: 4</p>
-        <ul class="defects"><li>H1_HIERARCHY_DEFECT</li><li>NO_LOCAL_TRADE_SCHEMA</li><li>LOW_IMG_ALT_COVERAGE</li><li>HEAVY_HTML_PAYLOAD (357 KB)</li></ul>
+
+      <article class="card">
+        <div class="meta">AU &middot; Garage Door</div>
+        <h2>Bendigo Door Centre</h2>
+        <p class="loc">Bendigo, VIC &middot; 03 5443 6655</p>
+        <p class="note">Cuts page weight from 357 KB down under 20 KB, merges 15 competing main headings into one clear hierarchy, labels site photos properly, and adds direct tap-to-call access.</p>
         <div class="card-foot">
-          <span class="tier">Tier target: $650</span>
-          <a class="btn" href="./w58-09_bendigo_door_centre.html" style="background:#0d7377;">Open Demo &rarr;</a>
+          <span class="scope">Speed &amp; structure</span>
+          <a class="link" href="./w58-09_bendigo_door_centre.html">View preview &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #2d5a42;">
-        <div class="meta">W58-10 &middot; AU &middot; TREE SERVICE &middot; 100/100</div>
-        <h3>STC Arborcare</h3>
-        <p class="loc">Sunshine Coast, QLD &middot; 0400 272 772 &middot; <code>LocalBusiness</code></p>
-        <p class="mx">MX: MX_VALID_OTHER &middot; Defects measured: 8 (+4 more)</p>
-        <ul class="defects"><li>ROOT_301_TO_MOVEDIGITAL_SUBDOMAIN</li><li>VIEWPORT_ZOOM_LOCKED</li><li>ZERO_CLICKABLE_TEL_LINKS</li><li>H1_HIERARCHY_DEFECT</li></ul>
+
+      <article class="card">
+        <div class="meta">AU &middot; Tree Service</div>
+        <h2>STC Arborcare</h2>
+        <p class="loc">Sunshine Coast, QLD &middot; 0400 272 772</p>
+        <p class="note">Eliminates the awkward external redirect path, unlocks pinch-to-zoom, adds tap-to-call buttons right at the top of the screen, and lays out tree services cleanly for mobile readers.</p>
         <div class="card-foot">
-          <span class="tier">Tier target: $950</span>
-          <a class="btn" href="./w58-10_stc_arborcare_sunshine_coast.html" style="background:#2d5a42;">Open Demo &rarr;</a>
+          <span class="scope">Navigation &amp; calling</span>
+          <a class="link" href="./w58-10_stc_arborcare_sunshine_coast.html">View preview &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #0284c7;">
-        <div class="meta">W58-11 &middot; UK &middot; HVAC &middot; 100/100</div>
-        <h3>Midland Air Conditioning Ltd.</h3>
-        <p class="loc">Birmingham, West Midlands &middot; 0121 356 1809 &middot; <code>HVACBusiness</code></p>
-        <p class="mx">MX: MX_VALID_M365 &middot; Defects measured: 10 (+6 more)</p>
-        <ul class="defects"><li>ZERO_CLICKABLE_TEL_LINKS (0121 356 1809 plain text)</li><li>VIEWPORT_ZOOM_LOCKED (width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0)</li><li>LONG_TITLE (71c &gt; 65c)</li><li>LONG_META_DESCRIPTION (295c &gt; 160c)</li></ul>
+
+      <article class="card">
+        <div class="meta">UK &middot; HVAC</div>
+        <h2>Midland Air Conditioning Ltd.</h2>
+        <p class="loc">Birmingham, West Midlands &middot; 0121 356 1809</p>
+        <p class="note">Trims a 196 KB page under 20 KB, lets visitors zoom freely on phones, turns the plain-text office number into tap-to-call links, and shortens oversized search titles and snippets.</p>
         <div class="card-foot">
-          <span class="tier">Tier target: $950</span>
-          <a class="btn" href="./w58-11_midland_air_conditioning_birmingham.html" style="background:#0284c7;">Open Demo &rarr;</a>
+          <span class="scope">Mobile UX &amp; calling</span>
+          <a class="link" href="./w58-11_midland_air_conditioning_birmingham.html">View preview &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #a84a20;">
-        <div class="meta">W58-12 &middot; UK &middot; ROOFING &middot; 100/100</div>
-        <h3>Lewis Roofing Solutions Ltd</h3>
-        <p class="loc">Gloucestershire &middot; 0780 347 1300 &middot; <code>RoofingContractor</code></p>
-        <p class="mx">MX: MX_VALID_OTHER &middot; Defects measured: 6 (+2 more)</p>
-        <ul class="defects"><li>MISSING_META_DESCRIPTION (0c)</li><li>ZERO_JSON_LD_SCHEMA (no RoofingContractor)</li><li>MISSING_CANONICAL_TAG</li><li>MISSING_OG_TITLE</li></ul>
+
+      <article class="card">
+        <div class="meta">UK &middot; Roofing</div>
+        <h2>Lewis Roofing Solutions Ltd</h2>
+        <p class="loc">Gloucestershire &middot; 0780 347 1300</p>
+        <p class="note">Adds a short quote form, direct call buttons, a clean search description, link preview tags for messaging apps, and clear local business details for Gloucestershire homeowners.</p>
         <div class="card-foot">
-          <span class="tier">Tier target: $650</span>
-          <a class="btn" href="./w58-12_lewis_roofing_gloucestershire.html" style="background:#a84a20;">Open Demo &rarr;</a>
+          <span class="scope">Enquiries &amp; local search</span>
+          <a class="link" href="./w58-12_lewis_roofing_gloucestershire.html">View preview &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #d97706;">
-        <div class="meta">W58-13 &middot; UK &middot; ELECTRICAL &middot; 100/100</div>
-        <h3>Salop Electrical Ltd</h3>
-        <p class="loc">Shrewsbury, Shropshire &middot; 01743 604020 &middot; <code>Electrician</code></p>
-        <p class="mx">MX: MX_VALID_OTHER &middot; Defects measured: 5 (+1 more)</p>
-        <ul class="defects"><li>MISSING_OR_EMPTY_IMG_ALT (18/18 empty alt)</li><li>ZERO_JSON_LD_SCHEMA (no Electrician)</li><li>MISSING_CANONICAL_TAG</li><li>MISSING_OG_TITLE</li></ul>
+
+      <article class="card">
+        <div class="meta">UK &middot; Electrical</div>
+        <h2>Salop Electrical Ltd</h2>
+        <p class="loc">Shrewsbury, Shropshire &middot; 01743 604020</p>
+        <p class="note">Replaces 18 blank photo labels with clear descriptions, adds missing search and link preview tags, and sets up direct mobile dialing for the Shrewsbury office.</p>
         <div class="card-foot">
-          <span class="tier">Tier target: $650</span>
-          <a class="btn" href="./w58-13_salop_electrical_shrewsbury.html" style="background:#d97706;">Open Demo &rarr;</a>
+          <span class="scope">Accessibility &amp; calling</span>
+          <a class="link" href="./w58-13_salop_electrical_shrewsbury.html">View preview &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #0d7377;">
-        <div class="meta">W58-14 &middot; UK &middot; GARAGE DOOR &middot; 100/100</div>
-        <h3>Dorset Garage Doors</h3>
-        <p class="loc">Stalbridge, Dorset &middot; 01963 363782 / 01258 472830 &middot; <code>HomeAndConstructionBusiness</code></p>
-        <p class="mx">MX: MX_VALID_OTHER &middot; Defects measured: 6 (+2 more)</p>
-        <ul class="defects"><li>ZERO_CLICKABLE_TEL_LINKS (01963 363782 &amp; 01258 472830 plain text)</li><li>MISSING_META_DESCRIPTION (0c)</li><li>MULTIPLE_H1_TAGS (4)</li><li>NO_LOCAL_TRADE_SCHEMA (only WebPage/WebSite/BreadcrumbList/ImageObject)</li></ul>
+
+      <article class="card">
+        <div class="meta">UK &middot; Garage Door</div>
+        <h2>Dorset Garage Doors</h2>
+        <p class="loc">Stalbridge, Dorset &middot; 01963 363782 / 01258 472830</p>
+        <p class="note">Makes both published Dorset lines clickable on mobile, fixes four competing main headings, adds a search description, and includes a quick enquiry form below the services.</p>
         <div class="card-foot">
-          <span class="tier">Tier target: $650</span>
-          <a class="btn" href="./w58-14_dorset_garage_doors_stalbridge.html" style="background:#0d7377;">Open Demo &rarr;</a>
+          <span class="scope">Dual-line calling &amp; form</span>
+          <a class="link" href="./w58-14_dorset_garage_doors_stalbridge.html">View preview &rarr;</a>
         </div>
       </article>
-      <article class="card" style="border-top:4px solid #2d5a42;">
-        <div class="meta">W58-15 &middot; UK &middot; TREE SERVICE &middot; 100/100</div>
-        <h3>JJ Tree and Landscape Services Ltd</h3>
-        <p class="loc">Peterborough, Cambridgeshire &middot; 07771 526253 / 07961 340005 &middot; <code>LandscapingBusiness</code></p>
-        <p class="mx">MX: MX_VALID_OTHER &middot; Defects measured: 9 (+5 more)</p>
-        <ul class="defects"><li>ZERO_CLICKABLE_TEL_LINKS (07771 526253 plain text)</li><li>VIEWPORT_ZOOM_LOCKED (width=device-width,initial-scale=1,user-scalable=no)</li><li>MISSING_META_DESCRIPTION (0c)</li><li>ZERO_H1_TAGS</li></ul>
+
+      <article class="card">
+        <div class="meta">UK &middot; Tree Service</div>
+        <h2>JJ Tree and Landscape Services Ltd</h2>
+        <p class="loc">Peterborough, Cambridgeshire &middot; 07771 526253 / 07961 340005</p>
+        <p class="note">Unlocks pinch-to-zoom, adds a proper page heading and search summary, turns both mobile numbers into tap-to-call buttons, and places a straightforward quote request form on the page.</p>
         <div class="card-foot">
-          <span class="tier">Tier target: $950</span>
-          <a class="btn" href="./w58-15_jj_tree_peterborough.html" style="background:#2d5a42;">Open Demo &rarr;</a>
+          <span class="scope">Mobile calling &amp; quote form</span>
+          <a class="link" href="./w58-15_jj_tree_peterborough.html">View preview &rarr;</a>
         </div>
       </article>
-      <article class="card" style="background:var(--acc-soft);border-color:#b8cbe0;border-top:4px solid var(--acc);grid-column:1 / -1;">
-        <div class="meta">QUALITY &amp; HONESTY GATE &middot; 15/15 AT 100/100 &middot; 67/67 PIPELINE COMPLETE</div>
-        <h3>Deterministic Audit &amp; Read-Only Verification</h3>
-        <p class="loc">Every concept demo above scores 100/100 in <code>b2b_instant_audit_magnet.py</code> and passes standalone static HTML hygiene checks.</p>
-        <ul class="defects">
-          <li>Viewport unlocked, <code>format-detection=telephone=no</code>, single semantic H1</li>
-          <li>Title 20&ndash;65 chars, meta description 50&ndash;160 chars, exact canonical &amp; OG tags</li>
-          <li>Exact local trade JSON-LD schema &amp; verified public voice phones only</li>
-          <li>100% alt text, 0 external CDNs, 0 dead <code>#</code> links, 0 unmasked emails</li>
-        </ul>
-        <div class="card-foot">
-          <span class="tier">Wave 58 sum: $11,850 &middot; Full 67-lead pipeline: $45,250 &middot; 117 Live Total</span>
-          <a class="btn" href="../index.html">Full Library &rarr;</a>
-        </div>
-      </article>
-    </div>
+    </main>
+
+    <section class="method" aria-label="How these previews are built">
+      <h2>How these previews are put together</h2>
+      <p>Every concept runs as plain, lightweight HTML and CSS without heavy page builders or third-party scripts, so it opens immediately on mobile data. Phone numbers come straight from each company's own public website, with fax lines left out of call links.</p>
+      <ul class="method-list">
+        <li>Pinch-to-zoom stays enabled on phones, with clear spacing and readable type sizes.</li>
+        <li>One main heading, concise search titles, and descriptive image text on every page.</li>
+        <li>Direct tap-to-call buttons and local business details formatted for search results.</li>
+      </ul>
+    </section>
+
     <footer>
-      <span>Kinetix Craft Studio &middot; Live Concept Mobile Redesign Previews (not affiliated with listed businesses).</span>
-      <span>Live on GitHub Pages</span>
+      <span>Kinetix Craft Studio &middot; Independent concept previews, not affiliated with the listed businesses.</span>
+      <span>Updated January 2027</span>
     </footer>
   </div>
 </body>
