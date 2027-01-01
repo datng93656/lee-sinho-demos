@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
+  <title>Provably 60s Storyboard | Code2Video Studio</title>
+  <meta name="description" content="Interactive 4-act 60s launch video storyboard for Provably: policy firewall, pay-on-proof escrow, and human approval across Stripe and Solana.">
+  <meta name="theme-color" content="#090f0d">
+  <link rel="canonical" href="https://datng93656.github.io/lee-sinho-demos/demos/w56_code2video/m4-12_provably.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kinetix Craft Studio">
+  <meta property="og:title" content="Provably 60s Storyboard | Code2Video Studio">
+  <meta property="og:description" content="4-act 16:9 storyboard mapped to Provably&#x27;s live Stripe Testnet + Solana Devnet sandbox, POST /v1/payments/authorize, and escrow states.">
+  <meta property="og:url" content="https://datng93656.github.io/lee-sinho-demos/demos/w56_code2video/m4-12_provably.html">
+  <meta property="og:image" content="https://datng93656.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Provably 60s Storyboard | Code2Video Studio">
+  <meta name="twitter:description" content="4-act 16:9 storyboard mapped to Provably&#x27;s live Stripe Testnet + Solana Devnet sandbox, POST /v1/payments/authorize, and escrow states.">
+  <meta name="twitter:image" content="https://datng93656.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Provably — 4-Act 60s Launch Video Storyboard",
+  "headline": "Provably 60s Storyboard | Code2Video Studio",
+  "description": "Interactive 4-act 60s launch video storyboard for Provably: policy firewall, pay-on-proof escrow, and human approval across Stripe and Solana.",
+  "url": "https://datng93656.github.io/lee-sinho-demos/demos/w56_code2video/m4-12_provably.html",
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Provably",
+    "url": "https://app.getprovably.com/",
+    "applicationCategory": "Solana / Stripe Agent Payments"
+  },
+  "creator": {
+    "@type": "Organization",
+    "name": "Kinetix Craft Studio",
+    "url": "https://datng93656.github.io/lee-sinho-demos/demos/w50_code2video/index.html"
+  }
+}
+  </script>
+  <style>
+    :root {
+      --obsidian: #090f0d;
+      --obsidian-elev: #11161e;
+      --obsidian-card: #141a23;
+      --obsidian-line: rgba(255, 255, 255, 0.11);
+      --dark-ink: #f4f6f8;
+      --dark-muted: #9aa6b4;
+      --paper: #f5f4f0;
+      --surface: #ffffff;
+      --ink: #13171d;
+      --sub: #3e4754;
+      --muted: #586271;
+      --line: rgba(19, 23, 29, 0.12);
+      --accent: #10b981;
+      --accent-hover: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.42);
+      --accent2: #818cf8;
+      --cta-ink: #042318;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+      --wrap: min(1140px, calc(100% - 32px));
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      background: var(--obsidian);
+      color: var(--dark-ink);
+      font-family: var(--font);
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px;
+      background: var(--accent); color: var(--cta-ink);
+      padding: 10px 16px; border-radius: 6px; font-weight: 700;
+      z-index: 100; text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; }
+
+    .wrap { width: var(--wrap); margin: 0 auto; }
+    .mono { font-family: var(--mono); }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(9, 13, 18, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--obsidian-line);
+    }
+    .nav-bar {
+      width: var(--wrap); margin: 0 auto; min-height: 62px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--dark-ink); text-decoration: none; font-weight: 700;
+      font-size: 14.5px; letter-spacing: -0.02em; white-space: nowrap; min-height: 44px;
+    }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--accent); flex-shrink: 0;
+    }
+    .nav-links { display: none; align-items: center; gap: 18px; }
+    .nav-links a {
+      color: var(--dark-muted); text-decoration: none; font-size: 13.5px; font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--dark-ink); }
+    .nav-cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 38px; padding: 0 14px; border-radius: 8px;
+      background: var(--accent); color: var(--cta-ink);
+      font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap;
+      transition: filter 0.14s ease, transform 0.14s ease;
+    }
+    .nav-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 18px; border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 14px; font-weight: 700; text-decoration: none;
+      border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+      transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary-dark { background: var(--accent); color: var(--cta-ink); }
+    .btn-primary-dark:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary-dark {
+      background: transparent; color: var(--dark-ink);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .btn-secondary-dark:hover {
+      border-color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.05);
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible, tr[tabindex]:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+
+    /* Hero + Interactive Stage */
+    .hero {
+      padding: 36px 0 56px;
+      background: radial-gradient(circle at 80% 10%, var(--accent-soft), transparent 46%), var(--obsidian);
+      border-bottom: 1px solid var(--obsidian-line);
+    }
+    .hero-head { max-width: 780px; margin-bottom: 26px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em;
+      color: var(--accent); background: var(--accent-soft);
+      border: 1px solid var(--accent-border); padding: 5px 11px;
+      border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px; font-size: clamp(28px, 4.4vw, 46px);
+      line-height: 1.09; letter-spacing: -0.03em; font-weight: 800; color: var(--dark-ink);
+    }
+    .hero-sub { margin: 0 0 18px; font-size: 16px; color: var(--dark-muted); max-width: 66ch; }
+    .hero-meta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .meta-pill {
+      font-family: var(--mono); font-size: 12px; color: #dbe3ec;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--obsidian-line);
+      padding: 5px 10px; border-radius: 6px; text-decoration: none;
+    }
+    .meta-pill:hover { border-color: var(--accent-border); color: var(--dark-ink); }
+
+    /* 16:9 Stage Shell */
+    .stage-shell {
+      background: var(--obsidian-elev);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.5);
+    }
+    .stage-chrome {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; background: #0c1016; border-bottom: 1px solid var(--obsidian-line);
+      font-family: var(--mono); font-size: 11.5px; color: var(--dark-muted);
+    }
+    .chrome-dots { display: inline-flex; gap: 6px; align-items: center; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+
+    .stage-viewport {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0a0f15;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .stage-grid-lines {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 38px 38px;
+      pointer-events: none;
+    }
+    .stage-top-meta {
+      position: relative; z-index: 2;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11px; color: var(--accent);
+    }
+    .stage-badge {
+      padding: 3px 9px; border-radius: 4px;
+      border: 1px solid var(--accent-border); background: var(--accent-soft);
+      font-weight: 700;
+    }
+    .stage-main-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr; gap: 14px; align-items: center;
+      flex: 1; min-height: 0;
+    }
+    .stage-copy { display: flex; flex-direction: column; gap: 8px; }
+    .stage-kicker {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent2); font-weight: 700;
+    }
+    .stage-headline {
+      margin: 0; font-size: clamp(19px, 2.5vw, 29px);
+      line-height: 1.16; letter-spacing: -0.025em; font-weight: 800; color: #f8fafc;
+    }
+    .stage-code {
+      font-family: var(--mono); font-size: clamp(10.5px, 1.25vw, 12px); color: #cbd5e1;
+      background: rgba(6, 9, 13, 0.88); border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 7px; padding: 8px 11px; width: fit-content; max-width: 100%;
+      overflow-x: auto; white-space: nowrap;
+    }
+    .stage-visual {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      min-height: 0;
+    }
+    .svg-panel { display: none; width: 100%; }
+    .svg-panel.is-active { display: block; animation: panelIn 0.35s ease; }
+    .scene-svg { width: 100%; height: auto; max-height: 280px; display: block; }
+
+    .svg-mono-xs { font-family: var(--mono); font-size: 11px; letter-spacing: 0.02em; }
+    .svg-mono-sm { font-family: var(--mono); font-size: 13px; font-weight: 600; }
+    .svg-title-sm { font-family: var(--font); font-size: 16px; font-weight: 800; }
+    .svg-title-md { font-family: var(--font); font-size: 32px; font-weight: 800; }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -22; }
+    }
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    @keyframes scanLine {
+      0%, 100% { transform: translateY(-30px); opacity: 0.35; }
+      50% { transform: translateY(20px); opacity: 1; }
+    }
+    @keyframes barGrow {
+      from { transform: scaleX(0.2); transform-origin: left; }
+      to { transform: scaleX(1); transform-origin: left; }
+    }
+    .anim-dash { animation: dashMove 1.4s linear infinite; }
+    .anim-pulse { animation: softPulse 2s ease-in-out infinite; }
+    .anim-scan { animation: scanLine 2.4s ease-in-out infinite; }
+    .anim-grow { animation: barGrow 0.6s ease both; }
+    .anim-fade-1 { animation: panelIn 0.4s ease 0.05s both; }
+    .anim-fade-2 { animation: panelIn 0.4s ease 0.14s both; }
+    .anim-fade-3 { animation: panelIn 0.4s ease 0.23s both; }
+    .anim-fade-4 { animation: panelIn 0.4s ease 0.32s both; }
+
+    .stage-caption {
+      position: relative; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 8px 12px; background: rgba(0, 0, 0, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 7px;
+      font-size: 12.5px; color: #f1f5f9;
+    }
+
+    /* Scrubber + Controls */
+    .scrubber-wrap {
+      position: relative; height: 10px; background: rgba(255, 255, 255, 0.08);
+      cursor: pointer; width: 100%;
+    }
+    .stage-progress-fill {
+      height: 100%; width: 25%; background: var(--accent); transition: width 0.28s ease;
+    }
+    .stage-controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 11px 14px; background: #0c1016;
+      border-top: 1px solid var(--obsidian-line);
+    }
+    .act-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .transport { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .act-btn, .ctrl-btn {
+      font-family: var(--mono); font-size: 11.5px; min-height: 36px; padding: 0 11px;
+      border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.16);
+      background: transparent; color: var(--dark-muted); cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .act-btn[aria-selected="true"] {
+      background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border);
+      font-weight: 700;
+    }
+    .ctrl-btn-play {
+      background: var(--accent); color: var(--cta-ink); border-color: var(--accent); font-weight: 700;
+    }
+    .ctrl-btn:hover, .act-btn:hover { color: var(--dark-ink); border-color: rgba(255,255,255,0.34); }
+    .ctrl-btn-play:hover { background: var(--accent-hover); color: var(--cta-ink); }
+    .vo-live-bar {
+      padding: 12px 16px; background: #0f141c; border-top: 1px solid var(--obsidian-line);
+      font-size: 13.5px; color: #dbe3ec; display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline;
+    }
+    .vo-tag {
+      font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      padding: 2px 7px; border-radius: 4px; flex-shrink: 0;
+    }
+
+    /* Bands */
+    .band-paper { background: var(--paper); color: var(--ink); padding: 60px 0; border-bottom: 1px solid var(--line); }
+    .band-white { background: var(--surface); color: var(--ink); padding: 60px 0; border-bottom: 1px solid var(--line); }
+    .band-dark { background: var(--obsidian); color: var(--dark-ink); padding: 60px 0; border-bottom: 1px solid var(--obsidian-line); }
+
+    .sec-head { max-width: 740px; margin-bottom: 28px; }
+    .sec-head h2 {
+      margin: 0 0 8px; font-size: clamp(24px, 3.4vw, 34px);
+      line-height: 1.15; letter-spacing: -0.025em; font-weight: 800;
+    }
+    .sec-head p { margin: 0; font-size: 15.5px; color: var(--sub); }
+    .band-dark .sec-head p { color: var(--dark-muted); }
+
+    /* Voiceover Script Table */
+    .table-wrap {
+      overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th {
+      font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+      background: var(--paper); text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: none; }
+    .beat-row { cursor: pointer; transition: background-color 0.14s ease; }
+    .beat-row:hover { background: rgba(0, 0, 0, 0.025); }
+    .beat-row.is-active { background: #eef6f5; }
+    .beat-tc { white-space: nowrap; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .beat-dur { display: block; font-size: 11px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+    .beat-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .beat-vo { color: var(--sub); min-width: 240px; }
+
+    /* Grounding / Facts */
+    .facts-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .card-light {
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .card-light h3 { margin: 0 0 10px; font-size: 18px; letter-spacing: -0.015em; }
+    .fact-list {
+      margin: 0; padding-left: 18px; display: grid; gap: 9px;
+      font-size: 14.2px; color: var(--sub);
+    }
+    .gap-callout {
+      margin-top: 14px; padding: 13px 15px; border-radius: var(--radius-sm);
+      background: var(--surface); border-left: 4px solid var(--accent);
+      font-size: 14px; color: var(--ink);
+    }
+    .proof-box {
+      background: var(--obsidian); color: var(--dark-ink);
+      border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .proof-box h3 { margin: 0; font-size: 20px; }
+    .proof-box p { margin: 0; color: var(--dark-muted); font-size: 14.2px; }
+    .spec-strip {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+      padding: 12px; background: rgba(255,255,255,0.04); border: 1px solid var(--obsidian-line);
+      border-radius: var(--radius-sm); font-family: var(--mono); font-size: 12px;
+    }
+    .spec-strip strong { display: block; color: var(--dark-ink); font-size: 13px; }
+    .spec-strip span { color: var(--dark-muted); font-size: 11px; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .price-card {
+      background: var(--obsidian-card); border: 1px solid var(--obsidian-line);
+      border-radius: var(--radius); padding: 24px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .price-card-featured { border: 2px solid var(--accent); background: #131b24; }
+    .tier-badge {
+      font-family: var(--mono); font-size: 11px; font-weight: 700;
+      color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border);
+      padding: 4px 9px; border-radius: 999px; align-self: flex-start;
+    }
+    .price-card h3 { margin: 0; font-size: 20px; }
+    .price-num {
+      font-family: var(--mono); font-size: 36px; font-weight: 800; line-height: 1.05;
+      color: var(--dark-ink); letter-spacing: -0.03em;
+    }
+    .price-sub { font-size: 13px; color: var(--dark-muted); display: block; margin-top: 4px; }
+    .feat-list {
+      margin: 0; padding-left: 18px; display: grid; gap: 7px;
+      font-size: 14px; color: #dbe3ec; flex: 1;
+    }
+    .price-card .btn { width: 100%; }
+
+    /* Brief Builder */
+    .brief-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+    .brief-panel {
+      background: var(--obsidian-card); border: 1px solid var(--obsidian-line);
+      border-radius: var(--radius); padding: 22px; display: grid; gap: 13px;
+    }
+    .field { display: grid; gap: 6px; }
+    label { font-size: 13px; font-weight: 600; color: #dbe3ec; }
+    input, select, textarea {
+      width: 100%; font-family: inherit; font-size: 14px; padding: 10px 12px;
+      border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #0a0f15; color: var(--dark-ink);
+    }
+    textarea { min-height: 82px; resize: vertical; }
+    .brief-pre {
+      margin: 0; padding: 14px; background: #070a0e;
+      border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px;
+      font-family: var(--mono); font-size: 12.2px; color: #d1fae5;
+      white-space: pre-wrap; word-break: break-word; min-height: 155px;
+    }
+    .copy-status { font-family: var(--mono); font-size: 12px; color: var(--accent); min-height: 18px; }
+    .honesty-note {
+      margin: 0; padding-top: 12px; border-top: 1px solid var(--obsidian-line);
+      font-size: 12.5px; color: var(--dark-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: #07090c; color: var(--dark-muted);
+      padding: 28px 0; font-size: 13px;
+    }
+    .foot-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 12px;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .foot-links a { color: #cbd5e1; text-decoration: none; }
+    .foot-links a:hover { text-decoration: underline; }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 760px) {
+      .stage-main-grid { grid-template-columns: 0.92fr 1.08fr; gap: 18px; }
+      .facts-grid { grid-template-columns: 1.2fr 0.8fr; }
+      .brief-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+      .pricing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero { padding: 50px 0 68px; }
+    }
+    @media (max-width: 759px) {
+      .stage-viewport { aspect-ratio: auto; min-height: 360px; padding: 14px; }
+      #stage-file { display: none; }
+      .stage-code { white-space: normal; word-break: break-word; width: 100%; }
+      .stage-caption { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 12px; }
+      .transport { width: 100%; justify-content: space-between; }
+    }
+    @media (max-width: 480px) {
+      .hero-meta-row .meta-pill { font-size: 11px; }
+      .brand-text { font-size: 13.5px; }
+      .nav-cta { padding: 0 11px; font-size: 12px; }
+      .act-btn, .ctrl-btn { padding: 0 9px; font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav-bar" aria-label="Primary navigation">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M6.5 6.2L10.3 8L6.5 9.8V6.2Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">Code2Video · Provably</span>
+      </a>
+      <div class="nav-links">
+        <a href="#storyboard">Storyboard</a>
+        <a href="#script">Script (0–60s)</a>
+        <a href="#facts">Verified Facts</a>
+        <a href="#pricing">USD Scope</a>
+        <a href="#brief">Brief</a>
+      </div>
+      <a class="nav-cta" href="#brief">Approve Concept</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-head">
+          <span class="eyebrow">Custom 4-Act Storyboard Concept · M4-12</span>
+          <h1>60s launch explainer concept for Provably.</h1>
+          <p class="hero-sub">Mapped to app.getprovably.com to animate Hold -&gt; Proof -&gt; Approval -&gt; Release or Auto-Refund across Stripe (Testnet) and Solana (Devnet) using your exact four sandbox scenarios.</p>
+          <div class="hero-meta-row">
+            <a class="meta-pill" href="https://app.getprovably.com/" target="_blank" rel="noopener noreferrer">Target: https://app.getprovably.com/</a>
+            <a class="meta-pill" href="https://news.ycombinator.com/item?id=50750099" target="_blank" rel="noopener noreferrer">Source: Show HN (theycallmeibra)</a>
+            <a class="meta-pill" href="https://youtu.be/g56bkm6wITo" target="_blank" rel="noopener noreferrer">Live 69.7s Sample (YouTube)</a>
+          </div>
+        </div>
+
+        <div class="stage-shell" id="storyboard" tabindex="0" aria-label="Interactive 4-act 16:9 storyboard player for Provably">
+          <div class="stage-chrome">
+            <span class="chrome-dots" aria-hidden="true">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </span>
+            <span id="stage-file">provably_60s.html</span>
+            <span id="stage-tc">00:00 / 01:00 · 30fps</span>
+          </div>
+
+          <div class="stage-viewport">
+            <div class="stage-grid-lines" aria-hidden="true"></div>
+            <div class="stage-top-meta">
+              <span class="stage-badge">CONCEPT PREVIEW · 1920x1080 · MUTE-FIRST</span>
+              <span>AAC 48 kHz · -19 dB · faststart</span>
+            </div>
+            <div class="stage-main-grid" aria-live="polite">
+              <div class="stage-copy">
+                <span class="stage-kicker" id="stage-kicker">ACT 0 · 00:00 TO 00:12 · HOOK</span>
+                <h2 class="stage-headline" id="stage-headline">Give an autonomous agent a wallet and one hallucination becomes a real charge.</h2>
+                <div class="stage-code" id="stage-code">sandbox tests: Valid $10 | Hallucination $15 | Rogue $120 | High-Value $35</div>
+              </div>
+              <div class="stage-visual">
+                <div class="svg-panel is-active" data-svg-act="0" aria-hidden="false"><svg viewBox="0 0 640 240" class="scene-svg" role="img" aria-label="Autonomous agent payment risks across Stripe and Solana">
+          <rect x="28" y="48" width="150" height="144" rx="12" fill="#0f1715" stroke="#10b981"/>
+          <text x="103" y="84" text-anchor="middle" class="svg-mono-xs" fill="#6ee7b7">AUTONOMOUS AGENT</text>
+          <text x="103" y="114" text-anchor="middle" class="svg-mono-sm" fill="#f8fafc">POST /v1/payments</text>
+          <text x="103" y="132" text-anchor="middle" class="svg-mono-sm" fill="#f8fafc">/authorize</text>
+          <text x="103" y="168" text-anchor="middle" class="svg-mono-xs" fill="#94a3b8">Stripe + Solana rails</text>
+
+          <line x1="180" y1="120" x2="226" y2="120" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4" class="anim-dash"/>
+          <polygon points="226,114 238,120 226,126" fill="#f59e0b"/>
+
+          <rect x="242" y="28" width="194" height="184" rx="12" fill="#171214" stroke="#f43f5e" stroke-width="1.6"/>
+          <text x="339" y="54" text-anchor="middle" class="svg-mono-xs" fill="#fda4af">SANDBOX TEST SCENARIOS</text>
+          <rect x="260" y="68" width="158" height="28" rx="6" fill="rgba(16,185,129,0.14)" stroke="#10b981"/>
+          <text x="272" y="86" class="svg-mono-xs" fill="#a7f3d0">Valid Purchase · $10</text>
+          <rect x="260" y="102" width="158" height="28" rx="6" fill="rgba(245,158,11,0.14)" stroke="#f59e0b"/>
+          <text x="272" y="120" class="svg-mono-xs" fill="#fde68a">Hallucination · $15</text>
+          <rect x="260" y="136" width="158" height="28" rx="6" fill="rgba(244,63,94,0.18)" stroke="#f43f5e" class="anim-pulse"/>
+          <text x="272" y="154" class="svg-mono-xs" fill="#fecdd3">Rogue Tx · $120</text>
+          <rect x="260" y="170" width="158" height="28" rx="6" fill="rgba(129,140,248,0.16)" stroke="#818cf8"/>
+          <text x="272" y="188" class="svg-mono-xs" fill="#c7d2fe">High-Value · $35</text>
+
+          <line x1="438" y1="120" x2="478" y2="120" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
+          <rect x="482" y="56" width="132" height="128" rx="12" fill="#0f1715" stroke="rgba(255,255,255,0.18)"/>
+          <text x="548" y="96" text-anchor="middle" class="svg-mono-xs" fill="#94a3b8">WITHOUT</text>
+          <text x="548" y="116" text-anchor="middle" class="svg-mono-xs" fill="#94a3b8">CONTROL PLANE</text>
+          <text x="548" y="146" text-anchor="middle" class="svg-mono-sm" fill="#fda4af">Instant drain</text>
+        </svg></div>
+<div class="svg-panel" data-svg-act="1" aria-hidden="true"><svg viewBox="0 0 640 240" class="scene-svg" role="img" aria-label="Provably escrow flow from policy firewall to hold, proof, approval, and release or refund">
+          <rect x="20" y="76" width="128" height="88" rx="10" fill="#0e1916" stroke="#10b981" stroke-width="1.6"/>
+          <text x="84" y="108" text-anchor="middle" class="svg-mono-xs" fill="#6ee7b7">1. FIREWALL</text>
+          <text x="84" y="130" text-anchor="middle" class="svg-mono-xs" fill="#f8fafc">Daily Limit &amp;</text>
+          <text x="84" y="146" text-anchor="middle" class="svg-mono-xs" fill="#f8fafc">Policy Rules</text>
+
+          <line x1="150" y1="120" x2="178" y2="120" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5 4" class="anim-dash"/>
+
+          <rect x="182" y="76" width="128" height="88" rx="10" fill="#141629" stroke="#818cf8" stroke-width="1.6"/>
+          <text x="246" y="108" text-anchor="middle" class="svg-mono-xs" fill="#a5b4fc">2. HOLD ESCROW</text>
+          <text x="246" y="130" text-anchor="middle" class="svg-mono-xs" fill="#f8fafc">Funds paused</text>
+          <text x="246" y="146" text-anchor="middle" class="svg-mono-xs" fill="#cbd5e1">Stripe / Solana</text>
+
+          <line x1="312" y1="120" x2="340" y2="120" stroke="#818cf8" stroke-width="2.5" stroke-dasharray="5 4" class="anim-dash"/>
+
+          <rect x="344" y="76" width="128" height="88" rx="10" fill="#18170e" stroke="#f59e0b" stroke-width="1.6"/>
+          <text x="408" y="108" text-anchor="middle" class="svg-mono-xs" fill="#fcd34d">3. PROOF CHECK</text>
+          <text x="408" y="130" text-anchor="middle" class="svg-mono-xs" fill="#f8fafc">Verify proof or</text>
+          <text x="408" y="146" text-anchor="middle" class="svg-mono-xs" fill="#f8fafc">human sign-off</text>
+
+          <line x1="474" y1="98" x2="504" y2="74" stroke="#10b981" stroke-width="2.2"/>
+          <line x1="474" y1="142" x2="504" y2="166" stroke="#f43f5e" stroke-width="2.2"/>
+
+          <rect x="508" y="42" width="112" height="58" rx="9" fill="rgba(16,185,129,0.16)" stroke="#10b981"/>
+          <text x="564" y="68" text-anchor="middle" class="svg-mono-xs" fill="#6ee7b7">RELEASE</text>
+          <text x="564" y="86" text-anchor="middle" class="svg-mono-xs" fill="#e2e8f0">Verified proof</text>
+
+          <rect x="508" y="140" width="112" height="58" rx="9" fill="rgba(244,63,94,0.14)" stroke="#f43f5e" class="anim-pulse"/>
+          <text x="564" y="166" text-anchor="middle" class="svg-mono-xs" fill="#fda4af">AUTO-REFUND</text>
+          <text x="564" y="184" text-anchor="middle" class="svg-mono-xs" fill="#e2e8f0">Failed proof</text>
+        </svg></div>
+<div class="svg-panel" data-svg-act="2" aria-hidden="true"><svg viewBox="0 0 640 240" class="scene-svg" role="img" aria-label="Provably control plane telemetry cards and audit ledger schema">
+          <rect x="24" y="28" width="142" height="72" rx="10" fill="#0d1714" stroke="#10b981"/>
+          <text x="38" y="54" class="svg-mono-xs" fill="#6ee7b7">Daily Spend</text>
+          <text x="38" y="76" class="svg-mono-sm" fill="#f8fafc">Limit / % used</text>
+
+          <rect x="174" y="28" width="142" height="72" rx="10" fill="#181214" stroke="#f43f5e"/>
+          <text x="188" y="54" class="svg-mono-xs" fill="#fda4af">Blocked Threats</text>
+          <text x="188" y="76" class="svg-mono-sm" fill="#f8fafc">Prevented spend</text>
+
+          <rect x="324" y="28" width="142" height="72" rx="10" fill="#18170e" stroke="#f59e0b"/>
+          <text x="338" y="54" class="svg-mono-xs" fill="#fcd34d">Auto-Refunded</text>
+          <text x="338" y="76" class="svg-mono-sm" fill="#f8fafc">Failed proof</text>
+
+          <rect x="474" y="28" width="142" height="72" rx="10" fill="#121426" stroke="#818cf8"/>
+          <text x="488" y="54" class="svg-mono-xs" fill="#a5b4fc">Active Escrow</text>
+          <text x="488" y="76" class="svg-mono-sm" fill="#f8fafc">Held + Pending</text>
+
+          <rect x="24" y="116" width="592" height="96" rx="10" fill="#0b1110" stroke="rgba(255,255,255,0.16)"/>
+          <text x="42" y="140" class="svg-mono-xs" fill="#94a3b8">TRANSACTIONS LEDGER · app.getprovably.com</text>
+          <line x1="42" y1="150" x2="598" y2="150" stroke="rgba(255,255,255,0.1)"/>
+          <text x="42" y="172" class="svg-mono-xs" fill="#cbd5e1">Amount   | Status   | Recipient   | Purpose   | Proof / Reason   | Actions</text>
+          <text x="42" y="196" class="svg-mono-xs" fill="#6ee7b7">Dual-rail sandbox: Stripe (Testnet) · Solana (Devnet) · Edit Policy · Reset Demo</text>
+        </svg></div>
+<div class="svg-panel" data-svg-act="3" aria-hidden="true"><svg viewBox="0 0 640 240" class="scene-svg" role="img" aria-label="Test Provably dual-rail sandbox with four scenarios">
+          <rect x="44" y="34" width="552" height="172" rx="14" fill="#0b1311" stroke="#10b981" stroke-width="1.8"/>
+          <text x="74" y="70" class="svg-mono-xs" fill="#6ee7b7">LIVE SANDBOX CONTROL PLANE</text>
+          <text x="74" y="104" class="svg-title-sm" fill="#f8fafc">Simulate POST /v1/payments/authorize</text>
+          <text x="74" y="132" class="svg-mono-xs" fill="#cbd5e1">Pick Stripe (Testnet) or Solana (Devnet), then test</text>
+          <text x="74" y="150" class="svg-mono-xs" fill="#cbd5e1">Valid Purchase · Hallucination · Rogue Tx · High-Value</text>
+          <rect x="74" y="164" width="236" height="28" rx="6" fill="rgba(16,185,129,0.16)" stroke="#10b981" class="anim-pulse"/>
+          <text x="192" y="182" text-anchor="middle" class="svg-mono-xs" fill="#a7f3d0">app.getprovably.com</text>
+        </svg></div>
+              </div>
+            </div>
+            <div class="stage-caption">
+              <span id="stage-caption-text">Autonomous spend needs guardrails before money leaves the account.</span>
+              <span class="mono" id="stage-frame">f:0001</span>
+            </div>
+          </div>
+
+          <div class="scrubber-wrap" id="stage-scrubber" role="slider" tabindex="0" aria-label="Storyboard act timeline" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" title="Click to jump between acts">
+            <div class="stage-progress-fill" id="stage-progress"></div>
+          </div>
+
+          <div class="stage-controls">
+            <div class="act-tabs" role="tablist" aria-label="Storyboard acts">
+              <button type="button" class="act-btn" role="tab" aria-selected="true" data-act="0">01 Hook</button>
+<button type="button" class="act-btn" role="tab" aria-selected="false" data-act="1">02 Mechanism</button>
+<button type="button" class="act-btn" role="tab" aria-selected="false" data-act="2">03 Proof</button>
+<button type="button" class="act-btn" role="tab" aria-selected="false" data-act="3">04 CTA</button>
+            </div>
+            <div class="transport">
+              <button type="button" class="ctrl-btn" id="stage-prev" aria-label="Previous beat">Prev</button>
+              <button type="button" class="ctrl-btn ctrl-btn-play" id="stage-play" aria-pressed="false">Play Preview</button>
+              <button type="button" class="ctrl-btn" id="stage-next" aria-label="Next beat">Next Beat</button>
+            </div>
+          </div>
+
+          <div class="vo-live-bar">
+            <span class="vo-tag" id="vo-live-tag">VO · 00:00–00:12</span>
+            <span id="vo-live-text">When an AI agent can trigger Stripe charges or Solana transfers, a valid ten-dollar purchase looks identical to a fifteen-dollar hallucination or a one-hundred-twenty-dollar rogue transaction.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-paper" id="script">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Voiceover script &amp; 0–60s beat timing.</h2>
+          <p>Total spoken script: 116 words paced for a clear 60-second read. Click any row below to jump the 16:9 stage straight to that act.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Timecode</th>
+                <th>Act &amp; On-Screen Beat</th>
+                <th>Spoken Voiceover Draft</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+          <tr class="beat-row is-active" data-beat-row="0" tabindex="0" role="button" aria-label="Jump to 01 Hook">
+            <td class="mono beat-tc">00:00 to 00:12<span class="beat-dur">12s · 26w</span></td>
+            <td><strong>01 Hook</strong><div class="beat-sub">Give an autonomous agent a wallet and one hallucination becomes a real charge.</div></td>
+            <td class="beat-vo">When an AI agent can trigger Stripe charges or Solana transfers, a valid ten-dollar purchase looks identical to a fifteen-dollar hallucination or a one-hundred-twenty-dollar rogue transaction.</td>
+          </tr>
+
+          <tr class="beat-row" data-beat-row="1" tabindex="0" role="button" aria-label="Jump to 02 Mechanism">
+            <td class="mono beat-tc">00:12 to 00:32<span class="beat-dur">20s · 40w</span></td>
+            <td><strong>02 Mechanism</strong><div class="beat-sub">Hold first, verify proof or human approval, then release or auto-refund.</div></td>
+            <td class="beat-vo">Provably sits in front of every POST /v1/payments/authorize call. A policy firewall enforces daily limits, places funds into escrow across Stripe or Solana, and only releases payment after proof passes or a human approves. Failed proof triggers an automatic refund.</td>
+          </tr>
+
+          <tr class="beat-row" data-beat-row="2" tabindex="0" role="button" aria-label="Jump to 03 Proof">
+            <td class="mono beat-tc">00:32 to 00:50<span class="beat-dur">18s · 29w</span></td>
+            <td><strong>03 Proof</strong><div class="beat-sub">One control plane tracks spend limits, blocked threats, refunds, and escrow.</div></td>
+            <td class="beat-vo">Operators monitor Daily Spend against Limit, Blocked Threats, Auto-Refunded totals, and Active Escrow in real time, with every transaction recording its status, recipient, purpose, and proof or block reason.</td>
+          </tr>
+
+          <tr class="beat-row" data-beat-row="3" tabindex="0" role="button" aria-label="Jump to 04 CTA">
+            <td class="mono beat-tc">00:50 to 00:60<span class="beat-dur">10s · 21w</span></td>
+            <td><strong>04 CTA</strong><div class="beat-sub">Test all four sandbox scenarios live on Stripe Testnet or Solana Devnet.</div></td>
+            <td class="beat-vo">Switch between Stripe Testnet and Solana Devnet, edit the policy, and simulate valid, hallucinated, rogue, and high-value requests live at app.getprovably.com.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-white" id="facts">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Grounded in real public product facts only.</h2>
+          <p>Every frame above maps strictly to live copy and documentation fetched from https://app.getprovably.com/. Zero invented metrics, customer logos, or testimonials.</p>
+        </div>
+        <div class="facts-grid">
+          <div class="card-light">
+            <h3>Public features referenced in this storyboard</h3>
+            <ul class="fact-list">
+              <li>Described on-site as &#x27;Provably — Agent Payments Control Plane&#x27;: policy firewall, pay-on-proof escrow, and human approval for autonomous agent spend.</li>
+<li>Dual-rail sandbox environment: Stripe (Testnet) and Solana (Devnet).</li>
+<li>Authorization endpoint shown in the sandbox UI: POST /v1/payments/authorize.</li>
+<li>Four built-in sandbox test buttons on app.getprovably.com: Valid Purchase ($10), Hallucination ($15), Rogue Tx ($120), and High-Value ($35).</li>
+<li>Four live dashboard telemetry cards: Daily Spend / Limit (% used), Blocked Threats (amount prevented), Auto-Refunded (returned on failed proof), and Active Escrow (held &amp; awaiting approval).</li>
+<li>Controls include Edit Policy, Reset Demo, and an auditable Transactions ledger (Amount, Status, Recipient, Purpose, Proof / Reason, Created, Actions).</li>
+            </ul>
+            <div class="gap-callout">
+              <strong>Why a 60s explainer fits now:</strong> app.getprovably.com opens directly onto a live control plane dashboard with zero animated explainer showing how policy rules, escrow holds, and auto-refunds protect agent spend.
+            </div>
+          </div>
+
+          <aside class="proof-box" aria-label="Studio live reference video">
+            <span class="tier-badge">LIVE STUDIO REFERENCE</span>
+            <h3>SolGuard v1.6.0 Demo (69.7s)</h3>
+            <p>Watch a real unlisted 1080p launch explainer produced with this exact HTML, SVG, headless Chromium, and FFmpeg pipeline (built for our own Solana firewall project, not a client endorsement).</p>
+            <div class="spec-strip">
+              <div><strong>69.7 sec</strong><span>Verified runtime</span></div>
+              <div><strong>1920x1080</strong><span>H.264 30fps</span></div>
+              <div><strong>3.93 MB</strong><span>AAC + faststart</span></div>
+              <div><strong>7 + 1 MP4s</strong><span>Library rendered</span></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a class="btn btn-primary-dark" href="https://youtu.be/g56bkm6wITo" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+              <a class="btn btn-secondary-dark" href="https://colosseum.com/arena/projects/solguard-x402-gate/updates/3230" target="_blank" rel="noopener noreferrer">Colosseum #3230</a>
+            </div>
+            <p style="font-size:12px;">Archive batch audio verified between -19.0 dB and -19.3 dB mean, zero silence gaps &gt;1.2s, moov atom @ byte 32.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-dark" id="pricing">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Fixed USD scope to ship this video in 48–72 hours.</h2>
+          <p>For Provably, we suggest <strong>Full Launch Kit ($950)</strong> (Starter 16:9 master available at $500). Zero agency retainer required.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <span class="tier-badge">48H DELIVERY</span>
+            <h3>Starter Launch 60s</h3>
+            <div>
+              <div class="price-num">$500</div>
+              <span class="price-sub">Fixed one-off fee · USD</span>
+            </div>
+            <ul class="feat-list">
+              <li>1 x 16:9 master video (1920x1080, 55–75s)</li>
+              <li>Custom SVG motion scenes from this 4-act plan</li>
+              <li>Clean English neural VO or your own recording</li>
+              <li>1 script revision round</li>
+              <li>MP4 (faststart) + source HTML included</li>
+            </ul>
+            <a class="btn btn-secondary-dark" href="#brief" data-select-tier="Starter Launch 60s ($500)">Select $500 Scope</a>
+          </article>
+
+          <article class="price-card price-card-featured">
+            <span class="tier-badge">RECOMMENDED · 72H DELIVERY</span>
+            <h3>Full Launch Kit</h3>
+            <div>
+              <div class="price-num">$950</div>
+              <span class="price-sub">Fixed launch bundle · USD</span>
+            </div>
+            <ul class="feat-list">
+              <li>Everything in Starter (16:9 1080p master)</li>
+              <li>1 x 9:16 vertical cut (30–45s for X &amp; Shorts)</li>
+              <li>3 x promo cards / thumbnails (2000x3000 PNG)</li>
+              <li>3-second opening hook rewrite</li>
+              <li>2 revision rounds + source HTML</li>
+            </ul>
+            <a class="btn btn-primary-dark" href="#brief" data-select-tier="Full Launch Kit ($950)">Select $950 Scope</a>
+          </article>
+
+          <article class="price-card">
+            <span class="tier-badge">3-VIDEO BUNDLE</span>
+            <h3>Launch Sprint</h3>
+            <div>
+              <div class="price-num">$1,500</div>
+              <span class="price-sub">3 x 60s explainers · USD</span>
+            </div>
+            <ul class="feat-list">
+              <li>Video 1: Homepage / launch-day overview</li>
+              <li>Video 2: Core developer or workflow deep-dive</li>
+              <li>Video 3: Second pillar, CLI, or onboarding clip</li>
+              <li>Unified palette, typography &amp; -19 dB audio</li>
+              <li>2 revision rounds across all 3 scripts</li>
+            </ul>
+            <a class="btn btn-secondary-dark" href="#brief" data-select-tier="Launch Sprint - 3 Videos ($1,500)">Select $1,500 Scope</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-dark" id="brief" style="padding-top:0;">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Reply brief for Provably.</h2>
+          <p>Pre-filled with your product URL so you can confirm audio preference and launch timing in seconds. Zero auto-send, zero form spam.</p>
+        </div>
+        <div class="brief-grid">
+          <div class="brief-panel">
+            <div class="field">
+              <label for="pkg">Selected Package</label>
+              <select id="pkg">
+                <option value="Starter Launch 60s ($500)">Starter Launch 60s ($500 / 48h)</option>
+                <option value="Full Launch Kit ($950)" selected>Full Launch Kit ($950 / 72h)</option>
+                <option value="Launch Sprint - 3 Videos ($1,500)">Launch Sprint: 3 Videos ($1,500)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="launch-date">Target launch date or channel</label>
+              <input id="launch-date" type="text" placeholder="e.g. X launch thread, Show HN update, Product Hunt">
+            </div>
+            <div class="field">
+              <label for="vo-pref">Voiceover &amp; script tweak notes</label>
+              <textarea id="vo-pref" placeholder="English neural VO or your own WAV/MP3? Any CLI command, metric, or UI step to emphasize?"></textarea>
+            </div>
+            <button type="button" class="btn btn-primary-dark" id="update-brief-btn">Update Brief Text</button>
+          </div>
+          <div class="brief-panel">
+            <pre class="brief-pre" id="brief-output" aria-live="polite"></pre>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" class="btn btn-primary-dark" id="copy-brief-btn">Copy Brief Text</button>
+              <a class="btn btn-secondary-dark" href="../w50_code2video/index.html">All Specs &amp; Pricing</a>
+            </div>
+            <div class="copy-status" id="copy-status" role="status"></div>
+            <p class="honesty-note">This is a static preview page built by Kinetix Craft Studio for Provably. Nothing is submitted automatically; reply in the original thread once ready. Kickoff starts only after you approve the written scope and watermarked 15s concept cut.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span>Kinetix Craft Studio · Code2Video Storyboard (M4-12) · Self-contained HTML (zero external CDNs).</span>
+      <div class="foot-links">
+        <a href="https://youtu.be/g56bkm6wITo" target="_blank" rel="noopener noreferrer">SolGuard 69.7s Demo</a>
+        <a href="../w50_code2video/index.html">Studio Pricing &amp; Specs</a>
+        <a href="../index.html">Demo Library</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var acts = [{"tcStart": 0, "tcEnd": 12, "frame": "f:0001", "pct": "25%", "kicker": "ACT 0 · 00:00 TO 00:12 · HOOK", "headline": "Give an autonomous agent a wallet and one hallucination becomes a real charge.", "code": "sandbox tests: Valid $10 | Hallucination $15 | Rogue $120 | High-Value $35", "caption": "Autonomous spend needs guardrails before money leaves the account.", "vo": "When an AI agent can trigger Stripe charges or Solana transfers, a valid ten-dollar purchase looks identical to a fifteen-dollar hallucination or a one-hundred-twenty-dollar rogue transaction."}, {"tcStart": 12, "tcEnd": 32, "frame": "f:0360", "pct": "50%", "kicker": "ACT 1 · 00:12 TO 00:32 · ESCROW PIPELINE", "headline": "Hold first, verify proof or human approval, then release or auto-refund.", "code": "POST /v1/payments/authorize -> Firewall -> Escrow -> Proof Check", "caption": "Pay-on-proof escrow separates authorization from settlement.", "vo": "Provably sits in front of every POST /v1/payments/authorize call. A policy firewall enforces daily limits, places funds into escrow across Stripe or Solana, and only releases payment after proof passes or a human approves. Failed proof triggers an automatic refund."}, {"tcStart": 32, "tcEnd": 50, "frame": "f:0960", "pct": "75%", "kicker": "ACT 2 · 00:32 TO 00:50 · CONTROL PLANE TELEMETRY", "headline": "One control plane tracks spend limits, blocked threats, refunds, and escrow.", "code": "rails: Stripe (Testnet) | Solana (Devnet) | ledger: Proof / Reason", "caption": "Every decision logs its recipient, purpose, and proof or block reason.", "vo": "Operators monitor Daily Spend against Limit, Blocked Threats, Auto-Refunded totals, and Active Escrow in real time, with every transaction recording its status, recipient, purpose, and proof or block reason."}, {"tcStart": 50, "tcEnd": 60, "frame": "f:1500", "pct": "100%", "kicker": "ACT 3 · 00:50 TO 01:00 · CALL TO ACTION", "headline": "Test all four sandbox scenarios live on Stripe Testnet or Solana Devnet.", "code": "sandbox: https://app.getprovably.com/ | Edit Policy & Reset Demo", "caption": "Policy firewall + pay-on-proof escrow for agent payments.", "vo": "Switch between Stripe Testnet and Solana Devnet, edit the policy, and simulate valid, hallucinated, rogue, and high-value requests live at app.getprovably.com."}];
+      var pageMeta = {"productName": "Provably", "targetUrl": "https://app.getprovably.com/", "defaultPackage": "Full Launch Kit ($950)"};
+      var idx = 0;
+      var timer = null;
+      var secTimer = null;
+      var elapsedSec = 0;
+
+      var tabs = document.querySelectorAll(".act-btn");
+      var svgPanels = document.querySelectorAll(".svg-panel");
+      var beatRows = document.querySelectorAll(".beat-row");
+      var playBtn = document.getElementById("stage-play");
+      var prevBtn = document.getElementById("stage-prev");
+      var nextBtn = document.getElementById("stage-next");
+      var scrubber = document.getElementById("stage-scrubber");
+      var stageEl = document.getElementById("storyboard");
+
+      function fmtTime(sec) {
+        var s = Math.max(0, Math.min(60, Math.floor(sec)));
+        var mm = s >= 60 ? "01" : "00";
+        var ss = s >= 60 ? "00" : (s < 10 ? "0" + s : String(s));
+        return mm + ":" + ss;
+      }
+
+      function renderAct(i, customSec) {
+        idx = (i + acts.length) % acts.length;
+        var a = acts[idx];
+        elapsedSec = typeof customSec === "number" ? customSec : a.tcStart;
+        document.getElementById("stage-tc").textContent = fmtTime(elapsedSec) + " / 01:00 · 30fps";
+        document.getElementById("stage-frame").textContent = a.frame;
+        document.getElementById("stage-progress").style.width = a.pct;
+        if (scrubber) { scrubber.setAttribute("aria-valuenow", String(idx + 1)); }
+        document.getElementById("stage-kicker").textContent = a.kicker;
+        document.getElementById("stage-headline").textContent = a.headline;
+        document.getElementById("stage-code").textContent = a.code;
+        document.getElementById("stage-caption-text").textContent = a.caption;
+        document.getElementById("vo-live-tag").textContent = "VO · " + fmtTime(a.tcStart) + "–" + fmtTime(a.tcEnd);
+        document.getElementById("vo-live-text").textContent = a.vo;
+
+        tabs.forEach(function (btn, bi) {
+          btn.setAttribute("aria-selected", bi === idx ? "true" : "false");
+        });
+        svgPanels.forEach(function (panel, pi) {
+          var active = pi === idx;
+          panel.classList.toggle("is-active", active);
+          panel.setAttribute("aria-hidden", active ? "false" : "true");
+        });
+        beatRows.forEach(function (row, ri) {
+          row.classList.toggle("is-active", ri === idx);
+        });
+      }
+
+      function stopPlayback() {
+        if (timer) { clearInterval(timer); timer = null; }
+        if (secTimer) { clearInterval(secTimer); secTimer = null; }
+        playBtn.textContent = "Play Preview";
+        playBtn.setAttribute("aria-pressed", "false");
+      }
+
+      function startPlayback() {
+        stopPlayback();
+        playBtn.textContent = "Pause Preview";
+        playBtn.setAttribute("aria-pressed", "true");
+        secTimer = setInterval(function () {
+          elapsedSec += 1;
+          if (elapsedSec >= 60) { elapsedSec = 0; }
+          var targetAct = 0;
+          for (var j = 0; j < acts.length; j++) {
+            if (elapsedSec >= acts[j].tcStart && elapsedSec < acts[j].tcEnd) {
+              targetAct = j;
+              break;
+            }
+          }
+          if (targetAct !== idx) {
+            renderAct(targetAct, elapsedSec);
+          } else {
+            document.getElementById("stage-tc").textContent = fmtTime(elapsedSec) + " / 01:00 · 30fps";
+            document.getElementById("stage-progress").style.width = ((elapsedSec / 60) * 100).toFixed(1) + "%";
+            document.getElementById("stage-frame").textContent = "f:" + String(Math.max(1, elapsedSec * 30)).padStart(4, "0");
+          }
+        }, 420);
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          stopPlayback();
+          renderAct(parseInt(btn.getAttribute("data-act"), 10));
+        });
+      });
+
+      beatRows.forEach(function (row) {
+        row.addEventListener("click", function () {
+          stopPlayback();
+          renderAct(parseInt(row.getAttribute("data-beat-row"), 10));
+          stageEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        row.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            stopPlayback();
+            renderAct(parseInt(row.getAttribute("data-beat-row"), 10));
+          }
+        });
+      });
+
+      prevBtn.addEventListener("click", function () {
+        stopPlayback();
+        renderAct(idx - 1);
+      });
+
+      nextBtn.addEventListener("click", function () {
+        stopPlayback();
+        renderAct(idx + 1);
+      });
+
+      playBtn.addEventListener("click", function () {
+        if (secTimer) { stopPlayback(); } else { startPlayback(); }
+      });
+
+      scrubber.addEventListener("click", function (ev) {
+        var rect = scrubber.getBoundingClientRect();
+        var ratio = Math.max(0, Math.min(0.999, (ev.clientX - rect.left) / rect.width));
+        var jumpIdx = Math.floor(ratio * acts.length);
+        stopPlayback();
+        renderAct(jumpIdx);
+      });
+      scrubber.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowRight") {
+          ev.preventDefault(); stopPlayback(); renderAct(idx + 1);
+        } else if (ev.key === "ArrowLeft") {
+          ev.preventDefault(); stopPlayback(); renderAct(idx - 1);
+        }
+      });
+
+      stageEl.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowRight") {
+          ev.preventDefault(); stopPlayback(); renderAct(idx + 1);
+        } else if (ev.key === "ArrowLeft") {
+          ev.preventDefault(); stopPlayback(); renderAct(idx - 1);
+        } else if (ev.key === " ") {
+          ev.preventDefault(); if (secTimer) { stopPlayback(); } else { startPlayback(); }
+        }
+      });
+
+      // Brief Builder
+      var pkgEl = document.getElementById("pkg");
+      var dateEl = document.getElementById("launch-date");
+      var voEl = document.getElementById("vo-pref");
+      var outEl = document.getElementById("brief-output");
+      var statusEl = document.getElementById("copy-status");
+
+      function updateBrief() {
+        var dt = (dateEl.value || "").trim() || "[add target launch date or channel]";
+        var note = (voEl.value || "").trim() || "[English neural VO or own WAV/MP3 + any edits]";
+        outEl.textContent =
+          "Code2Video Launch Brief: " + pageMeta.productName + "\n" +
+          "--------------------------------------\n" +
+          "Package: " + pkgEl.value + "\n" +
+          "Product URL: " + pageMeta.targetUrl + "\n" +
+          "Storyboard Preview: " + window.location.href.split("#")[0] + "\n" +
+          "Target Launch: " + dt + "\n" +
+          "Audio & Script Notes: " + note + "\n" +
+          "Specs: 1920x1080 30fps H.264 + AAC 48kHz -19 dB faststart\n" +
+          "Next Step: Confirm scope to render watermarked 15s concept cut";
+      }
+
+      document.querySelectorAll("[data-select-tier]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          var val = link.getAttribute("data-select-tier");
+          if (pkgEl && val) { pkgEl.value = val; updateBrief(); }
+        });
+      });
+
+      document.getElementById("update-brief-btn").addEventListener("click", function () {
+        updateBrief();
+        statusEl.textContent = "Brief text refreshed.";
+      });
+      [pkgEl, dateEl, voEl].forEach(function (el) {
+        el.addEventListener("input", updateBrief);
+        el.addEventListener("change", updateBrief);
+      });
+      document.getElementById("copy-brief-btn").addEventListener("click", function () {
+        updateBrief();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(outEl.textContent).then(function () {
+            statusEl.textContent = "Brief copied to clipboard.";
+          }).catch(function () {
+            statusEl.textContent = "Select the text above and copy manually.";
+          });
+        } else {
+          statusEl.textContent = "Select the text above and copy manually.";
+        }
+      });
+
+      renderAct(0);
+      updateBrief();
+    })();
+  </script>
+</body>
+</html>
