@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
+  <title>Wave 57 MCP &amp; x402 Security Audits | Final 10 Reports (15/15 Complete)</title>
+  <meta name="description" content="Read-only defensive readiness audits for 10 MCP and x402 repos (M3-06..15), completing 15/15 bespoke reports with scorecards and USD tiers.">
+  <link rel="canonical" href="https://datng93656.github.io/lee-sinho-demos/demos/w57_mcp_audits/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wave 57 MCP &amp; x402 Security Audits | Final 10 Reports (15/15 Complete)">
+  <meta property="og:description" content="Ten bespoke defensive MCP and x402 readiness audits (M3-06 to M3-15): CI gates, replay checks, BigInt math, and fixed $750-$2,500 scopes.">
+  <meta property="og:url" content="https://datng93656.github.io/lee-sinho-demos/demos/w57_mcp_audits/index.html">
+  <meta property="og:image" content="https://datng93656.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png">
+  <meta property="og:image:alt" content="Kinetix Craft Studio Wave 57 MCP and x402 defensive audit hub">
+  <style>
+    :root {
+      --bg:#f4f5f2; --surface:#ffffff; --ink:#131820; --sub:#3f4856; --muted:#5a6472;
+      --line:#dde1e7; --acc:#0e5a6f; --acc-soft:#e6f1f4; --ok:#0f5c4d; --ok-soft:#e8f5f1;
+      --warn:#92400e; --warn-soft:#fef3c7; --fix:#991b1b; --fix-soft:#fee2e2;
+      --font:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+      --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;overflow-x:clip;}
+    .wrap{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:28px 0 56px;}
+    .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+    .back{color:var(--acc);font-weight:700;font-size:14px;text-decoration:none;}
+    .back:hover{text-decoration:underline;}
+    .pill{background:var(--acc-soft);color:var(--acc);font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;}
+    h1{font-size:clamp(26px,4vw,38px);letter-spacing:-0.028em;margin:20px 0 8px;line-height:1.12;}
+    .lead{color:var(--sub);max-width:880px;font-size:15px;margin-bottom:18px;}
+    .proof-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;}
+    .proof-link{background:var(--surface);border:1px solid var(--line);color:var(--acc);font-size:13px;font-weight:700;padding:7px 12px;border-radius:8px;text-decoration:none;}
+    .proof-link:hover{border-color:var(--acc);}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px;}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:9px;}
+    .card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;}
+    .meta{font-size:11.5px;font-weight:800;letter-spacing:0.05em;color:var(--acc);text-transform:uppercase;}
+    .score{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;font-family:var(--mono);}
+    .score-ok{background:var(--ok-soft);color:var(--ok);}
+    .score-warn{background:var(--warn-soft);color:var(--warn);}
+    .score-fix{background:var(--fix-soft);color:var(--fix);}
+    .card h2{font-size:19px;letter-spacing:-0.015em;}
+    .card h2 a{color:var(--ink);text-decoration:none;}
+    .card h2 a:hover{color:var(--acc);text-decoration:underline;}
+    .repo-meta{font-size:13px;color:var(--muted);}
+    .repo-meta code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12px;font-family:var(--mono);}
+    .counts{font-size:12px;font-weight:700;color:var(--ok);background:var(--ok-soft);display:inline-block;align-self:flex-start;padding:3px 8px;border-radius:6px;}
+    .findings{padding-left:18px;font-size:12.8px;color:var(--sub);display:flex;flex-direction:column;gap:4px;flex:1;margin:2px 0 6px;}
+    .card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line);}
+    .tier{font-size:12.5px;font-weight:700;color:var(--muted);}
+    .btn{background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:9px 14px;border-radius:8px;white-space:nowrap;}
+    .btn:hover{opacity:0.92;}
+    .tiers-box{background:var(--acc-soft);border:1px solid #b6d2db;border-top:4px solid var(--acc);border-radius:14px;padding:20px;margin-top:14px;}
+    .tiers-box h2{font-size:18px;margin:4px 0 10px;}
+    .tiers-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px;}
+    .tier-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;}
+    .tier-item strong{display:block;font-size:14px;color:var(--ink);margin-bottom:2px;}
+    .tier-item span{font-size:12.6px;color:var(--sub);}
+    footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;}
+    @media(min-width:768px){
+      .grid{grid-template-columns:repeat(2,1fr);}
+      .tiers-grid{grid-template-columns:repeat(3,1fr);}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="../index.html">&larr; Back to 102-Preview Library</a>
+      <span class="pill">Wave 57 &middot; Final 10 MCP &amp; x402 Audits &middot; 15/15 Complete &middot; Live</span>
+    </div>
+    <h1>Wave 57 Defensive MCP &amp; x402 Security Audits</h1>
+    <p class="lead">Ten read-only public GitHub hygiene scorecards completing 15/15 bespoke coverage across the Mine 3 Model Context Protocol (MCP) and x402 agent-payment cohort (paired with Wave 56 reports M3-01 through M3-05). Zero exploit probes were run and zero private endpoints were touched. Every finding maps directly to live default-branch manifests, source files, workflows, and README docs verified on January 1, 2027.</p>
+    <div class="proof-bar">
+      <a class="proof-link" href="https://youtu.be/g56bkm6wITo" target="_blank" rel="noopener noreferrer">SolGuard v1.6.0 Demo (69.7s) &rarr;</a>
+      <a class="proof-link" href="https://github.com/x402-foundation/community-tools/pull/104" target="_blank" rel="noopener noreferrer">x402 Foundation PR #104 &rarr;</a>
+      <a class="proof-link" href="https://github.com/leesinho52-spec/multihopper-solana-router" target="_blank" rel="noopener noreferrer">SolGuard MIT Source &rarr;</a>
+      <a class="proof-link" href="https://colosseum.com/arena/projects/solguard-x402-gate/updates/3230" target="_blank" rel="noopener noreferrer">Colosseum Update #3230 &rarr;</a>
+      <a class="proof-link" href="../w56_mcp_audits/index.html">Wave 56 Audits (M3-01..05) &rarr;</a>
+    </div>
+    <div class="grid">
+      <article class="card" style="border-top:4px solid #0f766e;">
+        <div class="card-top">
+          <span class="meta">M3-06 &middot; JavaScript &middot; 0 Stars &middot; 2 Forks</span>
+          <span class="score score-ok">70 / 100</span>
+        </div>
+        <h2><a href="https://github.com/FurlPay/x402-guard" target="_blank" rel="noopener noreferrer">FurlPay/x402-guard</a></h2>
+        <p class="repo-meta"><code>main @ 6f28641f474e</code> &middot; Push 2026-09-25 &middot; License: MIT</p>
+        <p class="counts">5 Pass &middot; 4 Warn &middot; 1 Fix &middot; Facilitator Hardening Lib v0.2.0</p>
+        <ul class="findings">
+          <li>No <code>.github/workflows/</code> directory automates <code>test/</code> (9 <code>.test.mjs</code> + Redis Lua suites) on PRs.</li>
+          <li><code>SECURITY.md</code> describes broader platform modules absent from this standalone package.</li>
+          <li>README documents HTTP 429 <code>Retry-After: 1</code> yet omits per-caller throttling and RPC timeout tuning.</li>
+          <li><code>guardedSettle</code> returns plain failure objects without a hash-chained refusal-receipt emitter.</li>
+        </ul>
+        <div class="card-foot">
+          <span class="tier">Scope fit: Tier 2 ($1,500) / Peer Benchmark</span>
+          <a class="btn" href="./m3-06_furlpay_x402_guard.html" style="background:#0f766e;">Open Audit Report &rarr;</a>
+        </div>
+      </article>
+      <article class="card" style="border-top:4px solid #b45309;">
+        <div class="card-top">
+          <span class="meta">M3-07 &middot; TypeScript &middot; 17 Stars &middot; 5 Forks</span>
+          <span class="score score-fix">35 / 100</span>
+        </div>
+        <h2><a href="https://github.com/quanghuynguyen1902/jupiter-mcp-server" target="_blank" rel="noopener noreferrer">quanghuynguyen1902/jupiter-mcp-server</a></h2>
+        <p class="repo-meta"><code>master @ f235c1857784</code> &middot; Push 2026-08-24 &middot; License: MIT</p>
+        <p class="counts">2 Pass &middot; 3 Warn &middot; 5 Fix &middot; Solana Jupiter MCP</p>
+        <ul class="findings">
+          <li><code>tests/jupiter.test.js</code> uses <code>node:test</code> and imports removed swap handlers while package runs <code>vitest</code>.</li>
+          <li><code>package.json</code> v1.4.0 has self-dependency <code>jupiter-mcp-server: ^1.2.0</code> and legacy SDK <code>^0.5.0</code>.</li>
+          <li>All 4 <code>fetch()</code> calls in <code>src/services/jupiter.ts</code> lack <code>AbortSignal.timeout()</code> and 429 backoff.</li>
+          <li><code>wallet.ts</code> loads <code>SOLANA_PRIVATE_KEY</code> and defaults to <code>mainnet-beta</code> despite read-only README scope.</li>
+        </ul>
+        <div class="card-foot">
+          <span class="tier">Scope fit: Tier 1 ($750) / Tier 3 ($2,500)</span>
+          <a class="btn" href="./m3-07_quanghuy_jupiter_mcp.html" style="background:#b45309;">Open Audit Report &rarr;</a>
+        </div>
+      </article>
+      <article class="card" style="border-top:4px solid #991b1b;">
+        <div class="card-top">
+          <span class="meta">M3-08 &middot; JavaScript &middot; 1 Star &middot; 1 Fork</span>
+          <span class="score score-fix">45 / 100</span>
+        </div>
+        <h2><a href="https://github.com/x402node/x402-mcp" target="_blank" rel="noopener noreferrer">x402node/x402-mcp</a></h2>
+        <p class="repo-meta"><code>main @ e5cd11c79b58</code> &middot; Push 2026-07-18 &middot; License: MIT</p>
+        <p class="counts">3 Pass &middot; 3 Warn &middot; 4 Fix &middot; Bazaar Paid API Router</p>
+        <ul class="findings">
+          <li>5x spend-cap mismatch: README cites <code>MAX_PRICE_USD</code> ($0.10) while code reads <code>X402_MAX_PRICE_USD</code> ($0.50).</li>
+          <li><code>mcp-server.js</code> converts float <code>parseFloat()</code> into <code>BigInt</code> with no <code>NaN</code> or <code>&lt;= 0</code> guard.</li>
+          <li>Tag-only <code>publish-mcp.yml</code> runs unverified <code>curl | tar xz</code> with no PR test workflow or <code>SECURITY.md</code>.</li>
+          <li>Dynamic Bazaar URLs skip <code>https:</code> allowlisting and <code>test-client.mjs</code> calls live paid tool without mocks.</li>
+        </ul>
+        <div class="card-foot">
+          <span class="tier">Scope fit: Tier 2 ($1,500)</span>
+          <a class="btn" href="./m3-08_x402node_x402_mcp.html" style="background:#991b1b;">Open Audit Report &rarr;</a>
+        </div>
+      </article>
+      <article class="card" style="border-top:4px solid #0e5a6f;">
+        <div class="card-top">
+          <span class="meta">M3-09 &middot; Python &middot; 0 Stars &middot; 2 Forks</span>
+          <span class="score score-warn">65 / 100</span>
+        </div>
+        <h2><a href="https://github.com/xenarch-ai/x402-agent" target="_blank" rel="noopener noreferrer">xenarch-ai/x402-agent</a></h2>
+        <p class="repo-meta"><code>main @ ff9921871a94</code> &middot; Push 2026-04-23 &middot; License: MIT</p>
+        <p class="counts">5 Pass &middot; 3 Warn &middot; 2 Fix &middot; Python Payer SDK</p>
+        <ul class="findings">
+          <li>No <code>.github/workflows/</code> CI automates configured <code>pytest</code>, <code>pytest-asyncio</code>, or strict <code>mypy</code> on PRs.</li>
+          <li>No root or <code>.github/SECURITY.md</code> disclosure policy.</li>
+          <li><code>_payer.py</code> commits budget only on HTTP 200; timeout/5xx after signed retry leaves no <code>settlement_unknown</code> flag.</li>
+          <li>Built-in 10s/5s timeouts and <code>Decimal</code> guards exist, yet README omits them plus Base mainnet default notes.</li>
+        </ul>
+        <div class="card-foot">
+          <span class="tier">Scope fit: Tier 2 ($1,500)</span>
+          <a class="btn" href="./m3-09_xenarch_x402_agent.html">Open Audit Report &rarr;</a>
+        </div>
+      </article>
+      <article class="card" style="border-top:4px solid #b45309;">
+        <div class="card-top">
+          <span class="meta">M3-10 &middot; Python &middot; 0 Stars &middot; Solana x402</span>
+          <span class="score score-fix">40 / 100</span>
+        </div>
+        <h2><a href="https://github.com/AiAgentKarl/x402-mcp-server" target="_blank" rel="noopener noreferrer">AiAgentKarl/x402-mcp-server</a></h2>
+        <p class="repo-meta"><code>master @ 455e86b9d3b0</code> &middot; Push 2026-04-03 &middot; License: MIT</p>
+        <p class="counts">3 Pass &middot; 2 Warn &middot; 5 Fix &middot; SQLite Payment Gate</p>
+        <ul class="findings">
+          <li><code>src/db.py</code> lacks a <code>UNIQUE</code> index on <code>tx_signature</code>, allowing cross-payment signature replay checks to miss reuse.</li>
+          <li><code>src/clients/solana.py</code> checks USDC with <code>float</code> and <code>0.001</code> tolerance; SQLite stores <code>REAL</code>.</li>
+          <li>No <code>tests/</code> directory, <code>pytest</code> dependency, <code>uv.lock</code>, <code>.github/workflows/</code> CI, or <code>SECURITY.md</code>.</li>
+          <li>README omits real-funds mainnet warning, hardcoded <code>30.0s</code> timeout, and <code>keys.env</code> precedence.</li>
+        </ul>
+        <div class="card-foot">
+          <span class="tier">Scope fit: Tier 1 ($750) / Tier 2 ($1,500)</span>
+          <a class="btn" href="./m3-10_aiagentkarl_x402_mcp.html" style="background:#b45309;">Open Audit Report &rarr;</a>
+        </div>
+      </article>
+      <article class="card" style="border-top:4px solid #334155;">
+        <div class="card-top">
+          <span class="meta">M3-11 &middot; TypeScript &middot; 10 Stars &middot; 2 Forks</span>
+          <span class="score score-warn">55 / 100</span>
+        </div>
+        <h2><a href="https://github.com/leandrogavidia/solx402-mcp-server" target="_blank" rel="noopener noreferrer">leandrogavidia/solx402-mcp-server</a></h2>
+        <p class="repo-meta"><code>main @ 7fba9f5dd23f</code> &middot; Push 2026-02-06 &middot; License: MIT (LICENSE.md)</p>
+        <p class="counts">4 Pass &middot; 3 Warn &middot; 3 Fix &middot; Zod 3.25.76 in apps/mcp-server</p>
+        <ul class="findings">
+          <li>HTTP transport accepts query-param <code>privateKey</code>, logs raw errors in <code>wallet.ts:19</code>, and sets <code>cors origin '*'</code>.</li>
+          <li>Bare <code>z.string()</code> for <code>x402ServiceUrl</code> lacks scheme/host allowlisting; Smithery badge points to another repo.</li>
+          <li>No <code>.github/workflows/</code> PR CI, automated test suite, <code>SECURITY.md</code>, or root <code>server.json</code>.</li>
+          <li><code>timeout: 60000</code> matches README guidance well, while rate-limit, replay, and receipt docs remain open.</li>
+        </ul>
+        <div class="card-foot">
+          <span class="tier">Scope fit: Tier 2 ($1,500) / Tier 3 ($2,500)</span>
+          <a class="btn" href="./m3-11_leandro_solx402_mcp.html" style="background:#334155;">Open Audit Report &rarr;</a>
+        </div>
+      </article>
+      <article class="card" style="border-top:4px solid #1d4ed8;">
+        <div class="card-top">
+          <span class="meta">M3-12 &middot; TypeScript &middot; 4 Stars &middot; 7 Forks</span>
+          <span class="score score-warn">60 / 100</span>
+        </div>
+        <h2><a href="https://github.com/civicteam/x402-mcp" target="_blank" rel="noopener noreferrer">civicteam/x402-mcp</a></h2>
+        <p class="repo-meta"><code>main @ f90851832a16</code> &middot; Push 2026-02-04 &middot; License: Missing root LICENSE (README says MIT)</p>
+        <p class="counts">4 Pass &middot; 4 Warn &middot; 2 Fix &middot; 7 Co-Located Vitest Suites (90% Threshold)</p>
+        <ul class="findings">
+          <li><code>src/server.ts</code> holds single-instance <code>currentResponse</code>/<code>pendingPayment</code> fields with no replay/nonce cache.</li>
+          <li><code>.env.example</code> carries a literal 32-byte hex-formatted placeholder key (redacted in audit).</li>
+          <li><code>ci.yml</code> lacks <code>permissions:</code>; <code>release.yml</code> uses archived <code>create-release@v1</code> and missing <code>CHANGELOG.md</code>.</li>
+          <li><code>zod ^3.25.64</code> sits in <code>devDependencies</code> rather than runtime deps; root <code>LICENSE</code> and <code>SECURITY.md</code> absent.</li>
+        </ul>
+        <div class="card-foot">
+          <span class="tier">Scope fit: Tier 2 ($1,500)</span>
+          <a class="btn" href="./m3-12_civicteam_x402_mcp.html" style="background:#1d4ed8;">Open Audit Report &rarr;</a>
+        </div>
+      </article>
+      <article class="card" style="border-top:4px solid #0e5a6f;">
+        <div class="card-top">
+          <span class="meta">M3-13 &middot; TypeScript &middot; 1 Star &middot; Workers Proxy</span>
+          <span class="score score-warn">60 / 100</span>
+        </div>
+        <h2><a href="https://github.com/sol402proxy-ai/sol402" target="_blank" rel="noopener noreferrer">sol402proxy-ai/sol402</a></h2>
+        <p class="repo-meta"><code>main @ 1334526dced1</code> &middot; Push 2025-11-07 &middot; License: MIT</p>
+        <p class="counts">4 Pass &middot; 4 Warn &middot; 2 Fix &middot; 17 Test Files &middot; CF Workers</p>
+        <ul class="findings">
+          <li>Cloudflare Workers HTTP paywall proxy (not stdio MCP) with zero <code>.github/workflows/</code> CI and no <code>SECURITY.md</code>.</li>
+          <li><code>src/lib/pricing.ts</code> uses float <code>Math.round()</code>; <code>proxy.ts</code> omits <code>AbortSignal.timeout()</code> and redirect checks.</li>
+          <li><code>src/lib/security.ts</code> has IPv6/<code>http:</code> SSRF gaps; <code>rate-limit.ts</code> relies on an unbounded in-memory <code>Map</code>.</li>
+          <li>README omits upstream timeout bounds, replay/nonce notes, and hash-chained refusal receipts.</li>
+        </ul>
+        <div class="card-foot">
+          <span class="tier">Scope fit: Tier 2 ($1,500)</span>
+          <a class="btn" href="./m3-13_sol402proxy_sol402.html">Open Audit Report &rarr;</a>
+        </div>
+      </article>
+      <article class="card" style="border-top:4px solid #6d28d9;">
+        <div class="card-top">
+          <span class="meta">M3-14 &middot; TypeScript &middot; 0 Stars &middot; SDK + Server</span>
+          <span class="score score-warn">50 / 100</span>
+        </div>
+        <h2><a href="https://github.com/rapid402/rapid402-sdk" target="_blank" rel="noopener noreferrer">rapid402/rapid402-sdk</a></h2>
+        <p class="repo-meta"><code>main @ 7fbdbc582c73</code> &middot; Push 2025-10-29 &middot; License: Missing root (<code>shared/sdk/LICENSE</code> MIT)</p>
+        <p class="counts">3 Pass &middot; 4 Warn &middot; 3 Fix &middot; Nested Inactive Workflows</p>
+        <ul class="findings">
+          <li>Workflows live inside <code>shared/sdk/.github/workflows/</code> so GitHub Actions never triggers them on PRs.</li>
+          <li>Silent mock settlement fallback returns <code>isValid: true</code> with a random hash when facilitator keys are unset.</li>
+          <li>README lists Rate Limiting and API Auth as Optional Enhancements, not active middleware in <code>server/routes.ts</code>.</li>
+          <li>README Base58 vs code base64 key-decoding mismatch plus missing root <code>LICENSE</code> and <code>SECURITY.md</code>.</li>
+        </ul>
+        <div class="card-foot">
+          <span class="tier">Scope fit: Tier 3 ($2,500)</span>
+          <a class="btn" href="./m3-14_rapid402_sdk.html" style="background:#6d28d9;">Open Audit Report &rarr;</a>
+        </div>
+      </article>
+      <article class="card" style="border-top:4px solid #0f766e;">
+        <div class="card-top">
+          <span class="meta">M3-15 &middot; TypeScript &middot; 14 Stars &middot; 12 Forks</span>
+          <span class="score score-warn">60 / 100</span>
+        </div>
+        <h2><a href="https://github.com/dcSpark/mcp-server-helius" target="_blank" rel="noopener noreferrer">dcSpark/mcp-server-helius</a></h2>
+        <p class="repo-meta"><code>main @ ceef556686f3</code> &middot; Push 2025-05-30 &middot; License: MIT</p>
+        <p class="counts">4 Pass &middot; 4 Warn &middot; 2 Fix &middot; 9 Test Scripts &middot; Smithery Ready</p>
+        <ul class="findings">
+          <li><code>npm-publish.yml</code> omits <code>permissions:</code> and skips <code>npm test</code>; no PR CI workflow or <code>SECURITY.md</code>.</li>
+          <li>Package name drift (<code>@mcp-dockmaster/mcp-server-helius</code> vs <code>@dcspark/</code> in README) and EOL <code>node:18-alpine</code> Docker.</li>
+          <li>Unallowlisted <code>jitoApiUrl</code> and unsafe <code>input.signer</code> cast inside <code>helius_execute_jupiter_swap</code>.</li>
+          <li>Dormant commented-out <code>src/handlers/environment.ts</code> dumps <code>process.env</code>; no <code>zod</code> or root <code>server.json</code>.</li>
+        </ul>
+        <div class="card-foot">
+          <span class="tier">Scope fit: Tier 1 ($750) / Tier 3 ($2,500)</span>
+          <a class="btn" href="./m3-15_dcspark_helius_mcp.html" style="background:#0f766e;">Open Audit Report &rarr;</a>
+        </div>
+      </article>
+    </div>
+    <section class="tiers-box">
+      <div class="meta">Fixed-Scope Audit Pricing &middot; Zero Retainer Required</div>
+      <h2>Defensive Remediation Packages (100% Read-Only Until Approved)</h2>
+      <div class="tiers-grid">
+        <div class="tier-item"><strong>Tier 1 &middot; $750 (48h)</strong><span>Rapid MCP readiness check (&lt;=15 tools), schema/CI/license hygiene scorecard, SHA-256 receipt.</span></div>
+        <div class="tier-item"><strong>Tier 2 &middot; $1,500 (4 days)</strong><span>Full MCP + x402 payment audit: BigInt guards, dual-envelope checks, replay/rollback review, 60s summary MP4.</span></div>
+        <div class="tier-item"><strong>Tier 3 &middot; $2,500 (7 days)</strong><span>Audit plus merge-ready remediation PR, 20+ CI regression tests, and one post-merge verification pass.</span></div>
+      </div>
+      <div class="card-foot">
+        <span class="tier">Optional maintenance: $450/quarter schema drift check &middot; 15/15 Mine 3 cohort complete (W56 + W57)</span>
+        <a class="btn" href="../index.html">Back to 102-Preview Library &rarr;</a>
+      </div>
+    </section>
+    <footer>
+      <span>Lee Sinho &middot; Kinetix Craft Studio &middot; Defensive Read-Only MCP &amp; x402 Readiness Audits</span>
+      <span>Verified Jan 1, 2027 &middot; Live on GitHub Pages</span>
+    </footer>
+  </div>
+</body>
+</html>

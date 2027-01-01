@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#0c5568">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://datng93656.github.io/lee-sinho-demos/demos/w57_mcp_audits/m3-09_xenarch_x402_agent.html">
+  <title>Read-Only Security Scorecard: xenarch-ai/x402-agent | SolGuard</title>
+  <meta name="description" content="Read-only x402 audit for xenarch-ai/x402-agent: missing CI and SECURITY.md, unknown-settlement budget state, timeout docs, and Python patch diffs.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SolGuard Security Readiness">
+  <meta property="og:title" content="Read-Only Security Scorecard: xenarch-ai/x402-agent | SolGuard">
+  <meta property="og:description" content="Defensive readiness scorecard for xenarch-ai/x402-agent (65/100): CI workflow, unknown-settlement spend state, SECURITY.md, and USD scope.">
+  <meta property="og:url" content="https://datng93656.github.io/lee-sinho-demos/demos/w57_mcp_audits/m3-09_xenarch_x402_agent.html">
+  <meta property="og:image" content="https://datng93656.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Read-Only Security Scorecard: xenarch-ai/x402-agent | SolGuard">
+  <meta name="twitter:description" content="Defensive readiness scorecard for xenarch-ai/x402-agent (65/100): CI workflow, unknown-settlement spend state, SECURITY.md, and USD scope.">
+  <meta name="twitter:image" content="https://datng93656.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Read-Only MCP & x402 Hygiene Scorecard: xenarch-ai/x402-agent",
+      "description": "Read-only x402 audit for xenarch-ai/x402-agent: missing CI and SECURITY.md, unknown-settlement budget state, timeout docs, and Python patch diffs.",
+      "author": {
+        "@type": "Person",
+        "name": "Lee Sinho",
+        "url": "https://github.com/leesinho52-spec/multihopper-solana-router"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SolGuard",
+        "url": "https://github.com/leesinho52-spec/multihopper-solana-router"
+      },
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "mainEntityOfPage": "https://datng93656.github.io/lee-sinho-demos/demos/w57_mcp_audits/m3-09_xenarch_x402_agent.html",
+      "image": "https://datng93656.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png"
+    },
+    {
+      "@type": "Service",
+      "name": "SolGuard Read-Only MCP & x402 Security Audit",
+      "provider": {
+        "@type": "Organization",
+        "name": "SolGuard"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Fixed-Scope Audit Tiers",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "Tier 1: Rapid MCP Readiness Check",
+            "price": "750",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Tier 2: Full MCP + x402 Payment Audit",
+            "price": "1500",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Tier 3: Guardrail Patch & CI Regression Kit",
+            "price": "2500",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Optional: Quarterly Schema Drift Check",
+            "price": "450",
+            "priceCurrency": "USD"
+          }
+        ]
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f6f2;
+      --surface: #ffffff;
+      --surface-alt: #f0eee8;
+      --code-bg: #121922;
+      --code-border: #253242;
+      --code-ink: #e5edf5;
+      --ink: #11161c;
+      --ink-secondary: #37414d;
+      --ink-muted: #5c6773;
+      --line: rgba(17, 22, 28, 0.12);
+      --line-strong: rgba(17, 22, 28, 0.24);
+      --accent: #0c5568;
+      --accent-dark: #083d4b;
+      --accent-soft: rgba(12, 85, 104, 0.09);
+      --pass: #0d6b47;
+      --pass-soft: rgba(13, 107, 71, 0.10);
+      --warn: #8f5300;
+      --warn-soft: rgba(143, 83, 0, 0.10);
+      --fix: #a61b1b;
+      --fix-soft: rgba(166, 27, 27, 0.09);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 12px 32px rgba(17, 22, 28, 0.06), 0 1px 3px rgba(17, 22, 28, 0.04);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", system-ui, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--accent-dark); text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: 10px 16px; z-index: 100; font-weight: 600; }
+    .skip-link:focus { left: 12px; top: 12px; }
+    .wrap { width: min(1080px, calc(100% - 32px)); margin-inline: auto; }
+    .top-banner { background: #10202b; color: #edf4f7; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 13px; line-height: 1.45; }
+    .top-banner .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 0; }
+    .banner-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(94,214,181,0.14); border: 1px solid rgba(94,214,181,0.35); color: #9bf0d7; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(247,246,242,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; padding: 8px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 15px; white-space: nowrap; }
+    .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 13px; font-weight: 600; }
+    .nav-links a { color: var(--ink-secondary); text-decoration: none; padding: 6px 2px; }
+    .nav-links a:hover { color: var(--accent); }
+    .print-btn { appearance: none; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+    .print-btn:hover { background: var(--surface-alt); }
+    .hero { padding: 38px 0 28px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.9fr); gap: 24px; align-items: start; }
+    .eyebrow { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.03em; text-transform: uppercase; margin: 0 0 10px; }
+    h1 { font-size: clamp(27px, 3.8vw, 40px); line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 14px; font-weight: 800; }
+    .lead { font-size: 16.5px; color: var(--ink-secondary); max-width: 65ch; margin: 0 0 20px; }
+    .proof-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 9px; font-size: 14px; font-weight: 650; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); color: #fff; text-decoration: none; }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+    .btn-secondary:hover { background: var(--surface-alt); color: var(--ink); text-decoration: none; }
+    .score-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .score-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .score-meta h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin: 0 0 4px; }
+    .score-num { font-size: 36px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+    .score-num span { font-size: 16px; font-weight: 600; color: var(--ink-muted); }
+    .score-bar-track { height: 8px; border-radius: 999px; background: var(--surface-alt); overflow: hidden; margin-bottom: 14px; }
+    .score-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #158b6f); border-radius: 999px; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+    .stat-box { padding: 10px 6px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--paper); }
+    .stat-box strong { display: block; font-size: 20px; line-height: 1.15; }
+    .stat-box span { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.04em; }
+    .is-pass { color: var(--pass); }
+    .is-warn { color: var(--warn); }
+    .is-fix { color: var(--fix); }
+    .score-note { margin: 12px 0 0; font-size: 12px; color: var(--ink-muted); line-height: 1.45; }
+    section { padding: 28px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .section-head h2 { font-size: clamp(21px, 2.5vw, 27px); letter-spacing: -0.02em; margin: 0 0 4px; line-height: 1.2; }
+    .section-head p { margin: 0; color: var(--ink-secondary); font-size: 15px; max-width: 68ch; }
+    .meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+    .meta-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; }
+    .meta-item dt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 4px; }
+    .meta-item dd { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--ink); word-break: break-word; }
+    .ethics-box { background: var(--accent-soft); border: 1px solid rgba(12,85,104,0.22); border-left: 4px solid var(--accent); border-radius: var(--radius-sm); padding: 14px 16px; font-size: 14px; color: var(--ink); margin-top: 16px; }
+    .ethics-box strong { color: var(--accent-dark); }
+    .warn-box { background: var(--warn-soft); border: 1px solid rgba(143,83,0,0.28); border-left: 4px solid var(--warn); border-radius: var(--radius-sm); padding: 13px 16px; font-size: 14px; color: var(--ink); margin-top: 16px; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip { appearance: none; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-secondary); font-family: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 680px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--surface-alt); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-secondary); }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr[hidden] { display: none; }
+    .mono-id { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--ink-secondary); white-space: nowrap; }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 750; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
+    .badge-pass { background: var(--pass-soft); color: var(--pass); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-fix { background: var(--fix-soft); color: var(--fix); }
+    .diff-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    details.finding-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    details.finding-card summary { list-style: none; cursor: pointer; padding: 15px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 15px; }
+    details.finding-card summary::-webkit-details-marker { display: none; }
+    details.finding-card summary:hover { background: var(--paper); }
+    .summary-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .toggle-hint { font-family: var(--font-mono); font-size: 12px; color: var(--accent); font-weight: 600; }
+    .finding-body { padding: 0 18px 18px; border-top: 1px solid var(--line); }
+    .finding-body p { margin: 12px 0; font-size: 14px; color: var(--ink-secondary); }
+    pre { margin: 10px 0 0; background: var(--code-bg); color: var(--code-ink); border: 1px solid var(--code-border); border-radius: var(--radius-sm); padding: 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; }
+    .diff-del { color: #ff9c9c; }
+    .diff-add { color: #8ff0be; }
+    .diff-hdr { color: #9ec5f0; }
+    .proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+    .kpi-card strong { display: block; font-size: 25px; font-weight: 800; letter-spacing: -0.025em; color: var(--accent-dark); line-height: 1.15; }
+    .kpi-card span { display: block; font-size: 12.5px; color: var(--ink-secondary); margin-top: 4px; }
+    .evidence-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .evidence-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px; }
+    .evidence-item h3 { margin: 0 0 4px; font-size: 15px; }
+    .evidence-item p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-secondary); }
+    .receipt-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .receipt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+    .verify-output { font-family: var(--font-mono); font-size: 12.5px; padding: 8px 12px; border-radius: 7px; background: var(--surface-alt); color: var(--ink); word-break: break-all; flex: 1 1 280px; }
+    .verify-output.ok { background: var(--pass-soft); color: var(--pass); border: 1px solid rgba(13,107,71,0.28); }
+    .diagram-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-top: 16px; overflow-x: auto; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .price-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; box-shadow: var(--shadow); }
+    .price-card.featured { border-color: var(--accent); box-shadow: 0 16px 36px rgba(12,85,104,0.14); }
+    .tier-tag { font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 6px; }
+    .price-card h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.25; }
+    .price-val { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin: 4px 0 2px; }
+    .price-sub { font-size: 13px; color: var(--ink-muted); margin: 0 0 14px; }
+    .price-card ul { margin: 0; padding: 0 0 0 18px; font-size: 14px; color: var(--ink-secondary); display: grid; gap: 8px; flex: 1 1 auto; }
+    .price-footer { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 650; color: var(--ink); }
+    .retainer-strip { margin-top: 14px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; font-size: 14px; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 42px; color: var(--ink-muted); font-size: 13px; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+    code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface-alt); padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(17,22,28,0.08); }
+    @media (max-width: 900px) {
+      .hero-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .meta-grid, .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .evidence-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(1080px, calc(100% - 24px)); }
+      .nav-links { display: none; }
+      .meta-grid, .proof-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 26px; }
+    }
+    @media print {
+      .site-header, .print-btn, .filter-bar, .receipt-actions button { display: none !important; }
+      body { background: #fff; }
+      .score-card, .table-wrap, details.finding-card, .price-card, .receipt-box { box-shadow: none; break-inside: avoid; }
+      details.finding-card { border: 1px solid #ccc; }
+      details.finding-card > .finding-body { display: block !important; }
+    }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to scorecard</a>
+
+  <div class="top-banner" role="region" aria-label="Audit scope notice">
+    <div class="wrap">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;">
+        <span class="banner-pill">Read-Only · Defensive</span>
+        <span><strong>xenarch-ai/x402-agent</strong> (M3-09) · Prepared by Lee Sinho / SolGuard</span>
+      </div>
+      <span style="opacity:0.86;">Read-only public GitHub hygiene snapshot · Commit ff9921871a94 · 0 live probing</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l7 3v6c0 5-3.4 9.5-7 11-3.6-1.5-7-6-7-11V5l7-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </span>
+        <span>SolGuard Audit · M3-09</span>
+      </a>
+      <nav class="nav-links" aria-label="Report sections">
+        <a href="#scorecard">Scorecard</a>
+        <a href="#remediation">Remediation</a>
+        <a href="#benchmarks">SolGuard Proof</a>
+        <a href="#receipt">Receipt</a>
+        <a href="#pricing">Scope &amp; Pricing</a>
+      </nav>
+      <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section id="top" class="hero" style="border-top:none;">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Read-Only Hygiene Scorecard · M3-09 · Python x402 Agent Payer SDK</p>
+          <h1>Security Readiness Snapshot: xenarch-ai/x402-agent</h1>
+          <p class="lead">xenarch-ai/x402-agent is a notably clean Python payer SDK: exact Decimal budget math, non-finite/negative price rejection, SSRF IP filtering, V1/V2 header handling (with V2 PAYMENT-SIGNATURE fixed in HEAD #3), uv.lock, py.typed, and strict mypy. Key gaps are missing .github/workflows/ CI, missing SECURITY.md, and ambiguous budget accounting when a signed retry times out or hits 5xx.</p>
+          <div class="proof-links">
+            <a class="btn btn-primary" href="https://youtu.be/g56bkm6wITo" target="_blank" rel="noopener noreferrer">Watch 69s SolGuard Demo</a>
+            <a class="btn btn-secondary" href="https://github.com/x402-foundation/community-tools/pull/104" target="_blank" rel="noopener noreferrer">x402 PR #104</a>
+            <a class="btn btn-secondary" href="https://github.com/xenarch-ai/x402-agent" target="_blank" rel="noopener noreferrer">View Target Repo</a>
+          </div>
+        </div>
+
+        <aside class="score-card" aria-label="Readiness score summary">
+          <div class="score-top">
+            <div class="score-meta">
+              <h2>Hygiene Readiness</h2>
+              <div class="score-num tabular">65<span> / 100</span></div>
+            </div>
+            <span class="badge badge-warn">Solid Base</span>
+          </div>
+          <div class="score-bar-track" aria-hidden="true">
+            <div class="score-bar-fill" style="width:65%;"></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-box"><strong class="is-pass tabular">5</strong><span class="is-pass">Pass</span></div>
+            <div class="stat-box"><strong class="is-warn tabular">3</strong><span class="is-warn">Warn</span></div>
+            <div class="stat-box"><strong class="is-fix tabular">2</strong><span class="is-fix">Fix</span></div>
+          </div>
+          <p class="score-note">
+            Formula: Pass = 10 pts, Warn = 5 pts, Fix = 0 pts across 10 public repo checks. Verified via read-only GitHub REST/raw GET on 2027-01-01.
+          </p>
+        </aside>
+      </div>
+
+      <dl class="meta-grid">
+        <div class="meta-item">
+          <dt>Target Repository</dt>
+          <dd><code>xenarch-ai/x402-agent</code> (HTTP 200)</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Branch &amp; Snapshot Commit</dt>
+          <dd class="tabular"><code>main</code> @ <code>ff9921871a94</code></dd>
+        </div>
+        <div class="meta-item">
+          <dt>Activity &amp; Stack</dt>
+          <dd class="tabular">0 stars · 2 forks · Python 3.12+ / uv / mypy strict</dd>
+        </div>
+        <div class="meta-item">
+          <dt>License / Last Push</dt>
+          <dd class="tabular">MIT · 2026-04-23</dd>
+        </div>
+      </dl>
+
+      <div class="ethics-box">
+        <strong>Defensive Scope Charter:</strong> Every observation below comes strictly from public repository files, manifests, workflows, and README text read via standard HTTP GET on 2027-01-01. Zero exploit probes were run, zero private endpoints were touched, and zero third-party vulnerabilities are claimed.
+      </div>
+    </section>
+
+    <section id="scorecard">
+      <div class="section-head">
+        <div>
+          <h2>1. Ten-Point Public Hygiene Scorecard</h2>
+          <p>Verified strengths: MIT, Decimal math, Pydantic v2, SSRF host guard, built-in 10s/5s timeouts, 1 MB response cap, uv.lock, mypy strict, 3 pytest suites.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter scorecard by status">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All (10)</button>
+          <button type="button" class="chip" data-filter="fix" aria-pressed="false">Fix (2)</button>
+          <button type="button" class="chip" data-filter="warn" aria-pressed="false">Warn (3)</button>
+          <button type="button" class="chip" data-filter="pass" aria-pressed="false">Pass (5)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="score-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Control Area</th>
+              <th>Status</th>
+              <th>Observed Public Evidence</th>
+              <th>Recommended Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-status="fix"><td class="mono-id">SG-01</td><td><strong>Active PR CI Workflow</strong><br><span style="font-size:12px;color:var(--ink-muted);">GitHub Actions gating</span></td><td><span class="badge badge-fix">FIX</span></td><td>No .github/workflows/ directory exists, so pytest, pytest-asyncio, and strict mypy configured in pyproject.toml do not run automatically on PRs.</td><td>Add .github/workflows/ci.yml running uv sync --frozen --extra dev, pytest, and mypy across Python 3.12 and 3.13.</td></tr><tr data-status="fix"><td class="mono-id">SG-02</td><td><strong>Vulnerability Disclosure</strong><br><span style="font-size:12px;color:var(--ink-muted);">SECURITY.md policy</span></td><td><span class="badge badge-fix">FIX</span></td><td>No SECURITY.md exists at root or inside .github/.</td><td>Add SECURITY.md with private advisory guidance and link the is_public_host DNS-rebinding threat-model note.</td></tr><tr data-status="warn"><td class="mono-id">SG-03</td><td><strong>Unknown-Settlement Budget State</strong><br><span style="font-size:12px;color:var(--ink-muted);">Post-sign failure path</span></td><td><span class="badge badge-warn">WARN</span></td><td>In x402_agent/_payer.py, budget_policy.commit(price) executes only when paid.status_code == 200. If the signed retry hits HTTPError, timeout, or 502 after server settlement, session_spent is unchanged and no settlement_unknown flag is returned.</td><td>Return settlement_state: unknown and reserve/quarantine the pending amount whenever a failure occurs after sending the signed payment header.</td></tr><tr data-status="pass"><td class="mono-id">SG-04</td><td><strong>Exact Decimal &amp; Schema Validation</strong><br><span style="font-size:12px;color:var(--ink-muted);">Float-free caps</span></td><td><span class="badge badge-pass">PASS</span></td><td>price_usd() and BudgetPolicy use exact Decimal arithmetic, rejecting zero, negative, and NaN/Inf prices; parse_payment_required validates 402 payloads via Pydantic v2.</td><td>Keep Decimal string inputs documented for integrators converting JSON configs.</td></tr><tr data-status="pass"><td class="mono-id">SG-05</td><td><strong>SSRF Guard &amp; Built-In Timeouts</strong><br><span style="font-size:12px;color:var(--ink-muted);">Defensive HTTP defaults</span></td><td><span class="badge badge-pass">PASS</span></td><td>is_public_host() blocks loopback, RFC1918, link-local (169.254.169.254), multicast, and reserved IPs. _payer.py sets http_timeout=10.0, pay_json_timeout=5.0, and max_response_bytes=1_000_000.</td><td>Surface timeout and byte-limit defaults in README alongside egress-firewall advice for DNS rebinding.</td></tr><tr data-status="pass"><td class="mono-id">SG-06</td><td><strong>Dual V1/V2 Wire Compliance</strong><br><span style="font-size:12px;color:var(--ink-muted);">PAYMENT-SIGNATURE fix</span></td><td><span class="badge badge-pass">PASS</span></td><td>payment_headers() emits PAYMENT-SIGNATURE/PAYMENT-RESPONSE for V2 and X-PAYMENT/X-PAYMENT-RESPONSE for legacy V1 gates (updated in HEAD commit ff9921871a94).</td><td>Add contract tests covering malformed V2 402 headers as upstream x402 SDK releases advance.</td></tr><tr data-status="pass"><td class="mono-id">SG-07</td><td><strong>Packaging, Lockfile &amp; Typing</strong><br><span style="font-size:12px;color:var(--ink-muted);">Reproducible Python</span></td><td><span class="badge badge-pass">PASS</span></td><td>Ships MIT LICENSE, uv.lock, x402_agent/py.typed, requires-python &gt;= 3.12, and [tool.mypy] strict = true.</td><td>Add dependabot or scheduled uv lock refresh once CI is active.</td></tr><tr data-status="pass"><td class="mono-id">SG-08</td><td><strong>Test Suite Coverage Layout</strong><br><span style="font-size:12px;color:var(--ink-muted);">pytest + asyncio</span></td><td><span class="badge badge-pass">PASS</span></td><td>tests/ includes test_budget_policy.py, test_helpers.py, and test_x402_payer.py with asyncio_mode = auto in pyproject.toml.</td><td>Add a regression test asserting unknown-settlement behavior on post-sign httpx.ReadTimeout.</td></tr><tr data-status="warn"><td class="mono-id">SG-09</td><td><strong>Operational &amp; Mainnet Docs</strong><br><span style="font-size:12px;color:var(--ink-muted);">Operator clarity</span></td><td><span class="badge badge-warn">WARN</span></td><td>README omits built-in timeout defaults, max_response_bytes, Base mainnet default (eip155:8453), SSRF/DNS-rebinding caveats, rate-limit behavior, and replay/nonce notes.</td><td>Add a short Safety Defaults table covering timeouts, default network, and callback locking rules.</td></tr><tr data-status="warn"><td class="mono-id">SG-10</td><td><strong>Structured Refusal Receipts</strong><br><span style="font-size:12px;color:var(--ink-muted);">Forensic audit trail</span></td><td><span class="badge badge-warn">WARN</span></td><td>Error paths return plain dicts (never raising), yet omit a deterministic, secret-redacted receipt hash tying denied or failed retries to request context.</td><td>Add an optional receipt digest helper for downstream audit logging inside _post_payment_hook or error returns.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="diagram-card" aria-label="Readiness breakdown chart">
+        <p class="eyebrow" style="margin-bottom:10px;">Readiness Score Breakdown (Pass=10, Warn=5, Fix=0)</p>
+        <svg viewBox="0 0 920 88" width="100%" role="img" aria-label="Score bar showing 5 pass, 3 warn, and 2 fix checks">
+          <rect x="0" y="14" width="920" height="30" rx="8" fill="#f0eee8"/><rect x="0" y="14" width="460" height="30" rx="6" fill="#0d6b47"/><rect x="460" y="14" width="276" height="30" fill="#c97d10"/><rect x="736" y="14" width="184" height="30" rx="6" fill="#a61b1b"/>
+          <text x="12" y="70" font-family="ui-monospace,monospace" font-size="13" font-weight="700" fill="#0d6b47">PASS: 5/10</text>
+          <text x="180" y="70" font-family="ui-monospace,monospace" font-size="13" font-weight="700" fill="#8f5300">WARN: 3/10</text>
+          <text x="348" y="70" font-family="ui-monospace,monospace" font-size="13" font-weight="700" fill="#a61b1b">FIX: 2/10</text>
+          <text x="908" y="70" text-anchor="end" font-family="ui-monospace,monospace" font-size="13" font-weight="700" fill="#083d4b">SCORE: 65/100</text>
+        </svg>
+      </div>
+    </section>
+
+    <section id="remediation">
+      <div class="section-head">
+        <div>
+          <h2>2. Concrete Remediation Snippets &amp; Diffs</h2>
+          <p>Drop-in defensive improvements tailored to actual filenames and conventions observed in <code>xenarch-ai/x402-agent</code>. Under Tier 3, these ship as a tested pull request.</p>
+        </div>
+      </div>
+      <div class="diff-grid">
+        <details class="finding-card" open><summary><div class="summary-left"><span class="badge badge-fix">SG-01 · Fix</span><span>Add .github/workflows/ci.yml Running pytest &amp; Strict mypy</span></div><span class="toggle-hint">Toggle snippet</span></summary><div class="finding-body"><p>Automating the existing uv.lock environment with pytest and strict mypy enforces type and budget-policy invariants on every pull request.</p><pre><span class="diff-hdr">--- /dev/null</span>
+<span class="diff-hdr">+++ b/.github/workflows/ci.yml</span>
+<span class="diff-add">+name: CI</span>
+<span class="diff-add">+on:</span>
+<span class="diff-add">+  push: { branches: [main] }</span>
+<span class="diff-add">+  pull_request: { branches: [main] }</span>
+<span class="diff-add">+permissions:</span>
+<span class="diff-add">+  contents: read</span>
+<span class="diff-add">+jobs:</span>
+<span class="diff-add">+  test:</span>
+<span class="diff-add">+    runs-on: ubuntu-latest</span>
+<span class="diff-add">+    strategy:</span>
+<span class="diff-add">+      matrix:</span>
+<span class="diff-add">+        python-version: [&quot;3.12&quot;, &quot;3.13&quot;]</span>
+<span class="diff-add">+    steps:</span>
+<span class="diff-add">+      - uses: actions/checkout@v4</span>
+<span class="diff-add">+      - uses: astral-sh/setup-uv@v5</span>
+<span class="diff-add">+      - run: uv python install ${{ matrix.python-version }}</span>
+<span class="diff-add">+      - run: uv sync --frozen --extra dev</span>
+<span class="diff-add">+      - run: uv run pytest</span>
+<span class="diff-add">+      - run: uv run mypy</span></pre></div></details><details class="finding-card"><summary><div class="summary-left"><span class="badge badge-warn">SG-03 · Warn</span><span>Flag Unknown Settlement Outcomes After Sending Signed Header</span></div><span class="toggle-hint">Toggle snippet</span></summary><div class="finding-body"><p>Distinguishing pre-sign failures from post-sign timeouts prevents automated agent loops from blindly re-signing a request that may already have settled on-chain.</p><pre><span class="diff-hdr">--- a/x402_agent/_payer.py</span>
+<span class="diff-hdr">+++ b/x402_agent/_payer.py</span>
+<span class="diff-del">-                    paid = client.get(url, headers={request_header: header_value})</span>
+<span class="diff-add">+                    try:</span>
+<span class="diff-add">+                        paid = client.get(url, headers={request_header: header_value})</span>
+<span class="diff-add">+                    except httpx.HTTPError as exc:</span>
+<span class="diff-add">+                        return {</span>
+<span class="diff-add">+                            &quot;error&quot;: &quot;x402_retry_outcome_unknown&quot;,</span>
+<span class="diff-add">+                            &quot;settlement_state&quot;: &quot;unknown&quot;,</span>
+<span class="diff-add">+                            &quot;amount_usd&quot;: str(price),</span>
+<span class="diff-add">+                            &quot;kind&quot;: type(exc).__name__,</span>
+<span class="diff-add">+                        }</span></pre></div></details><details class="finding-card"><summary><div class="summary-left"><span class="badge badge-fix">SG-02 · Fix</span><span>Add Concise Root SECURITY.md</span></div><span class="toggle-hint">Toggle snippet</span></summary><div class="finding-body"><p>A focused disclosure policy lets researchers report payment-loop or SSRF edge cases privately without opening public GitHub issues.</p><pre><span class="diff-hdr">--- /dev/null</span>
+<span class="diff-hdr">+++ b/SECURITY.md</span>
+<span class="diff-add">+# Security Policy</span>
+<span class="diff-add">+Report suspected issues via GitHub Private Security Advisories instead of public issues.</span>
+<span class="diff-add">+Scope: x402_agent v0.2.x. Do not include private keys, RPC tokens, or funded payloads.</span>
+<span class="diff-add">+Note: is_public_host() is defense-in-depth only; enforce network egress rules to block DNS rebinding.</span></pre></div></details>
+      </div>
+    </section>
+
+    <section id="benchmarks">
+      <div class="section-head">
+        <div>
+          <h2>3. Audit Baseline Proof: SolGuard v1.6.0</h2>
+          <p>Audits are executed by the maintainer of SolGuard v1.6.0 (MIT), using public, reproducible conformance tooling.</p>
+        </div>
+      </div>
+      <div class="proof-grid">
+        <div class="kpi-card"><strong class="tabular">98 / 98</strong><span>Automated tests passing in SolGuard v1.6.0</span></div>
+        <div class="kpi-card"><strong class="tabular">18 / 18</strong><span>Defensive boundary &amp; refusal vectors verified</span></div>
+        <div class="kpi-card"><strong class="tabular">10 / 10</strong><span>Stdio MCP tools verified with Solana Agent Kit v2</span></div>
+        <div class="kpi-card"><strong class="tabular">63.0%</strong><span>Live Devnet rent drift caught (754,475 vs 2,039,280 lamports)</span></div>
+      </div>
+      <div class="evidence-list">
+        <article class="evidence-item">
+          <h3>SolGuard Demo Video (69.7s)</h3>
+          <p>Walkthrough showing MCP payment guardrails, test checks, and refusal verification.</p>
+          <a href="https://youtu.be/g56bkm6wITo" target="_blank" rel="noopener noreferrer">https://youtu.be/g56bkm6wITo</a>
+        </article>
+        <article class="evidence-item">
+          <h3>x402 Foundation Community PR #104</h3>
+          <p>Public listing PR inside the x402 Foundation community tools repository.</p>
+          <a href="https://github.com/x402-foundation/community-tools/pull/104" target="_blank" rel="noopener noreferrer">https://github.com/x402-foundation/community-tools/pull/104</a>
+        </article>
+        <article class="evidence-item">
+          <h3>Open-Source SolGuard Repository (MIT)</h3>
+          <p>Public source code, conformance tests, and refusal-receipt implementation.</p>
+          <a href="https://github.com/leesinho52-spec/multihopper-solana-router" target="_blank" rel="noopener noreferrer">https://github.com/leesinho52-spec/multihopper-solana-router</a>
+        </article>
+        <article class="evidence-item">
+          <h3>Colosseum Build Log &amp; MCP Interop</h3>
+          <p>Public update log and open maintainer compatibility discussion.</p>
+          <a href="https://colosseum.com/arena/projects/solguard-x402-gate/updates/3230" target="_blank" rel="noopener noreferrer">Colosseum #3230</a> ·
+          <a href="https://github.com/tashudev/mcp-compat-lab/issues/6" target="_blank" rel="noopener noreferrer">mcp-compat-lab #6</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="receipt">
+      <div class="section-head">
+        <div>
+          <h2>4. Offline SHA-256 Receipt Check</h2>
+          <p>Click below to verify this snapshot receipt digest locally using Web Crypto (zero network requests).</p>
+        </div>
+      </div>
+      <div class="receipt-box">
+        <pre id="receipt-json">{
+  &quot;auditDate&quot;: &quot;2027-01-01&quot;,
+  &quot;baseline&quot;: &quot;solguard-devnet-mcp@1.6.0&quot;,
+  &quot;branch&quot;: &quot;main&quot;,
+  &quot;commit&quot;: &quot;ff9921871a94&quot;,
+  &quot;mode&quot;: &quot;defensive_read_only_public_repo&quot;,
+  &quot;repo&quot;: &quot;xenarch-ai/x402-agent&quot;,
+  &quot;schema&quot;: &quot;solguard-audit-receipt-v1&quot;,
+  &quot;score&quot;: 65
+}</pre>
+        <div class="receipt-actions">
+          <button type="button" class="btn btn-primary" id="verify-btn">Verify SHA-256 Locally</button>
+          <div id="verify-out" class="verify-output" aria-live="polite">Expected digest: <span id="expected-hash">bc17798d24afdbe4408b860668383ae228f459b858b5f6cc78d18c4008ccc671</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-head">
+        <div>
+          <h2>5. Fixed-Scope USD Audit Tiers</h2>
+          <p>Best fit: Tier 2 ($1,500) for a full x402 v2 state-machine and unknown-settlement accounting review, or Tier 3 ($2,500) to ship PR CI, SECURITY.md, and quarantined-spend patch PR.</p>
+        </div>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="tier-tag">Tier 1 · 48 Hours</div>
+          <h3>Rapid MCP Readiness Check</h3>
+          <div class="price-val tabular">$750</div>
+          <p class="price-sub">Fixed USD fee · Read-only static review</p>
+          <ul>
+            <li>1 repository (up to 15 MCP tools)</li>
+            <li>Schema, env, OAuth, license, and CI hygiene review</li>
+            <li>Override-flag and prompt-injection surface check</li>
+            <li>Signed HTML report plus prioritized remediation list</li>
+          </ul>
+          <div class="price-footer">Best before directory / registry traffic</div>
+        </article>
+        <article class="price-card featured">
+          <div class="tier-tag">Tier 2 · 4 Days</div>
+          <h3>Full MCP + x402 Payment Audit</h3>
+          <div class="price-val tabular">$1,500</div>
+          <p class="price-sub">Fixed USD fee · Deep protocol &amp; payment review</p>
+          <ul>
+            <li>Everything in Tier 1</li>
+            <li>x402 v2 envelope, replay, timeout, and rollback audit</li>
+            <li>BigInt base-unit arithmetic and PaySem D1-D9 mapping</li>
+            <li>60s executive walkthrough video (MP4) for buyers</li>
+          </ul>
+          <div class="price-footer">Best before enabling live USDC settlement</div>
+        </article>
+        <article class="price-card">
+          <div class="tier-tag">Tier 3 · 7 Days</div>
+          <h3>Guardrail Patch &amp; CI Regression Kit</h3>
+          <div class="price-val tabular">$2,500</div>
+          <p class="price-sub">Fixed USD fee · Merge-ready remediation PR</p>
+          <ul>
+            <li>Everything in Tier 2</li>
+            <li>Tested PR implementing CI gate and schema guardrails</li>
+            <li>20+ automated boundary and refusal regression tests</li>
+            <li>1 post-merge verification round included</li>
+          </ul>
+          <div class="price-footer">Best for production releases and buyer reviews</div>
+        </article>
+      </div>
+      <div class="retainer-strip">
+        <div><strong>Optional Maintenance:</strong> Quarterly Schema Drift Check comparing tool schemas, CI workflows, and payment invariants.</div>
+        <div class="tabular" style="font-weight:800;color:var(--accent-dark);white-space:nowrap;">$450 / quarter</div>
+      </div>
+      <div class="ethics-box">
+        <strong>Zero-Pressure Next Step:</strong> Reply to the read-only note or open a scoped inquiry via
+        <a href="https://github.com/leesinho52-spec/multihopper-solana-router" target="_blank" rel="noopener noreferrer">leesinho52-spec/multihopper-solana-router</a>.
+        All initial 3-point hygiene snapshots are shared complimentary with no obligation.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><strong>SolGuard</strong> · Prepared by Lee Sinho · Self-contained HTML (0 external CDNs, 0 cookies, 0 trackers)</div>
+      <div>Canonical: <a href="https://datng93656.github.io/lee-sinho-demos/demos/w57_mcp_audits/m3-09_xenarch_x402_agent.html">m3-09_xenarch_x402_agent.html</a></div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var chips = document.querySelectorAll(".chip[data-filter]");
+      var rows = document.querySelectorAll("#score-table tbody tr[data-status]");
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var filter = chip.getAttribute("data-filter");
+          chips.forEach(function (c) {
+            c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+          });
+          rows.forEach(function (row) {
+            var st = row.getAttribute("data-status");
+            row.hidden = filter !== "all" && st !== filter;
+          });
+        });
+      });
+
+      var EXPECTED = "bc17798d24afdbe4408b860668383ae228f459b858b5f6cc78d18c4008ccc671";
+      var btn = document.getElementById("verify-btn");
+      var out = document.getElementById("verify-out");
+      var pre = document.getElementById("receipt-json");
+      function canonicalize(obj) {
+        var sorted = {};
+        Object.keys(obj).sort().forEach(function (k) { sorted[k] = obj[k]; });
+        return JSON.stringify(sorted);
+      }
+      function toHex(buf) {
+        return Array.from(new Uint8Array(buf)).map(function (b) {
+          return b.toString(16).padStart(2, "0");
+        }).join("");
+      }
+      if (btn && out && pre) {
+        btn.addEventListener("click", async function () {
+          try {
+            var payload = canonicalize(JSON.parse(pre.textContent || "{}"));
+            if (!window.crypto || !window.crypto.subtle) {
+              out.textContent = "Web Crypto unavailable in this context. Canonical JSON: " + payload;
+              return;
+            }
+            var buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(payload));
+            var hex = toHex(buf);
+            var ok = hex === EXPECTED;
+            out.className = "verify-output" + (ok ? " ok" : "");
+            out.textContent = (ok ? "MATCH (verified offline): " : "MISMATCH: ") + hex;
+          } catch (err) {
+            out.textContent = "Error: " + String(err && err.message ? err.message : err);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
