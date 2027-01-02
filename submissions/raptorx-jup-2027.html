@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>RaptorX Research Challenge 2027: Auditing CARDS Live and Dissecting Jupiter (JUP) Revenue Leakage</title>
+<meta name="description" content="Institutional-style research entry for the RaptorX Research Challenge 2027: live Rex Pilot report audit on Collector Crypt (CARDS), reproducible Claw AI 5.0 product feedback, and 18-line Jupiter (JUP) revenue leakage analysis vs RAY and JTO.">
+<meta property="og:title" content="RaptorX Research Challenge 2027: CARDS Live Audit + JUP Revenue Leakage Thesis">
+<meta property="og:description" content="Live Rex Pilot report screenshots, Claw AI 5.0 analytical questions, DefiLlama/CoinGecko/DexScreener verification (January 2, 2027), and actionable Q1 2027 catalysts.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://datng93656.github.io/lee-sinho-demos/submissions/raptorx-jup-2027.html">
+<link rel="canonical" href="https://datng93656.github.io/lee-sinho-demos/submissions/raptorx-jup-2027.html">
+<style>
+  :root {
+    --bg: #0c0d10;
+    --panel: #14161b;
+    --panel-2: #1b1e25;
+    --line: #282c36;
+    --text: #eef0f4;
+    --muted: #9aa3b2;
+    --accent: #f0b90b;
+    --accent-soft: rgba(240, 185, 11, 0.12);
+    --green: #38c172;
+    --red: #e55353;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 80px; }
+  header.hero {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 28px;
+    margin-bottom: 36px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(240, 185, 11, 0.35);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.18;
+    margin: 0 0 14px;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 780px;
+    margin: 0 0 20px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .meta-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .meta-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .meta-val {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text);
+    word-break: break-all;
+  }
+  nav.toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0 0;
+  }
+  nav.toc a {
+    font-size: 13px;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 6px;
+  }
+  nav.toc a:hover { border-color: var(--accent); text-decoration: none; }
+  section { margin-bottom: 48px; }
+  h2 {
+    font-size: 24px;
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: 18px;
+    margin: 26px 0 10px;
+    color: #fff;
+  }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 16px; padding-left: 22px; }
+  li { margin-bottom: 7px; }
+  .callout {
+    background: var(--panel);
+    border-left: 3px solid var(--accent);
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 18px;
+    margin: 18px 0;
+  }
+  .callout.finding { border-left-color: var(--green); }
+  .callout.warn { border-left-color: var(--red); }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .kpi .k-num { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--accent); }
+  .kpi .k-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .table-wrap { overflow-x: auto; margin: 16px 0 22px; border: 1px solid var(--line); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); font-size: 14px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--panel-2); color: #d6dce6; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+  .q-box {
+    background: #101319;
+    border: 1px solid rgba(240, 185, 11, 0.45);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin: 16px 0;
+  }
+  .q-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .q-box p { margin-bottom: 10px; }
+  .q-box p:last-child { margin-bottom: 0; }
+  .shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+  }
+  figure {
+    margin: 16px 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  figure img { display: block; width: 100%; height: auto; background: #000; }
+  figcaption {
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    padding: 1px 5px;
+    border-radius: 4px;
+    word-break: break-all;
+  }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 13px; }
+  .bar-name { width: 185px; flex-shrink: 0; color: var(--text); }
+  .bar-track { flex: 1; height: 14px; background: var(--panel-2); border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
+  .bar-fill { height: 100%; background: var(--accent); }
+  .bar-fill.leak { background: #e55353; }
+  .bar-val { width: 110px; text-align: right; font-family: var(--mono); color: var(--muted); flex-shrink: 0; }
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .pos { color: var(--green); }
+  .neg { color: var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">RaptorX Research Challenge 2027 · Superteam Earn Entry</span>
+    <h1>Auditing Live Rex Pilot Reports on Collector Crypt (CARDS) and Dissecting Jupiter (JUP) Revenue Leakage Ahead of Q1 2027</h1>
+    <p class="subtitle">Live RaptorX AI report capture, cross-venue on-chain audit against DexScreener, CoinGecko, and DefiLlama (January 2, 2027 UTC), reproducible Claw AI 5.0 product feedback, and institutional thesis-testing questions.</p>
+    <div class="meta-grid">
+      <div class="meta-card">
+        <div class="meta-label">Author</div>
+        <div class="meta-val">Dat Nguyen (@datng93656)</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Snapshot Date</div>
+        <div class="meta-val">January 2, 2027 (UTC)</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Live Report Asset (Solana)</div>
+        <div class="meta-val">CARDS (CARDSccU...KxYjp)</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Deep-Dive Asset (Solana)</div>
+        <div class="meta-val">JUP (JUPyiwrY...NsDvCN)</div>
+      </div>
+    </div>
+    <nav class="toc">
+      <a href="#summary">Executive Summary</a>
+      <a href="#cards-live">1. Live Rex Pilot Report (CARDS)</a>
+      <a href="#cards-audit">2. CARDS Audit &amp; Killer Questions</a>
+      <a href="#jup-thesis">3. Jupiter (JUP) 18-Line Thesis</a>
+      <a href="#claw-qa">4. Claw AI 5.0 Session &amp; Feedback</a>
+      <a href="#catalysts">5. Q1 2027 Scenarios</a>
+    </nav>
+  </header>
+
+  <section id="summary">
+    <h2>Executive Summary</h2>
+    <p>Instead of asking surface-level questions like whether a token will go up or looks undervalued, we logged directly into RaptorX (<a href="https://www.raptorx.trade">raptorx.trade</a>), generated a live multi-indicator AI research report via <strong>Rex Pilot</strong> on Solana's #1 Golden Report token (<strong>Collector Crypt, CARDS</strong>), stress-tested every number inside that report against live DexScreener pool data, tested four prompts across three Solana assets inside <strong>Claw AI 5.0</strong>, and built a full 18-line protocol revenue audit on <strong>Jupiter (JUP)</strong> benchmarked against <strong>Raydium (RAY)</strong> and <strong>Jito (JTO)</strong>.</p>
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="k-num">$610K vs $1.15M</div>
+        <div class="k-lbl">CARDS 24h vol: Rex Pilot (1 pool) vs top-3 DexScreener pools</div>
+      </div>
+      <div class="kpi">
+        <div class="k-num">3.18x Buys/Sells</div>
+        <div class="k-lbl">CARDS Meteora SOL pool on a -12.87% daily drop (distribution signal)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-num">41.41% ($2.56M)</div>
+        <div class="k-lbl">JUP 30d revenue outside the 5-product Litterbox 50% buyback basket</div>
+      </div>
+      <div class="kpi">
+        <div class="k-num">~$6.26M / yr</div>
+        <div class="k-lbl">JUP implied net float absorption (~1.0% float) after 100M JUP/yr ASR</div>
+      </div>
+    </div>
+    <div class="callout finding">
+      <strong>Two core alpha findings + verified product feedback:</strong>
+      <ol>
+        <li><strong>CARDS live Rex Pilot report audit:</strong> RaptorX's live report flags $610K 24h volume (~0.5% turnover) and a 6.91% confidence Cup and Handle, yet overlooks $541K across Meteora and a second Raydium pool, misses a 3.18x buy-to-sell transaction skew during a -12.87% drop, and contains an internal volume-trend contradiction plus discrete integer-step RSI/MACD values.</li>
+        <li><strong>JUP 18-line revenue leakage gap:</strong> Headline valuation (8.27x MCap/Annualized 30d Revenue) obscures that 41.41% of monthly protocol revenue sits outside the 5-product Litterbox buyback basket, leaving net absorption after Active Staking Rewards at roughly 1.0% of circulating supply right before the Q1 2027 burn vote.</li>
+        <li><strong>Reproducible Claw AI 5.0 bug report:</strong> All four authenticated Claw AI 5.0 queries (JUP long, JUP concise, built-in $SOL example, and CARDS audit question) reached <code>synthStart</code> and returned <code>{"type":"error","error":"Streaming failed"}</code> with no user-facing error toast.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="cards-live">
+    <h2>1. Live RaptorX AI Research Report: Collector Crypt (CARDS)</h2>
+    <p>Inside <strong>RexScreener &gt; Solana &gt; Golden Reports</strong> (20 featured projects), Collector Crypt (<code>CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp</code>) ranked #1 by market cap at <strong>$119.61M</strong> ($0.1334 spot, 66,359 holders). We opened the token terminal and ran <strong>Rex Pilot &gt; Generate All</strong> to generate the live 15-minute multi-indicator AI report (MACD Lines, RSI Indicator, and Cup &amp; Handle pattern analysis). RaptorX scored the setup <strong>5/10</strong> and returned ~7,140 characters of structured technical analysis.</p>
+
+    <figure>
+      <img src="assets/w65_raptorx_cards_gen_all.png" alt="RaptorX Rex Pilot Generate All completed on Collector Crypt CARDS">
+      <figcaption>Screenshot 1: Authenticated RaptorX RexScreener terminal for Collector Crypt (CARDS/USDC on Raydium, 66,359 holders) immediately after clicking Rex Pilot "Generate All" (green "Generated!" state).</figcaption>
+    </figure>
+
+    <div class="shot-grid">
+      <figure>
+        <img src="assets/w65_raptorx_cards_report_p1.png" alt="RaptorX CARDS live AI report Overview and MACD start">
+        <figcaption>Screenshot 2a: Live Rex Pilot report Overview ($0.1334, -12.69% 24h, $610K volume / ~0.5% turnover) and start of MACD Analysis.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/w65_raptorx_cards_report_p2.png" alt="RaptorX CARDS live AI report MACD interpretation and RSI start">
+        <figcaption>Screenshot 2b: MACD series (0.002 to 0.003) and RSI series (45 to 65 to 50) reported inside Rex Pilot.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/w65_raptorx_cards_report_p3.png" alt="RaptorX CARDS live AI report RSI interpretation and Cup and Handle">
+        <figcaption>Screenshot 2c: RSI neutral midline commentary and Cup &amp; Handle pattern flagged at 6.91% confidence ($0.1709 target).</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/w65_raptorx_cards_report_p4.png" alt="RaptorX CARDS live AI report Trade Setups and Confidence Score 5 out of 10">
+        <figcaption>Screenshot 2d: Potential trade setups, invalidation levels (RSI &lt; 45), and Confidence Score 5/10.</figcaption>
+      </figure>
+    </div>
+
+    <h3>What the Live Rex Pilot Report Actually Claimed</h3>
+    <ul>
+      <li><strong>Overview:</strong> Price $0.1334, -12.69% 24h, volume $610K vs $119.6M market cap (~0.5% turnover), warning of limited participation.</li>
+      <li><strong>MACD Analysis:</strong> Reports line values <code>0.002, 0.001, -0.001, -0.002, -0.001, 0.001, 0.003</code> with bearish cross at position 2 and bullish cross at position 5.</li>
+      <li><strong>RSI Analysis:</strong> Reports series <code>45, 48, 52, 58, 62, 65, 60, 55, 50</code>, flagging neutral midline support at 50 and a bearish divergence at position 6.</li>
+      <li><strong>Cup &amp; Handle:</strong> 6.91% confidence, cup bars 10-30, handle bars 30-40, theoretical target ~$0.1709 (+28%), explicitly noting "volume trend is increasing."</li>
+      <li><strong>Final Rating:</strong> 5/10 confidence due to thin volume, -12.69% daily trend, near-zero MACD, and negligible pattern confidence.</li>
+    </ul>
+  </section>
+
+  <section id="cards-audit">
+    <h2>2. Cross-Venue Audit of Rex Pilot's CARDS Report (January 2, 2027)</h2>
+    <p>Checking live DexScreener API data across all 30 active <code>CARDS</code> Solana pairs reveals four concrete gaps that separate surface-level charting from real trading edge:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>DEX / Pool (DexScreener Live)</th>
+            <th class="num">Price (USD)</th>
+            <th class="num">24h Change</th>
+            <th class="num">24h Volume</th>
+            <th class="num">Liquidity</th>
+            <th class="num">24h Buys / Sells</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Raydium <code>CARDS / USDC</code> (quoted by Rex Pilot)</td>
+            <td class="num">$0.1334</td>
+            <td class="num neg">-12.69%</td>
+            <td class="num">$610,433</td>
+            <td class="num">$2,471,838</td>
+            <td class="num">862 / 569 (1.51x)</td>
+          </tr>
+          <tr>
+            <td>Meteora <code>CARDS / SOL</code> (omitted by Rex Pilot)</td>
+            <td class="num">$0.1331</td>
+            <td class="num neg">-12.87%</td>
+            <td class="num">$460,100</td>
+            <td class="num">$269,136</td>
+            <td class="num">2,079 / 653 (3.18x)</td>
+          </tr>
+          <tr>
+            <td>Raydium <code>CARDS / USDC</code> #2 (omitted by Rex Pilot)</td>
+            <td class="num">$0.1332</td>
+            <td class="num neg">-12.77%</td>
+            <td class="num">$81,328</td>
+            <td class="num">$64,847</td>
+            <td class="num">2,808 / 2,398 (1.17x)</td>
+          </tr>
+          <tr>
+            <td><strong>Top-3 Pools Combined</strong></td>
+            <td class="num"><strong>~$0.1333</strong></td>
+            <td class="num neg"><strong>~-12.7%</strong></td>
+            <td class="num"><strong>$1,151,861</strong></td>
+            <td class="num"><strong>$2,805,821</strong></td>
+            <td class="num"><strong>5,749 / 3,620 (1.59x)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>Valuation &amp; supply context (DexScreener, January 2, 2027 UTC):</em> Market Cap <strong>$119.61M</strong> vs FDV <strong>$266.85M</strong> (<strong>2.23x FDV/MCap overhang</strong>). Even combining the top-3 pools, 24h turnover is ~0.96% of circulating market cap, nearly double the 0.5% quoted from the single primary pool.</p>
+
+    <div class="q-box">
+      <span class="q-tag">Live Analytical Question Asked to Claw AI 5.0 (CARDS)</span>
+      <p>Your Rex Pilot report on Collector Crypt (CARDS) flagged $610K 24h volume (~0.5% of $119.6M MCap) and a 12.69% drop, yet stated 'volume trend is increasing' with a 6.91% Cup and Handle ($0.1709 target). On DexScreener, Raydium CARDS/USDC alone is $610K while Meteora CARDS/SOL adds $460K (2,079 buys vs 653 sells) and a second Raydium pool adds $81K. Why did Rex Pilot cite single-pool volume, what explains 3.18x buy-to-sell txns on a -12.9% drop, and how should we weigh a 2.23x FDV/MCap ($266.8M vs $119.6M)?</p>
+    </div>
+
+    <h3>Why That Question Uncovers Real Alpha</h3>
+    <ul>
+      <li><strong>Large-block distribution hidden under retail flow:</strong> On Meteora <code>CARDS/SOL</code>, buy transactions outnumber sells <strong>3.18 to 1</strong> (2,079 buys vs 653 sells), yet price fell <strong>-12.87%</strong>. Simple transaction counts read bullish, whereas price-vs-flow divergence indicates a smaller number of larger sell orders absorbing many smaller retail or bot buys.</li>
+      <li><strong>Internal report data hygiene:</strong> Rex Pilot's RSI array (<code>45, 48, 52, 58, 62, 65, 60, 55, 50</code>) and MACD array (<code>0.002, 0.001, -0.001, -0.002, -0.001, 0.001, 0.003</code>) resemble rounded synthetic step series rather than raw floating-point TradingView outputs, and the report simultaneously states volume is "light" (~0.5% turnover) and "increasing."</li>
+      <li><strong>Low-turnover overhang risk:</strong> At $1.15M top-3 daily volume against a $266.85M FDV (2.23x MCap), any incremental unlock or insider block faces thin pool depth ($269K on Meteora, $2.47M on primary Raydium).</li>
+    </ul>
+  </section>
+
+  <section id="jup-thesis">
+    <h2>3. Deep-Dive Fundamental Audit: Jupiter (JUP) vs RAY &amp; JTO</h2>
+    <p>Alongside our live <code>CARDS</code> report audit, we prepared a full Solana fundamental thesis on <strong>Jupiter (JUP)</strong> (mint <code>JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN</code>), which is not pre-cached inside RaptorX's Golden Reports and failed to load via direct URL during our probe. All market figures below are verified from CoinGecko (refreshed January 2, 2027 UTC: JUP $0.1824, MCap $620.59M, RAY $1.19 / $320.65M, JTO $0.1598 / $88.25M) and DefiLlama <code>summary/fees</code> &amp; <code>tvl</code> APIs.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric (January 2, 2027 UTC)</th>
+            <th class="num">Jupiter (JUP)</th>
+            <th class="num">Raydium (RAY)</th>
+            <th class="num">Jito (JTO)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Spot Price (USD)</td>
+            <td class="num">$0.1824</td>
+            <td class="num">$1.19</td>
+            <td class="num">$0.1598</td>
+          </tr>
+          <tr>
+            <td>24h Change</td>
+            <td class="num neg">-4.59%</td>
+            <td class="num neg">-5.22%</td>
+            <td class="num neg">-7.47%</td>
+          </tr>
+          <tr>
+            <td>Drawdown from ATH</td>
+            <td class="num neg">-90.88% ($2.00)</td>
+            <td class="num neg">-92.93% ($16.83)</td>
+            <td class="num neg">-97.34% ($6.01)</td>
+          </tr>
+          <tr>
+            <td>Market Cap</td>
+            <td class="num">$620.59M</td>
+            <td class="num">$320.65M</td>
+            <td class="num">$88.25M</td>
+          </tr>
+          <tr>
+            <td>FDV (total supply)</td>
+            <td class="num">$1,251.74M</td>
+            <td class="num">$658.88M</td>
+            <td class="num">$159.79M</td>
+          </tr>
+          <tr>
+            <td>Circulating / Total Supply</td>
+            <td class="num">3.40B / 6.86B (49.6%)</td>
+            <td class="num">270.1M / 555.0M (48.7%)</td>
+            <td class="num">552.3M / 1.00B (55.2%)</td>
+          </tr>
+          <tr>
+            <td>24h Spot Volume (Vol / MCap)</td>
+            <td class="num">$17.83M (2.87%)</td>
+            <td class="num">$12.79M (3.99%)</td>
+            <td class="num">$7.20M (8.16%)</td>
+          </tr>
+          <tr>
+            <td>30d Total Fees (DefiLlama)</td>
+            <td class="num">$17.40M</td>
+            <td class="num">$7.28M</td>
+            <td class="num">$5.10M</td>
+          </tr>
+          <tr>
+            <td>30d Protocol Revenue</td>
+            <td class="num">$6.19M</td>
+            <td class="num">$1.11M</td>
+            <td class="num">$0.27M</td>
+          </tr>
+          <tr>
+            <td>30d Holders Revenue</td>
+            <td class="num">$2.02M</td>
+            <td class="num">$0.70M</td>
+            <td class="num">$3,371</td>
+          </tr>
+          <tr>
+            <td>Holders Share of 30d Rev</td>
+            <td class="num"><strong>32.61%</strong></td>
+            <td class="num"><strong>62.95%</strong></td>
+            <td class="num"><strong>1.25%</strong></td>
+          </tr>
+          <tr>
+            <td>1y Protocol / Holders Revenue</td>
+            <td class="num">$86.17M / $35.21M</td>
+            <td class="num">$27.22M / $16.18M</td>
+            <td class="num">$6.20M / $0.34M</td>
+          </tr>
+          <tr>
+            <td>MCap / Ann. 30d Rev (snapshot $0.1831 / $622.9M)</td>
+            <td class="num"><strong>8.27x</strong></td>
+            <td class="num">23.88x</td>
+            <td class="num">27.13x</td>
+          </tr>
+          <tr>
+            <td>MCap / Ann. 30d Holders Rev</td>
+            <td class="num"><strong>25.35x</strong></td>
+            <td class="num">37.94x</td>
+            <td class="num">2,164.82x</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>Peer context:</em> Raydium spiked to $7.53M protocol revenue in September 2026 during the LaunchLab / StonkFun wave before dropping 84% to $1.21M in December 2026. Jito's JIP-38 JTX sweep fell 96.9% from $127,140 in August 2026 to $3,963 in December 2026 (unburned). Jupiter held steadier monthly revenue ($6.03M to $9.10M from June to December 2026), yet the market discounts it sharply.</p>
+
+    <h3>The Hidden Disconnect: 41.41% of Jupiter Revenue Sits Outside Litterbox Buybacks</h3>
+    <p>Summing all 18 Jupiter revenue lines on DefiLlama for the trailing 30 days equals <strong>$6,190,843</strong> exactly. Yet only <strong>58.59% ($3,627,309)</strong> sits inside the 5-product Litterbox 50% buyback basket, while <strong>41.41% ($2,563,534)</strong> comes from newer products that report $0 HoldersRevenue on DefiLlama (aside from $9,505 in VRFD retail JUP burns):</p>
+
+    <div style="background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin: 16px 0;">
+      <div class="bar-row"><span class="bar-name">Perps (Basket, 38.3%)</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-val">$2,373,257</span></div>
+      <div class="bar-row"><span class="bar-name">Jupiter 1000x (Excluded, 24.3%)</span><span class="bar-track"><span class="bar-fill leak" style="width:63.5%"></span></span><span class="bar-val">$1,507,399</span></div>
+      <div class="bar-row"><span class="bar-name">Aggregator (Basket, 15.7%)</span><span class="bar-track"><span class="bar-fill" style="width:41.1%"></span></span><span class="bar-val">$974,314</span></div>
+      <div class="bar-row"><span class="bar-name">Gacha (Excluded, 6.8%)</span><span class="bar-track"><span class="bar-fill leak" style="width:17.7%"></span></span><span class="bar-val">$419,574</span></div>
+      <div class="bar-row"><span class="bar-name">JupiterZ (Basket, 3.2%)</span><span class="bar-track"><span class="bar-fill" style="width:8.3%"></span></span><span class="bar-val">$195,848</span></div>
+      <div class="bar-row"><span class="bar-name">Prediction (Excluded, 2.4%)</span><span class="bar-track"><span class="bar-fill leak" style="width:6.4%"></span></span><span class="bar-val">$151,079</span></div>
+      <div class="bar-row"><span class="bar-name">Staking + Lend (Excluded, 4.6%)</span><span class="bar-track"><span class="bar-fill leak" style="width:12.0%"></span></span><span class="bar-val">$284,613</span></div>
+      <div class="bar-row"><span class="bar-name">Other Basket (DCA/Limit)</span><span class="bar-track"><span class="bar-fill" style="width:3.5%"></span></span><span class="bar-val">$83,890</span></div>
+      <div class="bar-row"><span class="bar-name">Other Excluded (8 lines)</span><span class="bar-track"><span class="bar-fill leak" style="width:8.5%"></span></span><span class="bar-val">$200,869</span></div>
+      <p style="font-size:12px; color:var(--muted); margin:10px 0 0;">Gold = inside 5-product Litterbox 50% buyback basket ($3,627,309). Red = outside Litterbox basket ($2,563,534). Reported 30d HoldersRevenue ($2,019,120) exceeds simple 50% of Basket A ($1,813,654) by $205,466, likely sweep timing lag or ancillary inflows.</p>
+    </div>
+
+    <h3>Net Supply Paradox: Buybacks vs 2027 Active Staking Rewards</h3>
+    <ul>
+      <li><strong>Annualized Litterbox + VRFD burn pace:</strong> $2,019,120 x (365/30) = <strong>$24.57M/yr</strong> (~134.2M JUP/yr at $0.1831).</li>
+      <li><strong>Extended 2027 ASR outflow (25M JUP/quarter):</strong> 100M JUP/yr = <strong>$18.31M/yr</strong> at $0.1831 (from DAO reserves, zero fresh mints).</li>
+      <li><strong>Net float absorption:</strong> Only <strong>~$6.26M/yr (~34.2M JUP/yr, ~1.0% of circulating supply)</strong>.</li>
+      <li><strong>Upside lever:</strong> Extending the 50% buyback policy to just <strong>Jupiter 1000x + Gacha</strong> ($1.93M/30d) adds <strong>+$963K/30d (+$11.72M/yr)</strong>, nearly tripling net annual absorption to <strong>~$18.0M/yr</strong>.</li>
+    </ul>
+
+    <div class="q-box">
+      <span class="q-tag">Primary JUP Thesis-Testing Question (Submitted to Claw AI 5.0)</span>
+      <p>On-chain 30-day revenue through January 2, 2027 totals $6.19M across 18 product lines, yet 41.4% ($2.56M, led by Jupiter 1000x at $1.51M and Gacha at $420k) sits outside the 5-product Litterbox 50% buyback basket and records $0 in holder accrual on DefiLlama. At the same time, reported 30-day holders revenue ($2.02M, $24.6M annualized) barely clears the 100M JUP/yr Active Staking Rewards outflow ($18.3M/yr at $0.1831), leaving roughly $6.3M/yr (~1.0% of circulating supply) in net float absorption while JUP dropped 20.3% in 30 days.</p>
+      <p>Given that gap between headline protocol revenue and net token capture, what specific evidence would tell us whether JUP's 8.3x MCap/annualized-revenue multiple is genuinely mispriced value ahead of the Q1 2027 Litterbox burn vote, versus a fair discount for structural revenue leakage into non-accruing products? Break out (1) valuation sensitivity if Jupiter 1000x and Gacha remain excluded from buybacks, and (2) the exact on-chain metrics that would invalidate the bear case over the next 60 days.</p>
+    </div>
+
+    <h3>Three High-Signal Follow-Up Questions</h3>
+    <ol>
+      <li><strong>Sweep Reconciliation:</strong> Fifty percent of the 5-product Litterbox basket ($3.63M/30d) implies $1.81M in buybacks, which sits $205K below reported 30d HoldersRevenue ($2.02M). How should we verify whether that gap is sweep timing lag, off-balance-sheet inflows, or an attribution artifact?</li>
+      <li><strong>Cross-Protocol Failure Modes:</strong> Between a volatile 63% share (<code>RAY</code>, -84% off September peak), a collapsed app-linked buyback switch (<code>JTO</code>, -96.9% off August peak, unburned), and a steadier 32.6% share where newer growth products bypass holders (<code>JUP</code>), which revenue-capture failure mode compresses valuation multiples hardest in a Solana risk-off tape?</li>
+      <li><strong>Burn vs Direct USDC Yield:</strong> Assuming flat $6.19M monthly revenue and constant 100M JUP/yr ASR, does permanently burning accumulated Litterbox JUP or redirecting $24.6M/yr to direct USDC payouts produce stronger price support when daily spot volume is ~2.8% of market cap?</li>
+    </ol>
+  </section>
+
+  <section id="claw-qa">
+    <h2>4. Live Claw AI 5.0 Session &amp; Reproducible Product Feedback</h2>
+    <p>We authenticated into RaptorX via Privy email login (no funded wallet connected) and submitted four distinct queries inside <strong>Claw AI 5.0</strong> (<code>/claw-v5</code>): (1) comprehensive JUP research report, (2) concise JUP report, (3) RaptorX's own built-in <code>$SOL</code> prompt example, and (4) our live <code>CARDS</code> cross-venue audit question. In all four cases, the NDJSON stream progressed normally through <code>report -&gt; research -&gt; draft -&gt; synth -&gt; synthStart</code> and then terminated with:</p>
+    <div class="callout warn">
+      <code>{"type":"synthStart"}</code><br>
+      <code>{"type":"error","error":"Streaming failed"}</code><br>
+      <span style="font-size:13px; color:var(--muted);">Observed UTC window: 2027-01-02 04:04Z to 04:13Z. The chat UI renders only an empty claw icon with zero visible error message or retry button.</span>
+    </div>
+
+    <div class="shot-grid">
+      <figure>
+        <img src="assets/w65_raptorx_claw_cards_qa.png" alt="Claw AI 5.0 CARDS audit question and Streaming failed blank icon">
+        <figcaption>Screenshot 3: All 4 chats visible in left sidebar (CARDS audit question, built-in $SOL example, concise JUP, full JUP), each stopping at the blank claw icon after server-side <code>Streaming failed</code>.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/w65_raptorx_jup_report.png" alt="Claw AI 5.0 Jupiter JUP research prompt with SOL to JUP swap pair resolved">
+        <figcaption>Screenshot 4: Initial JUP prompt inside Claw AI 5.0 (Solana mode). Notice RaptorX correctly resolved the mint to <code>SOL -&gt; JUP</code> in the side Exchange panel, even though synthesis returned empty.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Actionable Engineering Feedback for RaptorX Labs</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Observed Behavior (2027-01-02)</th>
+            <th>Recommended Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Claw AI 5.0</strong><br><code>/api/claw-v5/chats/*/messages</code></td>
+            <td>All 4 prompts (incl. built-in <code>$SOL</code> example) return <code>{"type":"error","error":"Streaming failed"}</code> right after <code>synthStart</code>; UI displays blank icon with no toast.</td>
+            <td>Surface explicit retry/error state in UI, log upstream model timeout/rate-limit reason, and return partial draft fallback if final synthesis drops.</td>
+          </tr>
+          <tr>
+            <td><strong>Rex Pilot Volume &amp; Flow</strong></td>
+            <td>Quoted single Raydium pool ($610K) for <code>CARDS</code>, omitting Meteora ($460K) and Raydium #2 ($81K) and missing the 3.18x buy/sell skew during a -12.87% drop.</td>
+            <td>Aggregate top-N pools from DexScreener by liquidity/volume and add average-trade-size proxy (volume / txns) to flag retail-vs-whale divergence.</td>
+          </tr>
+          <tr>
+            <td><strong>Rex Pilot Indicators</strong></td>
+            <td>Displayed discrete rounded series (RSI 45-65-50, MACD 0.002 to 0.003), contradicted Overview volume text, and printed a 6.91% Cup &amp; Handle target.</td>
+            <td>Pass exact float indicator arrays directly from TradingView/OHLCV calculator, suppress pattern projections below ~25% confidence, and cross-check summary prose against numeric turnover.</td>
+          </tr>
+          <tr>
+            <td><strong>RexScreener APIs</strong></td>
+            <td><code>/api/trending</code> returned intermittent HTTP 429/405 leaving table at "No data found.", and direct URL <code>/solana/{JUP_MINT}</code> failed to load.</td>
+            <td>Add short CDN edge caching on trending lists and allow direct token loading via <code>/api/dexscreener</code> fallback when trending cache misses.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="catalysts">
+    <h2>5. Actionable Market Scenarios &amp; Q1 2027 Catalysts</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Asset / Scenario</th>
+            <th>Key Trigger</th>
+            <th>Invalidation / Risk Metric</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CARDS (Bull Bounce)</strong></td>
+            <td>Multi-pool 24h volume expands above $2.0M (~1.7% turnover) while Meteora sell pressure cools and price reclaims $0.145 with sell/buy value balance.</td>
+            <td>Price breaks below recent range lows on accelerating sell size while 2.23x FDV/MCap remains unhedged.</td>
+          </tr>
+          <tr>
+            <td><strong>JUP (Bull Re-rating)</strong></td>
+            <td>Q1 2027 governance vote extends Litterbox buybacks to <strong>Jupiter 1000x</strong> and/or <strong>Gacha</strong> (lifting net absorption from ~$6.3M/yr toward ~$18.0M/yr) plus permanent burn execution.</td>
+            <td>Revenue stays concentrated in excluded lines with $0 holder accrual while 100M JUP/yr ASR creates persistent sell pressure and spot volume falls below $15M/day.</td>
+          </tr>
+          <tr>
+            <td><strong>JUP (Defensive Base Case)</strong></td>
+            <td>Perps + Aggregator revenue holds $3.5M+/30d steady (vs RAY's -84% drop and JTO's -96.9% JTX decay) and existing Litterbox reserves are burned without changing the 5-product basket.</td>
+            <td>Monthly protocol revenue drops below $4.0M for two consecutive months, flipping net buyback absorption negative vs ASR outflow.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Data &amp; Verification Notes:</strong> Prepared for the RaptorX Research Challenge 2027 on Superteam Earn. Live RaptorX screenshots captured January 2, 2027 (04:04Z to 04:13Z) from an authenticated free email session (zero funded wallet connection, zero trade execution). External on-chain and market checks sourced from CoinGecko public API, DefiLlama <code>summary/fees</code> &amp; <code>tvl</code> APIs, and DexScreener token API on January 2, 2027 UTC. Not financial advice.</p>
+    <p>Author profile: <a href="https://superteam.fun/earn/t/datng93656">Superteam Earn @datng93656</a> · <a href="https://github.com/datng93656">GitHub @datng93656</a></p>
+  </footer>
+</div>
+</body>
+</html>
